@@ -4,6 +4,16 @@ from services.discovery import snapshot, refresh_jobs
 from storage import applications, save_status
 
 st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="wide")
+st.html("""
+    <style>
+    [data-testid="stAppViewContainer"] {
+        background: linear-gradient(125deg, #7cebdc 0%, #b4d6ff 52%, #d9baff 100%);
+    }
+    [data-testid="stHeader"] {
+        background: transparent;
+    }
+    </style>
+""")
 st.sidebar.title("Internship Assistant")
 page = st.sidebar.radio("Navigate", ["Discover","Job details","My applications","My résumés","Alumni"])
 student = st.sidebar.selectbox("Fictional student", ["Demo student A","Demo student B","Demo student C"])
