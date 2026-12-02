@@ -3,7 +3,7 @@ from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES
 from services.discovery import snapshot, refresh_jobs
 from services.mba_search import eligibility, classify, explore, FAMILIES
 from storage import applications, save_status
-from services.web_discovery import configured, discover, candidates, diagnostics
+from services.web_discovery import configured, discover, candidates, diagnostics, inventory_candidates, canonical
 
 st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="wide")
 st.sidebar.title("Internship Assistant")
@@ -12,7 +12,13 @@ student = st.sidebar.selectbox("Fictional student", ["Demo student A","Demo stud
 st.sidebar.caption("Course prototype • fictional students and alumni")
 mode = st.sidebar.radio("Inventory", ["Live employer feeds","Fictional demo"])
 live_jobs, sources = snapshot()
-JOBS = [j for j in live_jobs if j["active"] and eligibility(j)] if mode == "Live employer feeds" else DEMO_JOBS
+web_jobs = inventory_candidates()
+live_jobs = live_jobs + web_jobs
+unique = {}
+for j in live_jobs:
+    if j["active"] and eligibility(j):
+        unique.setdefault(canonical(j["url"]),j)
+JOBS = list(unique.values()) if mode == "Live employer feeds" else DEMO_JOBS
 st.session_state.setdefault("resumes", {})
 
 saved = applications(student)
@@ -20,6 +26,9 @@ saved = applications(student)
 def detail(job):
     st.subheader(job["title"])
     st.caption(job["company"] + " | " + job["location"])
+    if job.get("verification"):
+        st.warning(job["verification"])
+        st.caption("Search checked: " + job["checked"])
     with st.expander("Job description"):
         st.text(job["description"])
     if mode == "Live employer feeds" and eligibility(job):
@@ -33,7 +42,7 @@ def detail(job):
     st.write("**Deadline:** " + job["deadline"])
     st.info("AI résumé matching and polishing are not connected yet.")
     if job["url"]:
-        st.link_button("Original posting", job["url"])
+        st.link_button("Check posting" if job.get("verification") else "Original posting", job["url"])
     else:
         st.caption("Fictional posting — no application link.")
     if st.button("Save role", key="save-" + job["id"]):
@@ -62,7 +71,7 @@ if page == "Discover":
         st.caption("Fictional demo dataset")
     if mode == "Live employer feeds":
         with st.expander("Discover more internships across the web", expanded=True):
-            st.caption("Searches 20 MBA career families. Newly discovered Greenhouse and Lever boards are checked directly; other web candidates remain separate until verified.")
+            st.caption("Searches 20 MBA career families. Evidence-screened web leads appear in the main results, clearly marked as not independently confirmed open.")
             if not configured():
                 st.warning("Web discovery is not configured. The app owner must add TAVILY_API_KEY to Streamlit secrets.")
             elif st.button("Search all MBA career families"):
@@ -77,16 +86,12 @@ if page == "Discover":
             if logs:
                 st.caption(f"{len(logs)} career searches recorded; {sum(x['returned'] for x in logs)} results; {sum(bool(x['error']) for x in logs)} errors.")
                 st.dataframe(logs, hide_index=True)
-            found = candidates()
-            st.write(f"{len(found)} evidence-screened candidates awaiting review")
-            for j in found[:100]:
-                st.write(j["title"])
-                st.caption("MBA: " + j["mba_evidence"][:500] + " | Term: " + j["term_evidence"])
-                st.link_button("Check original source", j["url"])
-    a,b,c = st.columns(3)
-    a.metric("Openings", len(JOBS))
-    b.metric("Tracked roles", len(saved))
-    c.metric("Applied", sum(v=="Applied" for v in saved.values()))
+            st.caption(f"{sum(j['active'] for j in web_jobs)} recent screened web leads in inventory before deduplication.")
+    a,b,c,d = st.columns(4)
+    a.metric("Listings & leads", len(JOBS))
+    b.metric("Web leads", sum(bool(j.get("verification")) for j in JOBS))
+    c.metric("Tracked roles", len(saved))
+    d.metric("Applied", sum(v=="Applied" for v in saved.values()))
     search_mode = st.radio("Explore internships", ["All MBA internships","My career interests","Explore career pivots"], horizontal=True)
     interests = st.multiselect("Career interests (optional)", list(FAMILIES))
     if search_mode != "All MBA internships" and not interests:
@@ -112,10 +117,11 @@ if page == "Discover":
     if mode == "Live employer feeds":
         st.caption(f"{sum(j['active'] and not eligibility(j) for j in live_jobs)} candidate listings withheld because MBA or Summer 2027 evidence is missing or conflicting.")
     if not results:
-        st.info("No matching verified listings. Try a different filter or refresh the employer feeds.")
-    st.subheader(f"{len(results)} matching internships")
-    limit = st.slider("Results to display", 10, 100, 20)
-    for job in results[:limit]:
+        st.info("No matching listings or screened leads. Try a different filter or refresh the search.")
+    st.subheader(f"{len(results)} matching listings and leads")
+    page_size=20
+    page_number=st.selectbox("Results page",list(range(1,max(1,(len(results)+page_size-1)//page_size)+1)))
+    for job in results[(page_number-1)*page_size:page_number*page_size]:
         with st.container(border=True):
             if search_mode == "Explore career pivots" and interests:
                 st.caption("Transferable skill overlap: " + ", ".join(explore(job, interests)[1]))
