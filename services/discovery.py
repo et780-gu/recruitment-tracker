@@ -5,6 +5,7 @@ from urllib.request import Request, urlopen
 from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from storage import db
+from services.mba_search import eligibility, classify
 
 BOARDS=[("Greenhouse","stripe","Stripe"),("Greenhouse","airbnb","Airbnb"),
 ("Greenhouse","databricks","Databricks"),("Greenhouse","cloudflare","Cloudflare"),
@@ -12,7 +13,8 @@ BOARDS=[("Greenhouse","stripe","Stripe"),("Greenhouse","airbnb","Airbnb"),
 ("Greenhouse","figma","Figma"),("Greenhouse","mongodb","MongoDB"),
 ("Greenhouse","lyft","Lyft"),("Greenhouse","affirm","Affirm"),
 ("Greenhouse","roblox","Roblox"),("Greenhouse","pinterest","Pinterest"),
-("Lever","palantir","Palantir"),("Lever","scaleai","Scale AI")]
+("Lever","palantir","Palantir"),("Lever","scaleai","Scale AI"),
+("Greenhouse","chime","Chime"),("Greenhouse","brex","Brex"),("Greenhouse","ramp","Ramp"),("Greenhouse","robinhood","Robinhood"),("Greenhouse","sofi","SoFi"),("Greenhouse","faire","Faire"),("Greenhouse","warbyparker","Warby Parker"),("Greenhouse","allbirds","Allbirds"),("Greenhouse","sweetgreen","Sweetgreen"),("Greenhouse","oscar","Oscar Health"),("Greenhouse","springhealth","Spring Health"),("Greenhouse","headway","Headway"),("Greenhouse","formlabs","Formlabs"),("Greenhouse","andurilindustries","Anduril"),("Greenhouse","rivian","Rivian"),("Lever","geotab","Geotab")]
 
 def get_json(url):
     with urlopen(Request(url,headers={"User-Agent":"AI-Lab-Internship-Assistant/0.1","Accept":"application/json"}), timeout=12) as response:
@@ -23,7 +25,7 @@ def plain(value):
 
 def normalize(provider, slug, company, item):
     title=item.get("title") if provider=="Greenhouse" else item.get("text")
-    if not title or not re.search(r"\b(?:interns?|internship|co[- ]?op)\b", title, re.I):
+    if not title or not re.search(r"\b(?:interns?|internship|summer\s+associate|summer\s+analyst|co[- ]?op)\b", title, re.I):
         return None
     url=item.get("absolute_url") if provider=="Greenhouse" else item.get("hostedUrl")
     if not item.get("id") or not url or not url.startswith("https://"):
@@ -32,7 +34,10 @@ def normalize(provider, slug, company, item):
     desc=plain(item.get("content") if provider=="Greenhouse" else item.get("descriptionPlain") or item.get("description"))
     if provider=="Lever":
         desc += "\n" + "\n".join(plain(x.get("text"))+" "+plain(x.get("content")) for x in item.get("lists",[]))
-    return dict(id=f"{provider.lower()}:{slug}:{item['id']}",company=company,title=title,location=location or "Not stated",sponsorship="Not stated",evidence="Not stated — eligibility screening not yet connected.",experience="Not stated",deadline="Not stated",description=desc,url=url,source=provider)
+    job = dict(id=f"{provider.lower()}:{slug}:{item['id']}",company=company,title=title,location=location or "Not stated",sponsorship="Not stated",evidence="Not stated — eligibility screening not yet connected.",experience="Not stated",deadline="Not stated",description=desc,url=url,source=provider)
+    job["mba_eligibility"] = eligibility(job)
+    job["career_families"] = classify(job)
+    return job
 
 def fetch_board(board):
     provider,slug,company=board
