@@ -1,20 +1,25 @@
 import streamlit as st
-from demo_data import JOBS, ALUMNI, STATUSES
+from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES
+from services.discovery import snapshot, refresh_jobs
 from storage import applications, save_status
 
 st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="wide")
 st.sidebar.title("Internship Assistant")
 page = st.sidebar.radio("Navigate", ["Discover","Job details","My applications","My résumés","Alumni"])
 student = st.sidebar.selectbox("Fictional student", ["Demo student A","Demo student B","Demo student C"])
-st.sidebar.caption("Course prototype • fictional records only")
+st.sidebar.caption("Course prototype • fictional students and alumni")
+mode = st.sidebar.radio("Inventory", ["Live employer feeds","Fictional demo"])
+live_jobs, sources = snapshot()
+JOBS = [j for j in live_jobs if j["active"]] if mode == "Live employer feeds" else DEMO_JOBS
 st.session_state.setdefault("resumes", {})
-st.session_state.setdefault("selected_job", JOBS[0]["id"])
+
 saved = applications(student)
 
 def detail(job):
     st.subheader(job["title"])
     st.caption(job["company"] + " | " + job["location"])
-    st.write(job["description"])
+    with st.expander("Job description"):
+        st.text(job["description"])
     st.write("**Sponsorship:** " + job["sponsorship"])
     st.caption(job["evidence"])
     st.write("**Experience:** " + job["experience"])
@@ -31,9 +36,23 @@ def detail(job):
 
 if page == "Discover":
     st.title("Find your next internship")
-    st.caption("Demo dataset • live discovery not connected")
+    if mode == "Live employer feeds":
+        st.caption("Public employer feeds • internship titles • eligibility screening pending")
+        if st.button("Refresh live inventory"):
+            with st.spinner("Fetching employer boards..."):
+                refresh_jobs()
+            st.rerun()
+        if not sources:
+            st.info("Click Refresh live inventory to fetch actual postings.")
+        with st.expander("Source status and last successful refresh", expanded=not bool(JOBS)):
+            for source in sources:
+                st.write(source["board"] + " | " + (source["success"] or "No successful refresh"))
+                if source["error"]:
+                    st.warning(source["error"] + " — previous inventory retained if available.")
+    else:
+        st.caption("Fictional demo dataset")
     a,b,c = st.columns(3)
-    a.metric("Demo openings", len(JOBS))
+    a.metric("Openings", len(JOBS))
     b.metric("Tracked roles", len(saved))
     c.metric("Applied", sum(v=="Applied" for v in saved.values()))
     query = st.text_input("Search roles, companies or locations").lower().strip()
@@ -49,22 +68,28 @@ if page == "Discover":
                and (not confirmed or j["deadline"]!="Not stated")]
     results.sort(key=lambda j:(j["deadline"]=="Not stated",j["deadline"]))
     st.subheader(f"{len(results)} matching internships")
-    for job in results:
+    limit = st.slider("Results to display", 10, 100, 20)
+    for job in results[:limit]:
         with st.container(border=True):
             detail(job)
 elif page == "Job details":
     st.title("Job details")
+    if not JOBS:
+        st.info("Refresh inventory on Discover first.")
+        st.stop()
     job_id = st.selectbox("Select posting", [j["id"] for j in JOBS], format_func=lambda x: next(j["title"] for j in JOBS if j["id"]==x))
     detail(next(j for j in JOBS if j["id"]==job_id))
 elif page == "My applications":
     st.title("My applications")
     if not saved:
         st.info("Save a role from Discover to get started.")
-    for job in JOBS:
+    for job in DEMO_JOBS + live_jobs:
         if job["id"] in saved:
             with st.container(border=True):
                 st.subheader(job["title"])
                 st.caption(job["company"]+" | Deadline: "+job["deadline"])
+                if job.get("active") is False:
+                    st.caption("No longer published in last successful feed.")
                 status=st.selectbox("Status",STATUSES,index=STATUSES.index(saved[job["id"]]),key=student+"-"+job["id"])
                 if status!=saved[job["id"]]:
                     save_status(student,job["id"],status)
