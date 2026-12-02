@@ -15,13 +15,13 @@ def configured():
 
 def canonical(url):
     p=urlsplit(url)
-    return urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path.rstrip("/"),"",""))
+    return urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path.rstrip("/"),p.query,""))
 
 def request_search(query):
     key=(os.getenv("TAVILY_API_KEY") or "").strip()
     if not key:
         raise RuntimeError("Set TAVILY_API_KEY in Streamlit secrets.")
-    data=json.dumps(dict(query=query,search_depth="basic",max_results=10,include_raw_content="markdown",include_answer=False,exclude_domains=["linkedin.com","indeed.com","glassdoor.com","ziprecruiter.com","handshake.com","reddit.com","simplify.jobs","jobright.ai","wayup.com"])).encode()
+    data=json.dumps(dict(query=query,search_depth="basic",max_results=20,include_raw_content="markdown",include_answer=False,country="united states",auto_parameters=False,exclude_domains=["linkedin.com","indeed.com","glassdoor.com","ziprecruiter.com","handshake.com","reddit.com","simplify.jobs","jobright.ai","wayup.com"])).encode()
     req=Request("https://api.tavily.com/search",data=data,headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
     try:
         with urlopen(req,timeout=30) as res:
@@ -38,24 +38,30 @@ def candidate(row):
     if p.scheme!="https" or not p.hostname or p.username or p.password:
         return None
     host=p.hostname.lower()
-    if not (host.endswith((".myworkdayjobs.com",".greenhouse.io",".lever.co",".ashbyhq.com",".smartrecruiters.com",".icims.com",".oraclecloud.com",".eightfold.ai")) or re.search(r"(?:^|\.)(?:jobs|careers|career|careersite)\.",host) or re.search(r"/(?:careers?|jobs?|jobdetails|job-detail|job-search|position)/",p.path,re.I)):
+    if not (host.endswith((".myworkdayjobs.com",".greenhouse.io",".lever.co",".ashbyhq.com",".smartrecruiters.com",".icims.com",".oraclecloud.com",".eightfold.ai")) or re.search(r"(?:^|\.)(?:jobs|careers|career|careersite)\.",host) or re.search(r"/(?:careers?|jobs?|jobdetails|job-detail|job-search|position|recruiting|requisitions|opportunities|vacancies|candidateexperience|jobposting|jobdetail|jobview)(?:/|[.-]|$)",p.path,re.I)):
         return None
-    title=row.get("title","").strip()
-    desc=row.get("raw_content") or ""
-    if not isinstance(desc,str) or not desc.strip() or len(desc)<200:
+    title=(row.get("title") or "").strip()
+    raw=row.get("raw_content") or ""
+    snippet=row.get("content") or ""
+    desc=raw if isinstance(raw,str) and raw.strip() else snippet
+    if not isinstance(desc,str) or not desc.strip():
+        return None
+    # Require a posting-specific title, not a search index or list of jobs.
+    if re.search(r"\b(?:search results|job search|all jobs|jobs in united states|open roles|job listings)\b",title,re.I):
         return None
     if re.search(r"\b(?:this (?:job|position|posting) (?:is no longer|has been filled|has expired)|no longer accepting applications|job not found)\b",desc,re.I):
         return None
-    job=dict(id="web:"+hashlib.sha256(url.encode()).hexdigest()[:24],title=title,company="Verify employer on source",location="Not stated",description=desc[:80000],url=url,source="Web search",sponsorship="Not stated",evidence="Not stated",experience="Not stated",deadline="Not stated")
+    job=dict(id="web:"+hashlib.sha256(url.encode()).hexdigest()[:24],title=title,company=p.hostname,location="Not stated",description=desc[:80000],url=url,source="Web search",sponsorship="Not stated",evidence="Not stated",experience="Not stated",deadline="Not stated")
     proof=eligibility(job)
     if not proof:
         return None
     job.update(proof)
+    job["evidence_level"]="Full search extract" if raw else "Search snippet"
     return job
 
 def init(con):
     con.execute("CREATE TABLE IF NOT EXISTS web_candidates (id TEXT PRIMARY KEY, payload TEXT, checked TEXT, review TEXT DEFAULT 'Pending')")
-    con.execute("CREATE TABLE IF NOT EXISTS web_search_log (family TEXT PRIMARY KEY, checked TEXT, returned INTEGER, accepted INTEGER, error TEXT)")
+    con.execute("CREATE TABLE IF NOT EXISTS web_search_log_v2 (family TEXT PRIMARY KEY, checked TEXT, returned INTEGER, accepted INTEGER, error TEXT)")
 
 def candidates():
     with db() as con:
@@ -86,8 +92,8 @@ def _discover(first_family, first_config):
     now=datetime.now(timezone.utc).isoformat(timespec="seconds")
     def run(item):
         family,(roles,skills)=item
-        terms=" OR ".join('"'+x+'"' for x in roles.split("|")[:3])
-        query=f'2027 summer MBA internship ({terms}) official employer careers apply'
+        terms=", ".join(x.replace("."," ") for x in roles.split("|")[:4])
+        query=f'Summer 2027 MBA internships in the United States: {family}, {terms}. Individual employer job postings accepting applications.'
         try:
             rows=request_search(query)
             jobs=[j for j in (candidate(r) for r in rows) if j]
@@ -120,3 +126,20 @@ def review_candidate(job_id,decision):
     with db() as con:
         init(con)
         con.execute("UPDATE web_candidates SET review=? WHERE id=?",(decision,job_id))
+
+def inventory_candidates():
+    """Expose screened web leads alongside feeds, without claiming they are open."""
+    now=datetime.now(timezone.utc)
+    rows=[]
+    for job in candidates():
+        try:
+            checked=datetime.fromisoformat(job["checked"])
+            recent=timedelta(0)<=now-checked<=timedelta(days=7)
+        except (ValueError,TypeError):
+            recent=False
+        job["active"]=recent and job.get("review")!="Rejected"
+        job["verification"]="Web lead — employer opening status not independently confirmed"
+        if job.get("company")=="Verify employer on source":
+            job["company"]=urlsplit(job["url"]).hostname or "Not stated"
+        rows.append(job)
+    return rows
