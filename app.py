@@ -3,7 +3,7 @@ from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES
 from services.discovery import snapshot, refresh_jobs
 from services.mba_search import eligibility, classify, explore, FAMILIES
 from storage import applications, save_status
-from services.web_discovery import configured, discover, candidates, diagnostics
+from services.agent_inventory import load_inventory, canonical
 
 st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="wide")
 st.sidebar.title("Internship Assistant")
@@ -12,7 +12,13 @@ student = st.sidebar.selectbox("Fictional student", ["Demo student A","Demo stud
 st.sidebar.caption("Course prototype • fictional students and alumni")
 mode = st.sidebar.radio("Inventory", ["Live employer feeds","Fictional demo"])
 live_jobs, sources = snapshot()
-JOBS = [j for j in live_jobs if j["active"] and eligibility(j)] if mode == "Live employer feeds" else DEMO_JOBS
+agent_jobs, agent_updated, agent_error = load_inventory()
+live_jobs = live_jobs + agent_jobs
+eligible_jobs = [j for j in live_jobs if j["active"] and eligibility(j)]
+unique_jobs = {}
+for j in eligible_jobs:
+    unique_jobs.setdefault(canonical(j["url"]), j)
+JOBS = list(unique_jobs.values()) if mode == "Live employer feeds" else DEMO_JOBS
 st.session_state.setdefault("resumes", {})
 
 saved = applications(student)
@@ -61,28 +67,10 @@ if page == "Discover":
     else:
         st.caption("Fictional demo dataset")
     if mode == "Live employer feeds":
-        with st.expander("Discover more internships across the web", expanded=True):
-            st.caption("Searches 20 MBA career families. Newly discovered Greenhouse and Lever boards are checked directly; other web candidates remain separate until verified.")
-            if not configured():
-                st.warning("Web discovery is not configured. The app owner must add TAVILY_API_KEY to Streamlit secrets.")
-            elif st.button("Search all MBA career families"):
-                with st.spinner("Searching public career pages..."):
-                    try:
-                        discover()
-                    except RuntimeError as exc:
-                        st.warning(str(exc))
-                    else:
-                        st.rerun()
-            logs = diagnostics()
-            if logs:
-                st.caption(f"{len(logs)} career searches recorded; {sum(x['returned'] for x in logs)} results; {sum(bool(x['error']) for x in logs)} errors.")
-                st.dataframe(logs, hide_index=True)
-            found = candidates()
-            st.write(f"{len(found)} evidence-screened candidates awaiting review")
-            for j in found[:100]:
-                st.write(j["title"])
-                st.caption("MBA: " + j["mba_evidence"][:500] + " | Term: " + j["term_evidence"])
-                st.link_button("Check original source", j["url"])
+        st.caption("Agent-published inventory: " + (str(agent_updated) if agent_updated else "Not published yet"))
+        st.caption(f"{sum(j['active'] for j in agent_jobs)} fresh agent-discovered postings before deduplication.")
+        if agent_error:
+            st.warning(agent_error)
     a,b,c = st.columns(3)
     a.metric("Openings", len(JOBS))
     b.metric("Tracked roles", len(saved))
@@ -114,8 +102,10 @@ if page == "Discover":
     if not results:
         st.info("No matching verified listings. Try a different filter or refresh the employer feeds.")
     st.subheader(f"{len(results)} matching internships")
-    limit = st.slider("Results to display", 10, 100, 20)
-    for job in results[:limit]:
+    page_size = 20
+    page_count = max(1, (len(results)+page_size-1)//page_size)
+    page_number = st.selectbox("Results page", list(range(1,page_count+1)))
+    for job in results[(page_number-1)*page_size:page_number*page_size]:
         with st.container(border=True):
             if search_mode == "Explore career pivots" and interests:
                 st.caption("Transferable skill overlap: " + ", ".join(explore(job, interests)[1]))
