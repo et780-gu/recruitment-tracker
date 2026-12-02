@@ -1,0 +1,88 @@
+"""Search the public web for job pages, not snippets. Candidates require review."""
+import os,json,re,hashlib
+from urllib.request import Request,urlopen
+from urllib.parse import urlsplit,urlunsplit
+from services.mba_search import FAMILIES,eligibility
+from datetime import datetime,timezone
+from storage import db
+from concurrent.futures import ThreadPoolExecutor
+
+def configured():
+    return bool(os.getenv("TAVILY_API_KEY"))
+
+def canonical(url):
+    p=urlsplit(url)
+    return urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path.rstrip("/"),"",""))
+
+def request_search(query):
+    key=os.getenv("TAVILY_API_KEY")
+    if not key:
+        raise RuntimeError("Set TAVILY_API_KEY in Streamlit secrets.")
+    data=json.dumps(dict(query=query,search_depth="basic",max_results=10,include_raw_content=True,include_answer=False,exclude_domains=["linkedin.com","indeed.com","glassdoor.com","ziprecruiter.com","handshake.com","reddit.com","simplify.jobs","jobright.ai","wayup.com"])).encode()
+    req=Request("https://api.tavily.com/search",data=data,headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
+    with urlopen(req,timeout=30) as res:
+        return json.load(res)["results"]
+
+def candidate(row):
+    url=row.get("url","")
+    p=urlsplit(url)
+    if p.scheme!="https" or not p.hostname or p.username or p.password:
+        return None
+    host=p.hostname.lower()
+    if not (host.endswith((".myworkdayjobs.com",".greenhouse.io",".lever.co",".ashbyhq.com",".smartrecruiters.com",".icims.com",".oraclecloud.com",".eightfold.ai")) or re.search(r"(?:^|\.)(?:jobs|careers|career|careersite)\.",host) or re.search(r"/(?:careers?|jobs?|jobdetails|job-detail|job-search|position)/",p.path,re.I)):
+        return None
+    title=row.get("title","").strip()
+    desc=row.get("raw_content") or ""
+    if not isinstance(desc,str) or not desc.strip() or len(desc)<200:
+        return None
+    if re.search(r"\b(?:this (?:job|position|posting) (?:is no longer|has been filled|has expired)|no longer accepting applications|job not found)\b",desc,re.I):
+        return None
+    job=dict(id="web:"+hashlib.sha256(url.encode()).hexdigest()[:24],title=title,company="Verify employer on source",location="Not stated",description=desc[:80000],url=url,source="Web search",sponsorship="Not stated",evidence="Not stated",experience="Not stated",deadline="Not stated")
+    proof=eligibility(job)
+    if not proof:
+        return None
+    job.update(proof)
+    return job
+
+def init(con):
+    con.execute("CREATE TABLE IF NOT EXISTS web_candidates (id TEXT PRIMARY KEY, payload TEXT, checked TEXT, review TEXT DEFAULT 'Pending')")
+    con.execute("CREATE TABLE IF NOT EXISTS web_search_log (family TEXT PRIMARY KEY, checked TEXT, returned INTEGER, accepted INTEGER, error TEXT)")
+
+def candidates():
+    with db() as con:
+        init(con)
+        return [dict(json.loads(r["payload"]),review=r["review"],checked=r["checked"]) for r in con.execute("SELECT * FROM web_candidates ORDER BY checked DESC")]
+
+def diagnostics():
+    with db() as con:
+        init(con)
+        return [dict(r) for r in con.execute("SELECT * FROM web_search_log ORDER BY family")]
+
+def discover():
+    now=datetime.now(timezone.utc).isoformat(timespec="seconds")
+    def run(item):
+        family,(roles,skills)=item
+        terms=" OR ".join('"'+x+'"' for x in roles.split("|")[:3])
+        query=f'2027 summer MBA internship ({terms}) official employer careers apply'
+        try:
+            rows=request_search(query)
+            jobs=[j for j in (candidate(r) for r in rows) if j]
+            return family,len(rows),jobs,None
+        except Exception as exc:
+            return family,0,[],type(exc).__name__
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results=list(pool.map(run,FAMILIES.items()))
+    with db() as con:
+        init(con)
+        for family,count,jobs,error in results:
+            con.execute("INSERT OR REPLACE INTO web_search_log VALUES (?,?,?,?,?)",(family,now,count,len(jobs),error))
+            for j in jobs:
+                con.execute("INSERT INTO web_candidates(id,payload,checked) VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,checked=excluded.checked",(j["id"],json.dumps(j),now))
+    return candidates()
+
+def review_candidate(job_id,decision):
+    if decision not in ("Approved","Rejected","Pending"):
+        raise ValueError("Invalid review")
+    with db() as con:
+        init(con)
+        con.execute("UPDATE web_candidates SET review=? WHERE id=?",(decision,job_id))
