@@ -6,6 +6,9 @@ from datetime import datetime, timezone
 from concurrent.futures import ThreadPoolExecutor
 from storage import db
 from services.mba_search import eligibility, classify
+from services.workday import SITES, fetch as fetch_workday
+import threading
+_REFRESH_LOCK = threading.Lock()
 
 BOARDS=[("Greenhouse","stripe","Stripe"),("Greenhouse","airbnb","Airbnb"),
 ("Greenhouse","databricks","Databricks"),("Greenhouse","cloudflare","Cloudflare"),
@@ -70,15 +73,23 @@ def snapshot():
     return jobs,sources
 
 def refresh_jobs():
+    if not _REFRESH_LOCK.acquire(blocking=False):
+        return snapshot()
+    try:
+        return _refresh_jobs()
+    finally:
+        _REFRESH_LOCK.release()
+
+def _refresh_jobs():
     def run(board):
-        key=board[0]+":"+board[1]
+        key=board[0]+":"+board[1]+(":"+board[3] if board[0]=="Workday" else "")
         now=datetime.now(timezone.utc).isoformat(timespec="seconds")
         try:
-            return key,now,fetch_board(board),None
+            return key,now,(fetch_workday(tuple(board[1:]), plain) if board[0]=="Workday" else fetch_board(board)),None
         except Exception as exc:
             return key,now,None,type(exc).__name__+": "+str(exc)[:200]
-    with ThreadPoolExecutor(max_workers=6) as pool:
-        results=list(pool.map(run,BOARDS))
+    with ThreadPoolExecutor(max_workers=12) as pool:
+        results=list(pool.map(run, BOARDS + [("Workday",)+site for site in SITES]))
     with db() as con:
         init(con)
         for key,now,jobs,error in results:

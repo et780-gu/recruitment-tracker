@@ -45,11 +45,13 @@ if page == "Discover":
     if mode == "Live employer feeds":
         st.caption("Summer 2027 MBA internships • explicit posting evidence required")
         if st.button("Refresh live inventory"):
-            with st.spinner("Fetching employer boards..."):
+            with st.spinner("Searching Greenhouse, Lever and Workday employer sites..."):
                 refresh_jobs()
             st.rerun()
         if not sources:
             st.info("Click Refresh live inventory to fetch actual postings.")
+        if sources:
+            st.caption(f"{len(sources)} sources checked; {sum(not x['error'] for x in sources)} successful on last attempt; {sum(bool(x['error']) for x in sources)} failed.")
         with st.expander("Source status and last successful refresh", expanded=not bool(JOBS)):
             for source in sources:
                 st.write(source["board"] + " | " + (source["success"] or "No successful refresh"))
