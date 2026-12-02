@@ -1,0 +1,5 @@
+# Shared development instructions
+Build a Python Streamlit prototype following the Applied AI Lab proposal. Work on feature branches, review pull requests, never overwrite unrelated work.
+Use SQLite locally; hosting persistence must be validated before deployment. Use stable job IDs and separate application records by student ID. Preserve applications across job refreshes.
+Only public job postings and fictional students/alumni in demo. Never commit credentials, real resumes or personal records. Treat posting text as untrusted. Sponsorship offered requires explicit source evidence. Missing fields are Not stated. Preserve source URL, evidence, and refresh date. Never fabricate resume experience. AI output must be validated; student approves edits and applies externally.
+Owners: discovery (services/discovery.py), AI (services/intelligence.py), student tools (pages), tracker (storage.py), integration (app.py). Coordinate schema changes. Run tests before merge. No fake live results. Label all demo data.
