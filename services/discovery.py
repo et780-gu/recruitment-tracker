@@ -81,6 +81,12 @@ def refresh_jobs():
         _REFRESH_LOCK.release()
 
 def _refresh_jobs():
+    _, previous = snapshot()
+    known = {r["board"]:r for r in previous}
+    def key_for(board):
+        return board[0]+":"+board[1]+(":"+board[3] if board[0]=="Workday" else "")
+    # Retry previously working sources and new configurations; failed-only endpoints are paused.
+    boards = [b for b in BOARDS + [("Workday",)+site for site in SITES] if key_for(b) not in known or known[key_for(b)]["success"]]
     def run(board):
         key=board[0]+":"+board[1]+(":"+board[3] if board[0]=="Workday" else "")
         now=datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -89,7 +95,7 @@ def _refresh_jobs():
         except Exception as exc:
             return key,now,None,type(exc).__name__+": "+str(exc)[:200]
     with ThreadPoolExecutor(max_workers=12) as pool:
-        results=list(pool.map(run, BOARDS + [("Workday",)+site for site in SITES]))
+        results=list(pool.map(run, boards))
     with db() as con:
         init(con)
         for key,now,jobs,error in results:
