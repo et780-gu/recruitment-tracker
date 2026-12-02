@@ -86,7 +86,11 @@ def _refresh_jobs():
     def key_for(board):
         return board[0]+":"+board[1]+(":"+board[3] if board[0]=="Workday" else "")
     # Retry previously working sources and new configurations; failed-only endpoints are paused.
-    boards = [b for b in BOARDS + [("Workday",)+site for site in SITES] if key_for(b) not in known or known[key_for(b)]["success"]]
+    with db() as con:
+        con.execute("CREATE TABLE IF NOT EXISTS discovered_boards (board TEXT PRIMARY KEY, config TEXT)")
+        dynamic=[tuple(json.loads(r["config"])) for r in con.execute("SELECT config FROM discovered_boards")]
+    configs={key_for(b):b for b in dynamic+BOARDS+[("Workday",)+site for site in SITES]}
+    boards = [b for key,b in configs.items() if key not in known or known[key]["success"]]
     def run(board):
         key=board[0]+":"+board[1]+(":"+board[3] if board[0]=="Workday" else "")
         now=datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -107,3 +111,46 @@ def _refresh_jobs():
                 con.execute("INSERT INTO inventory VALUES (?,?,?,1) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,active=1",(j["id"],key,json.dumps(j)))
             con.execute("INSERT INTO inventory_sources VALUES (?,?,?,NULL) ON CONFLICT(board) DO UPDATE SET checked=excluded.checked,success=excluded.success,error=NULL",(key,now,now))
     return snapshot()
+
+
+def refresh_discovered_boards(candidates):
+    """Discover new board slugs from search hits, then use the public feed itself."""
+    from urllib.parse import urlsplit
+    boards={}
+    for job in candidates:
+        p=urlsplit(job["url"])
+        parts=p.path.strip("/").split("/")
+        if not parts or not re.fullmatch(r"[A-Za-z0-9_-]+",parts[0]):
+            continue
+        slug=parts[0]
+        if p.hostname in ("boards.greenhouse.io","job-boards.greenhouse.io") and len(parts)>2 and parts[1]=="jobs":
+            provider="Greenhouse"
+        elif p.hostname in ("jobs.lever.co",) and len(parts)>1:
+            provider="Lever"
+        else:
+            continue
+        key=provider+":"+slug
+        boards[key]=(provider,slug,slug)
+    known={b[0]+":"+b[1]:b for b in BOARDS}
+    selected=[(key,known.get(key,board)) for key,board in boards.items()][:20]
+    def run(entry):
+        key,board=entry
+        try:
+            return key,fetch_board(board),None
+        except Exception as exc:
+            return key,None,type(exc).__name__
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results=list(pool.map(run,selected))
+    now=datetime.now(timezone.utc).isoformat(timespec="seconds")
+    with db() as con:
+        init(con)
+        con.execute("CREATE TABLE IF NOT EXISTS discovered_boards (board TEXT PRIMARY KEY, config TEXT)")
+        for key,rows,error in results:
+            if error:
+                con.execute("INSERT INTO inventory_sources VALUES (?,?,NULL,?) ON CONFLICT(board) DO UPDATE SET checked=excluded.checked,error=excluded.error",(key,now,error))
+                continue
+            con.execute("INSERT OR IGNORE INTO discovered_boards VALUES (?,?)",(key,json.dumps(boards[key])))
+            con.execute("UPDATE inventory SET active=0 WHERE board=?",(key,))
+            for j in rows:
+                con.execute("INSERT INTO inventory VALUES (?,?,?,1) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,active=1",(j["id"],key,json.dumps(j)))
+            con.execute("INSERT INTO inventory_sources VALUES (?,?,?,NULL) ON CONFLICT(board) DO UPDATE SET checked=excluded.checked,success=excluded.success,error=NULL",(key,now,now))
