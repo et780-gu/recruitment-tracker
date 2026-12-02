@@ -3,6 +3,7 @@ from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES
 from services.discovery import snapshot, refresh_jobs
 from services.mba_search import eligibility, classify, explore, FAMILIES
 from storage import applications, save_status
+from services.web_discovery import configured, discover, candidates, diagnostics
 
 st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="wide")
 st.sidebar.title("Internship Assistant")
@@ -51,7 +52,7 @@ if page == "Discover":
         if not sources:
             st.info("Click Refresh live inventory to fetch actual postings.")
         if sources:
-            st.caption(f"{len(sources)} sources checked; {sum(not x['error'] for x in sources)} successful on last attempt; {sum(bool(x['error']) for x in sources)} failed.")
+            st.caption(f"{len(sources)} historical sources; {sum(not x['error'] for x in sources)} last attempt successful; {sum(bool(x['error']) for x in sources)} last attempt failed (failed-only sources paused).")
         with st.expander("Source status and last successful refresh", expanded=not bool(JOBS)):
             for source in sources:
                 st.write(source["board"] + " | " + (source["success"] or "No successful refresh"))
@@ -59,6 +60,28 @@ if page == "Discover":
                     st.warning(source["error"] + " — previous inventory retained if available.")
     else:
         st.caption("Fictional demo dataset")
+    if mode == "Live employer feeds":
+        with st.expander("Discover more internships across the web", expanded=True):
+            st.caption("Searches 20 MBA career families. Web candidates require source and active-posting review before entering the main inventory.")
+            if not configured():
+                st.warning("Web discovery is not configured. The app owner must add TAVILY_API_KEY to Streamlit secrets.")
+            elif st.button("Search all MBA career families"):
+                with st.spinner("Searching public career pages..."):
+                    try:
+                        discover()
+                    except RuntimeError as exc:
+                        st.warning(str(exc))
+                st.rerun()
+            logs = diagnostics()
+            if logs:
+                st.caption(f"{len(logs)} career searches recorded; {sum(x['returned'] for x in logs)} results; {sum(bool(x['error']) for x in logs)} errors.")
+                st.dataframe(logs, hide_index=True)
+            found = candidates()
+            st.write(f"{len(found)} evidence-screened candidates awaiting review")
+            for j in found[:100]:
+                st.write(j["title"])
+                st.caption("MBA: " + j["mba_evidence"][:500] + " | Term: " + j["term_evidence"])
+                st.link_button("Check original source", j["url"])
     a,b,c = st.columns(3)
     a.metric("Openings", len(JOBS))
     b.metric("Tracked roles", len(saved))
