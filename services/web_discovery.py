@@ -3,7 +3,9 @@ import os,json,re,hashlib
 from urllib.request import Request,urlopen
 from urllib.parse import urlsplit,urlunsplit
 from services.mba_search import FAMILIES,eligibility
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
+import threading
+_SEARCH_LOCK=threading.Lock()
 from storage import db
 from concurrent.futures import ThreadPoolExecutor
 
@@ -59,6 +61,19 @@ def diagnostics():
         return [dict(r) for r in con.execute("SELECT * FROM web_search_log ORDER BY family")]
 
 def discover():
+    if not _SEARCH_LOCK.acquire(blocking=False):
+        raise RuntimeError('A web search is already running.')
+    try:
+        with db() as con:
+            init(con)
+            last=con.execute('SELECT MAX(checked) FROM web_search_log').fetchone()[0]
+        if last and datetime.now(timezone.utc)-datetime.fromisoformat(last)<timedelta(hours=12):
+            raise RuntimeError('Web search is limited to one batch every 12 hours on this app instance.')
+        return _discover()
+    finally:
+        _SEARCH_LOCK.release()
+
+def _discover():
     now=datetime.now(timezone.utc).isoformat(timespec="seconds")
     def run(item):
         family,(roles,skills)=item
@@ -78,6 +93,9 @@ def discover():
             con.execute("INSERT OR REPLACE INTO web_search_log VALUES (?,?,?,?,?)",(family,now,count,len(jobs),error))
             for j in jobs:
                 con.execute("INSERT INTO web_candidates(id,payload,checked) VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,checked=excluded.checked",(j["id"],json.dumps(j),now))
+    # Verify discovered public ATS boards independently; never promote search text alone.
+    from services.discovery import refresh_discovered_boards
+    refresh_discovered_boards([j for _,_,jobs,_ in results for j in jobs])
     return candidates()
 
 def review_candidate(job_id,decision):
