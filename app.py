@@ -1,6 +1,7 @@
 import streamlit as st
 from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES
 from services.discovery import snapshot, refresh_jobs
+from services.mba_search import eligibility, classify, explore, FAMILIES
 from storage import applications, save_status
 
 st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="wide")
@@ -10,7 +11,7 @@ student = st.sidebar.selectbox("Fictional student", ["Demo student A","Demo stud
 st.sidebar.caption("Course prototype • fictional students and alumni")
 mode = st.sidebar.radio("Inventory", ["Live employer feeds","Fictional demo"])
 live_jobs, sources = snapshot()
-JOBS = [j for j in live_jobs if j["active"]] if mode == "Live employer feeds" else DEMO_JOBS
+JOBS = [j for j in live_jobs if j["active"] and eligibility(j)] if mode == "Live employer feeds" else DEMO_JOBS
 st.session_state.setdefault("resumes", {})
 
 saved = applications(student)
@@ -20,6 +21,11 @@ def detail(job):
     st.caption(job["company"] + " | " + job["location"])
     with st.expander("Job description"):
         st.text(job["description"])
+    if mode == "Live employer feeds" and eligibility(job):
+        proof = eligibility(job)
+        st.caption("MBA eligibility: " + proof["mba_evidence"])
+        st.caption("Summer term evidence: " + proof["term_evidence"])
+    st.caption("Career areas: " + ", ".join(classify(job)))
     st.write("**Sponsorship:** " + job["sponsorship"])
     st.caption(job["evidence"])
     st.write("**Experience:** " + job["experience"])
@@ -37,7 +43,7 @@ def detail(job):
 if page == "Discover":
     st.title("Find your next internship")
     if mode == "Live employer feeds":
-        st.caption("Public employer feeds • internship titles • eligibility screening pending")
+        st.caption("Summer 2027 MBA internships • explicit posting evidence required")
         if st.button("Refresh live inventory"):
             with st.spinner("Fetching employer boards..."):
                 refresh_jobs()
@@ -55,22 +61,38 @@ if page == "Discover":
     a.metric("Openings", len(JOBS))
     b.metric("Tracked roles", len(saved))
     c.metric("Applied", sum(v=="Applied" for v in saved.values()))
-    query = st.text_input("Search roles, companies or locations").lower().strip()
+    search_mode = st.radio("Explore internships", ["All MBA internships","My career interests","Explore career pivots"], horizontal=True)
+    interests = st.multiselect("Career interests (optional)", list(FAMILIES))
+    if search_mode != "All MBA internships" and not interests:
+        st.info("Select one or more career interests. Until then, all roles are shown.")
+    if search_mode == "Explore career pivots":
+        st.caption("Rule-based skill overlap; not an AI-generated fit score or guarantee of qualification.")
+    query = st.text_input("Search roles, companies, locations or skills").lower().strip()
     a,b,c = st.columns(3)
     sponsorship = a.selectbox("Sponsorship", ["All","Offered","Not offered","Not stated"])
     experience = b.selectbox("Experience", ["All","0–2 years","Not stated"])
     location = c.selectbox("Location", ["All"]+sorted({j["location"] for j in JOBS}))
     confirmed = st.checkbox("Confirmed deadlines only")
-    results = [j for j in JOBS if query in (j["title"]+" "+j["company"]+" "+j["location"]).lower()
+    results = [j for j in JOBS if query in (j["title"]+" "+j["company"]+" "+j["location"]+" "+j["description"]+" "+" ".join(classify(j))).lower()
                and (sponsorship=="All" or j["sponsorship"]==sponsorship)
                and (experience=="All" or j["experience"]==experience)
                and (location=="All" or j["location"]==location)
                and (not confirmed or j["deadline"]!="Not stated")]
-    results.sort(key=lambda j:(j["deadline"]=="Not stated",j["deadline"]))
+    if interests and search_mode == "My career interests":
+        results = [j for j in results if explore(j, interests)[0]]
+    elif interests and search_mode == "Explore career pivots":
+        results = [j for j in results if not explore(j, interests)[0] and explore(j, interests)[1]]
+    results.sort(key=lambda j:(-len(explore(j, interests)[1]) if search_mode == "Explore career pivots" else 0,j["deadline"]=="Not stated",j["deadline"]))
+    if mode == "Live employer feeds":
+        st.caption(f"{sum(j['active'] and not eligibility(j) for j in live_jobs)} candidate listings withheld because MBA or Summer 2027 evidence is missing or conflicting.")
+    if not results:
+        st.info("No matching verified listings. Try a different filter or refresh the employer feeds.")
     st.subheader(f"{len(results)} matching internships")
     limit = st.slider("Results to display", 10, 100, 20)
     for job in results[:limit]:
         with st.container(border=True):
+            if search_mode == "Explore career pivots" and interests:
+                st.caption("Transferable skill overlap: " + ", ".join(explore(job, interests)[1]))
             detail(job)
 elif page == "Job details":
     st.title("Job details")
