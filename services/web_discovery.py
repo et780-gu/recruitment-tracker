@@ -1,6 +1,7 @@
 """Search the public web for job pages, not snippets. Candidates require review."""
 import os,json,re,hashlib
 from urllib.request import Request,urlopen
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit,urlunsplit
 from services.mba_search import FAMILIES,eligibility
 from datetime import datetime,timezone,timedelta
@@ -17,13 +18,19 @@ def canonical(url):
     return urlunsplit((p.scheme.lower(),p.netloc.lower(),p.path.rstrip("/"),"",""))
 
 def request_search(query):
-    key=os.getenv("TAVILY_API_KEY")
+    key=(os.getenv("TAVILY_API_KEY") or "").strip()
     if not key:
         raise RuntimeError("Set TAVILY_API_KEY in Streamlit secrets.")
-    data=json.dumps(dict(query=query,search_depth="basic",max_results=10,include_raw_content=True,include_answer=False,exclude_domains=["linkedin.com","indeed.com","glassdoor.com","ziprecruiter.com","handshake.com","reddit.com","simplify.jobs","jobright.ai","wayup.com"])).encode()
+    data=json.dumps(dict(query=query,search_depth="basic",max_results=10,include_raw_content="markdown",include_answer=False,exclude_domains=["linkedin.com","indeed.com","glassdoor.com","ziprecruiter.com","handshake.com","reddit.com","simplify.jobs","jobright.ai","wayup.com"])).encode()
     req=Request("https://api.tavily.com/search",data=data,headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
-    with urlopen(req,timeout=30) as res:
-        return json.load(res)["results"]
+    try:
+        with urlopen(req,timeout=30) as res:
+            return json.load(res)["results"]
+    except HTTPError as exc:
+        hints={400:"Invalid request",401:"Invalid or unauthorized API key",403:"Access denied",422:"Invalid request parameters",429:"Rate limit or quota reached",432:"API credits exhausted",433:"Plan limit reached"}
+        raise RuntimeError(f"HTTP {exc.code}: {hints.get(exc.code, 'Provider request failed')}") from None
+    except URLError:
+        raise RuntimeError("Network connection failed") from None
 
 def candidate(row):
     url=row.get("url","")
@@ -66,14 +73,16 @@ def discover():
     try:
         with db() as con:
             init(con)
-            last=con.execute('SELECT MAX(checked) FROM web_search_log').fetchone()[0]
+            last=con.execute('SELECT MAX(checked) FROM web_search_log WHERE error IS NULL').fetchone()[0]
         if last and datetime.now(timezone.utc)-datetime.fromisoformat(last)<timedelta(hours=12):
             raise RuntimeError('Web search is limited to one batch every 12 hours on this app instance.')
-        return _discover()
+        # First validate the API with a single real search; stop immediately on failure.
+        first_family, first_config = next(iter(FAMILIES.items()))
+        return _discover(first_family, first_config)
     finally:
         _SEARCH_LOCK.release()
 
-def _discover():
+def _discover(first_family, first_config):
     now=datetime.now(timezone.utc).isoformat(timespec="seconds")
     def run(item):
         family,(roles,skills)=item
@@ -84,9 +93,16 @@ def _discover():
             jobs=[j for j in (candidate(r) for r in rows) if j]
             return family,len(rows),jobs,None
         except Exception as exc:
-            return family,0,[],type(exc).__name__
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        results=list(pool.map(run,FAMILIES.items()))
+            return family,0,[],str(exc) if isinstance(exc,RuntimeError) else type(exc).__name__
+    first=run((first_family,first_config))
+    if first[3]:
+        with db() as con:
+            init(con)
+            con.execute("DELETE FROM web_search_log")
+            con.execute("INSERT INTO web_search_log VALUES (?,?,?,?,?)",(first_family,now,0,0,first[3]))
+        raise RuntimeError(first[3])
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        results=[first]+list(pool.map(run,[(k,v) for k,v in FAMILIES.items() if k!=first_family]))
     with db() as con:
         init(con)
         for family,count,jobs,error in results:
