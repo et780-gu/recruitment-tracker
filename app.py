@@ -62,7 +62,7 @@ if page == "Discover":
         st.caption("Fictional demo dataset")
     if mode == "Live employer feeds":
         with st.expander("Discover more internships across the web", expanded=True):
-            st.caption("Searches 20 MBA career families. Web candidates require source and active-posting review before entering the main inventory.")
+            st.caption("Searches 20 MBA career families. Newly discovered Greenhouse and Lever boards are checked directly; other web candidates remain separate until verified.")
             if not configured():
                 st.warning("Web discovery is not configured. The app owner must add TAVILY_API_KEY to Streamlit secrets.")
             elif st.button("Search all MBA career families"):
@@ -71,7 +71,8 @@ if page == "Discover":
                         discover()
                     except RuntimeError as exc:
                         st.warning(str(exc))
-                st.rerun()
+                    else:
+                        st.rerun()
             logs = diagnostics()
             if logs:
                 st.caption(f"{len(logs)} career searches recorded; {sum(x['returned'] for x in logs)} results; {sum(bool(x['error']) for x in logs)} errors.")
