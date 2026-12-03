@@ -1,5 +1,5 @@
 import unittest
-from services.mba_search import eligibility, summer_internship_evidence, classify, explore
+from services.mba_search import eligibility, masters_eligibility, summer_internship_evidence, classify, explore
 
 class TestMBASearch(unittest.TestCase):
     def test_positive(self):
@@ -22,6 +22,20 @@ class TestMBASearch(unittest.TestCase):
         ]:
             with self.subTest(title=title, description=description):
                 self.assertIsNone(summer_internship_evidence({"title": title, "description": description}))
+
+    def test_masters_screen(self):
+        for title, description, accepted in [
+            ("Summer 2027 MBA Intern", "", True),
+            ("Summer 2027 Strategy Intern", "Currently pursuing a master’s degree.", True),
+            ("Summer 2027 Research Intern", "Must be enrolled in a master's or PhD program.", True),
+            ("Summer 2027 PhD Intern", "Previous interns held a master's degree.", False),
+            ("Summer 2027 Research Intern", "Must be pursuing a PhD. Master's students are ineligible.", False),
+            ("Summer 2027 Research Intern", "Graduate students welcome.", False),
+            ("Summer 2027 Research Intern", "Team members have a master's degree.", False),
+            ("Summer 2027 Research Intern", "Master's degree preferred.", False),
+        ]:
+            with self.subTest(title=title, description=description):
+                self.assertEqual(bool(masters_eligibility({"title": title, "description": description})), accepted)
 
     def test_missing_term(self):
         self.assertIsNone(eligibility({"title":"MBA Intern","description":"Summer program."}))
