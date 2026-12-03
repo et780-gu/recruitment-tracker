@@ -3,7 +3,7 @@ import os,json,re,hashlib
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit,urlunsplit
-from services.mba_search import FAMILIES,eligibility
+from services.mba_search import FAMILIES,eligibility,masters_eligibility
 from datetime import datetime,timezone,timedelta
 import threading
 _SEARCH_LOCK=threading.Lock()
@@ -52,10 +52,11 @@ def candidate(row):
     if re.search(r"\b(?:this (?:job|position|posting) (?:is no longer|has been filled|has expired)|no longer accepting applications|job not found)\b",desc,re.I):
         return None
     job=dict(id="web:"+hashlib.sha256(url.encode()).hexdigest()[:24],title=title,company=p.hostname,location="Not stated",description=desc[:80000],url=url,source="Web search",sponsorship="Not stated",evidence="Not stated",experience="Not stated",deadline="Not stated")
-    proof=eligibility(job)
+    proof=masters_eligibility(job) or eligibility(job)
     if not proof:
         return None
     job.update(proof)
+    job.update(eligibility(job) or {})
     job["evidence_level"]="Full search extract" if raw else "Search snippet"
     return job
 
@@ -73,15 +74,18 @@ def diagnostics():
         init(con)
         return [dict(r) for r in con.execute("SELECT * FROM web_search_log ORDER BY family")]
 
+class RefreshDeferred(RuntimeError):
+    pass
+
 def discover():
     if not _SEARCH_LOCK.acquire(blocking=False):
-        raise RuntimeError('A web search is already running.')
+        raise RefreshDeferred('A web search is already running.')
     try:
         with db() as con:
             init(con)
             last=con.execute('SELECT MAX(checked) FROM web_search_log WHERE error IS NULL').fetchone()[0]
-        if last and datetime.now(timezone.utc)-datetime.fromisoformat(last)<timedelta(hours=12):
-            raise RuntimeError('Web search is limited to one batch every 12 hours on this app instance.')
+        if last and datetime.now(timezone.utc)-datetime.fromisoformat(last)<timedelta(hours=24):
+            raise RefreshDeferred('Web search is limited to one batch every 24 hours on this app instance.')
         # First validate the API with a single real search; stop immediately on failure.
         first_family, first_config = next(iter(FAMILIES.items()))
         return _discover(first_family, first_config)
@@ -92,8 +96,9 @@ def _discover(first_family, first_config):
     now=datetime.now(timezone.utc).isoformat(timespec="seconds")
     def run(item):
         family,(roles,skills)=item
-        terms=", ".join(x.replace("."," ") for x in roles.split("|")[:4])
-        query=f'Summer 2027 MBA internships in the United States: {family}, {terms}. Individual employer job postings accepting applications.'
+        terms=[x.replace("."," ") for x in roles.split("|")]
+        term=terms[datetime.now(timezone.utc).toordinal()%len(terms)]
+        query=f'Summer 2027 MBA internship {family} {term} United States employer careers application'
         try:
             rows=request_search(query)
             jobs=[j for j in (candidate(r) for r in rows) if j]
