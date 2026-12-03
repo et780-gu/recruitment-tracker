@@ -1,10 +1,11 @@
 import streamlit as st
 from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES
-from services.discovery import snapshot, refresh_jobs
-from services.mba_search import eligibility, masters_eligibility, classify, explore, FAMILIES
+from services.discovery import snapshot
+from services.mba_search import eligibility, masters_eligibility, mba_evidence, summer_internship_evidence, relevant_listing, classify, explore, FAMILIES, FIELDS
 from storage import applications, save_status
 from services.web_discovery import inventory_candidates, canonical
 from services.published_inventory import load as load_published
+from services.job_filters import UNKNOWN, deadline, geography, posting_details
 import logging
 logger = logging.getLogger(__name__)
 
@@ -37,8 +38,10 @@ for j in published:
 live_jobs = list(combined.values())
 unique = {}
 for job in live_jobs:
-    if job["active"] and masters_eligibility(job):
-        unique.setdefault(canonical(job["url"]), job)
+    if job["active"] and relevant_listing(job):
+        url = canonical(job["url"])
+        if url not in unique or (unique[url].get("verification") and not job.get("verification")):
+            unique[url] = job
 mba_matches = sum(bool(eligibility(job)) for job in unique.values())
 JOBS = list(unique.values()) if mode == "Live employer feeds" else DEMO_JOBS
 st.session_state.setdefault("resumes", {})
@@ -57,14 +60,21 @@ def detail(job):
     with st.expander("Job description"):
         st.text(job["description"])
     if mode == "Live employer feeds":
-        proof = masters_eligibility(job)
-        st.caption("Master’s eligibility evidence: " + proof["degree_evidence"])
-        st.caption("Summer term evidence: " + proof["term_evidence"])
+        proof = masters_eligibility(job) or {}
+        st.caption("MBA eligibility: " + (mba_evidence(job) or UNKNOWN))
+        if not mba_evidence(job) and proof:
+            st.caption("Master’s eligibility evidence: " + proof["degree_evidence"])
+        st.caption("Summer 2027 timing: " + (summer_internship_evidence(job) or UNKNOWN))
+    years, visas, minimum, due = posting_details(job)
     st.caption("Career areas: " + ", ".join(classify(job)))
-    st.write("**Sponsorship:** " + job["sponsorship"])
-    st.caption(job["evidence"])
-    st.write("**Experience:** " + job["experience"])
-    st.write("**Deadline:** " + job["deadline"])
+    st.write("**MBA year:** " + ", ".join(sorted(years)))
+    st.write("**Visa and work authorization:** " + (", ".join(visas) or UNKNOWN))
+    if visas:
+        with st.expander("Visa and work authorization evidence"):
+            for evidence in dict.fromkeys(visas.values()):
+                st.text(evidence)
+    st.write("**Required experience:** " + (f"{minimum}+ years" if minimum is not None else UNKNOWN))
+    st.write("**Application deadline:** " + (due.isoformat() if due else UNKNOWN))
     st.info("AI résumé matching and polishing are not connected yet.")
     if job["url"]:
         st.link_button("Check posting" if job.get("verification") else "Original posting", job["url"])
@@ -80,7 +90,7 @@ def detail(job):
 
 if page == "Dashboard":
     st.header("Internship dashboard")
-    st.caption("Summer 2027 master’s and MBA internships · Course prototype with fictional students and alumni")
+    st.caption("MBA internship search and application tracking · Course prototype with fictional students and alumni")
     roles, tracked, applied = st.columns(3)
     roles.metric("Listings and leads", len(JOBS), border=True)
     tracked.metric("Tracked roles", len(saved), border=True)
@@ -109,7 +119,7 @@ if page == "Dashboard":
 elif page == "Discover":
     st.header("Find your next internship")
     if mode == "Live employer feeds":
-        st.caption("Summer 2027 internships with explicit master’s or MBA eligibility.")
+        st.caption("Summer 2027 internships and MBA leads. Check the original posting for eligibility and timing.")
         if published_at:
             st.caption("Inventory last updated: " + published_at[:10])
         if st.button("Refresh live inventory"):
@@ -118,29 +128,74 @@ elif page == "Discover":
     else:
         st.caption("Fictional demo dataset")
     query = st.text_input("Search roles, companies, locations or skills").lower().strip()
-    search_mode = st.radio("Explore internships", ["All MBA internships","My career interests","Explore career pivots"], horizontal=True)
+    search_mode = st.radio("Explore internships", ["All listings","My career interests","Explore career pivots"], horizontal=True)
     interests = st.multiselect("Career interests (optional)", list(FAMILIES))
-    if search_mode != "All MBA internships" and not interests:
+    if search_mode != "All listings" and not interests:
         st.info("Select one or more career interests. Until then, all roles are shown.")
     if search_mode == "Explore career pivots":
         st.caption("Rule-based skill overlap; not an AI-generated fit score or guarantee of qualification.")
-    a,b,c = st.columns(3)
-    sponsorship = a.selectbox("Sponsorship", ["All","Offered","Not offered","Not stated"])
-    experience = b.selectbox("Experience", ["All","0–2 years","Not stated"])
-    location = c.selectbox("Location", ["All"]+sorted({j["location"] for j in JOBS}))
-    confirmed = st.checkbox("Confirmed deadlines only")
-    mba_only = mode == "Live employer feeds" and st.checkbox("Require explicit MBA eligibility evidence")
-    results = [j for j in JOBS if query in (j["title"]+" "+j["company"]+" "+j["location"]+" "+j["description"]+" "+" ".join(classify(j))).lower()
-               and (sponsorship=="All" or j["sponsorship"]==sponsorship)
-               and (experience=="All" or j["experience"]==experience)
-               and (location=="All" or j["location"]==location)
-               and (not confirmed or j["deadline"]!="Not stated")
-               and (not mba_only or eligibility(j))]
+    selected_fields = st.multiselect("Fields", list(FIELDS))
+    with st.expander("Eligibility, location and deadline filters"):
+        first, second = st.columns(2)
+        mba_year = first.selectbox("Year in MBA", ["Any", "First year", "Second year", UNKNOWN])
+        visa = second.selectbox("Visa and work authorization", [
+            "Any", "Sponsorship offered", "Sponsorship not offered",
+            "Work authorization required", "CPT accepted", "OPT accepted", UNKNOWN,
+        ])
+        experience = first.selectbox("Minimum years of experience required", [
+            "Any", "0 years", "1–2 years", "3–5 years", "6+ years", UNKNOWN,
+        ])
+        places = {job["id"]: geography(job) for job in JOBS}
+        country = second.selectbox("Country", ["Any"] + sorted({
+            nation for locations in places.values() for nation, _ in locations
+        }))
+        city = first.selectbox("City", ["Any"] + sorted({
+            city for locations in places.values() for nation, city in locations
+            if country == "Any" or nation == country
+        }), key=f"city_filter_{country}")
+        deadline_filter = second.selectbox("Application deadline", ["Any", "Date stated", UNKNOWN, "Due by date"])
+        due_by = st.date_input("Due on or before") if deadline_filter == "Due by date" else None
+        mba_only = mode == "Live employer feeds" and st.checkbox("Require explicit MBA eligibility and Summer 2027 evidence")
+
+    selected_families = set().union(*(FIELDS[field] for field in selected_fields))
+    details = {}
+    results = []
+    for job in JOBS:
+        categories = classify(job)
+        searchable = " ".join([job["title"], job["company"], job["location"], job["description"], *categories])
+        if query not in searchable.lower() or (selected_families and not selected_families.intersection(categories)):
+            continue
+        if mba_only and not eligibility(job):
+            continue
+        if not any(
+            (country == "Any" or country == nation) and (city == "Any" or city == locality)
+            for nation, locality in places[job["id"]]
+        ):
+            continue
+        years, visas, minimum, due = posting_details(job)
+        experience_band = (
+            UNKNOWN if minimum is None else "0 years" if minimum == 0 else
+            "1–2 years" if minimum <= 2 else "3–5 years" if minimum <= 5 else "6+ years"
+        )
+        if mba_year != "Any" and mba_year not in years:
+            continue
+        if visa != "Any" and visa not in (visas or {UNKNOWN}):
+            continue
+        if experience != "Any" and experience != experience_band:
+            continue
+        if deadline_filter == "Date stated" and due is None:
+            continue
+        if deadline_filter == UNKNOWN and due is not None:
+            continue
+        if due_by and (due is None or due > due_by):
+            continue
+        details[job["id"]] = due
+        results.append(job)
     if interests and search_mode == "My career interests":
         results = [j for j in results if explore(j, interests)[0]]
     elif interests and search_mode == "Explore career pivots":
         results = [j for j in results if not explore(j, interests)[0] and explore(j, interests)[1]]
-    results.sort(key=lambda j:(-len(explore(j, interests)[1]) if search_mode == "Explore career pivots" else 0,j["deadline"]=="Not stated",j["deadline"]))
+    results.sort(key=lambda j:(-len(explore(j, interests)[1]) if search_mode == "Explore career pivots" else 0,details[j["id"]] is None, details[j["id"]]))
     if mode == "Live employer feeds":
         st.caption(f"{mba_matches} listings and leads have explicit MBA evidence before filters.")
     if not results:
@@ -168,7 +223,8 @@ elif page == "My applications":
         if job["id"] in saved:
             with st.container(border=True):
                 st.subheader(job["title"])
-                st.caption(job["company"]+" | Deadline: "+job["deadline"])
+                due = deadline(job)
+                st.caption(job["company"] + " | Deadline: " + (due.isoformat() if due else UNKNOWN))
                 if job.get("active") is False:
                     st.caption("No longer published in last successful feed.")
                 status=st.selectbox("Status",STATUSES,index=STATUSES.index(saved[job["id"]]),key=student+"-"+job["id"])

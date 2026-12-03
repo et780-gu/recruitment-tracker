@@ -47,3 +47,19 @@ class TestMBASearch(unittest.TestCase):
         direct,skills=explore(j,["Marketing"])
         self.assertFalse(direct)
         self.assertIn("customer research",skills)
+
+
+class TestBroaderInventory(unittest.TestCase):
+    def test_screen_retains_relevant_roles_and_rejects_conflicts(self):
+        from services.mba_search import relevant_listing
+
+        for title, description, expected in [
+            ("Strategy Intern", "June 1–August 13, 2027.", True),
+            ("MBA Marketing Intern", "Dates will be announced.", True),
+            ("Summer 2027 Operations Intern", "PhD students only.", False),
+            ("Summer 2027 Finance Intern", "Undergraduate students only.", False),
+            ("Summer 2026 MBA Marketing Intern", "", False),
+            ("Software Intern", "Summer 2027.", False),
+        ]:
+            with self.subTest(title=title):
+                self.assertEqual(relevant_listing({"title": title, "description": description}), expected)

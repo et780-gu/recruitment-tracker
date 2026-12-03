@@ -3,7 +3,7 @@ import os,json,re,hashlib
 from urllib.request import Request,urlopen
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit,urlunsplit
-from services.mba_search import FAMILIES,eligibility,masters_eligibility
+from services.mba_search import FAMILIES, relevant_listing
 from datetime import datetime,timezone,timedelta
 import threading
 _SEARCH_LOCK=threading.Lock()
@@ -21,7 +21,7 @@ def request_search(query):
     key=(os.getenv("TAVILY_API_KEY") or "").strip()
     if not key:
         raise RuntimeError("Set TAVILY_API_KEY in Streamlit secrets.")
-    data=json.dumps(dict(query=query,search_depth="basic",max_results=20,include_raw_content="markdown",include_answer=False,country="united states",auto_parameters=False,exclude_domains=["linkedin.com","indeed.com","glassdoor.com","ziprecruiter.com","handshake.com","reddit.com","simplify.jobs","jobright.ai","wayup.com"])).encode()
+    data=json.dumps(dict(query=query,search_depth="basic",max_results=20,include_raw_content="markdown",include_answer=False,auto_parameters=False,exclude_domains=["linkedin.com","indeed.com","glassdoor.com","ziprecruiter.com","handshake.com","reddit.com","simplify.jobs","jobright.ai","wayup.com"])).encode()
     req=Request("https://api.tavily.com/search",data=data,headers={"Authorization":"Bearer "+key,"Content-Type":"application/json"})
     try:
         with urlopen(req,timeout=30) as res:
@@ -51,12 +51,10 @@ def candidate(row):
         return None
     if re.search(r"\b(?:this (?:job|position|posting) (?:is no longer|has been filled|has expired)|no longer accepting applications|job not found)\b",desc,re.I):
         return None
-    job=dict(id="web:"+hashlib.sha256(url.encode()).hexdigest()[:24],title=title,company=p.hostname,location="Not stated",description=desc[:80000],url=url,source="Web search",sponsorship="Not stated",evidence="Not stated",experience="Not stated",deadline="Not stated")
-    proof=masters_eligibility(job) or eligibility(job)
-    if not proof:
+    location = re.search(r"(?im)^\s*(?:[-*] )?\*{0,2}(?:job )?location\*{0,2}:\*{0,2}[ \t]*([^\n]{2,100})$", desc)
+    job=dict(id="web:"+hashlib.sha256(url.encode()).hexdigest()[:24],title=title,company=p.hostname,location=location[1].strip(" *") if location else "Not stated",description=desc[:80000],url=url,source="Web search",sponsorship="Not stated",evidence="Not stated",experience="Not stated",deadline="Not stated")
+    if not relevant_listing(job):
         return None
-    job.update(proof)
-    job.update(eligibility(job) or {})
     job["evidence_level"]="Full search extract" if raw else "Search snippet"
     return job
 
@@ -98,7 +96,8 @@ def _discover(first_family, first_config):
         family,(roles,skills)=item
         terms=[x.replace("."," ") for x in roles.split("|")]
         term=terms[datetime.now(timezone.utc).toordinal()%len(terms)]
-        query=f'Summer 2027 MBA internship {family} {term} United States employer careers application'
+        degree = ('MBA', 'graduate', 'business')[datetime.now(timezone.utc).toordinal() % 3]
+        query=f'Summer 2027 {degree} internship {family} {term} employer careers application'
         try:
             rows=request_search(query)
             jobs=[j for j in (candidate(r) for r in rows) if j]
