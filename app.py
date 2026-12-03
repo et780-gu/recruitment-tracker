@@ -36,13 +36,15 @@ for j in published:
     if not old or j.get("checked","") >= old.get("checked",""):
         combined[j["id"]] = j
 live_jobs = list(combined.values())
+# Discover uses the scheduled, durable inventory only. Local records remain
+# available for application history, but cannot crowd out published MBA roles.
 unique = {}
-for job in live_jobs:
-    if job["active"] and relevant_listing(job):
+for job in published:
+    if job["active"] and eligibility(job):
         url = canonical(job["url"])
         if url not in unique or (unique[url].get("verification") and not job.get("verification")):
             unique[url] = job
-mba_matches = sum(bool(eligibility(job)) for job in unique.values())
+mba_matches = len(unique)
 JOBS = list(unique.values()) if mode == "Live employer feeds" else DEMO_JOBS
 st.session_state.setdefault("resumes", {})
 
@@ -119,9 +121,11 @@ if page == "Dashboard":
 elif page == "Discover":
     st.header("Find your next internship")
     if mode == "Live employer feeds":
-        st.caption("Summer 2027 internships and MBA leads. Check the original posting for eligibility and timing.")
+        st.caption("Summer 2027 MBA internships and leads from the scheduled inventory.")
         if published_at:
             st.caption("Inventory last updated: " + published_at[:10])
+        else:
+            st.warning("The scheduled inventory is not available yet.")
         if st.button("Refresh live inventory"):
             # Reload the latest published inventory; network discovery is scheduled separately.
             st.rerun()
@@ -155,7 +159,7 @@ elif page == "Discover":
         }), key=f"city_filter_{country}")
         deadline_filter = second.selectbox("Application deadline", ["Any", "Date stated", UNKNOWN, "Due by date"])
         due_by = st.date_input("Due on or before") if deadline_filter == "Due by date" else None
-        mba_only = mode == "Live employer feeds" and st.checkbox("Require explicit MBA eligibility and Summer 2027 evidence")
+        mba_only = mode == "Live employer feeds"
 
     selected_families = set().union(*(FIELDS[field] for field in selected_fields))
     details = {}
@@ -195,7 +199,7 @@ elif page == "Discover":
         results = [j for j in results if explore(j, interests)[0]]
     elif interests and search_mode == "Explore career pivots":
         results = [j for j in results if not explore(j, interests)[0] and explore(j, interests)[1]]
-    results.sort(key=lambda j:(-len(explore(j, interests)[1]) if search_mode == "Explore career pivots" else 0,details[j["id"]] is None, details[j["id"]]))
+    results.sort(key=lambda j:(-len(explore(j, interests)[1]) if search_mode == "Explore career pivots" else 0,details[j["id"]] is None, details[j["id"]],j["title"].lower()))
     if mode == "Live employer feeds":
         st.caption(f"{mba_matches} listings and leads have explicit MBA evidence before filters.")
     if not results:
