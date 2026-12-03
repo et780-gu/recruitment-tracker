@@ -90,7 +90,8 @@ def _refresh_jobs():
         con.execute("CREATE TABLE IF NOT EXISTS discovered_boards (board TEXT PRIMARY KEY, config TEXT)")
         dynamic=[tuple(json.loads(r["config"])) for r in con.execute("SELECT config FROM discovered_boards")]
     configs={key_for(b):b for b in dynamic+BOARDS+[("Workday",)+site for site in SITES]}
-    boards = [b for key,b in configs.items() if key not in known or known[key]["success"]]
+    boards = [b for key,b in configs.items() if key in known and known[key]["success"] and not known[key]["error"]]
+    # New boards are discovered from actual search hits, never speculative endpoints.
     def run(board):
         key=board[0]+":"+board[1]+(":"+board[3] if board[0]=="Workday" else "")
         now=datetime.now(timezone.utc).isoformat(timespec="seconds")
