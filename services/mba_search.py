@@ -3,7 +3,7 @@ import re
 
 MBA=r"(?:M\.?\s*B\.?\s*A\.?|master(?:'s|s)?\s+(?:degree\s+)?(?:in|of)\s+business administration)"
 TERM=r"(?:summer\s*(?:of\s+)?2027|2027\s+summer|(?:may|june|jul(?:y)?)\s+(?:\d{1,2},?\s+)?2027\s*(?:[-–—]|through|to)\s*(?:august|september))"
-def eligibility(job):
+def summer_internship_evidence(job):
     title=job.get("title","")
     description=job.get("description","")
     text=title+"\n"+description
@@ -13,6 +13,16 @@ def eligibility(job):
         return None
     if not re.search(r"\b(?:interns?|internship|summer\s+associate|summer\s+analyst|associate\s+intern|co[- ]?op)\b",title,re.I):
         return None
+    term = re.search(r"\b" + TERM + r"\b", text, re.I)
+    return term.group(0) if term else None
+
+
+def eligibility(job):
+    term = summer_internship_evidence(job)
+    if term is None:
+        return None
+    title = job.get("title", "")
+    description = job.get("description", "")
     mba=re.search(r"\b"+MBA+r"\b",title,re.I)
     mba_source=title if mba else None
     if not mba:
@@ -22,10 +32,9 @@ def eligibility(job):
                 if not re.search(r"\b(?:not|no|excluding|except)\b.{0,25}\b"+MBA,sentence,re.I):
                     mba_source=sentence.strip()
                     break
-    term=re.search(r"\b"+TERM+r"\b",text,re.I)
-    if not mba_source or not term:
+    if not mba_source:
         return None
-    return {"mba_evidence":mba_source,"term_evidence":term.group(0)}
+    return {"mba_evidence":mba_source,"term_evidence":term}
 
 # Career families, role synonyms and transferable skills.
 FAMILIES={
