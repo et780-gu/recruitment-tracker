@@ -39,6 +39,11 @@ h3 {font-size:1.13rem!important;font-weight:650!important}
 .chips {display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
 .chip {background:#eaf0f7;color:#314d6c;border-radius:7px;padding:4px 8px;font-size:.72rem;font-weight:600}
 .lead {font-size:.75rem;color:#53677f;margin:4px 0 8px;overflow-wrap:anywhere}
+.st-key-compact-pagination {width:fit-content;max-width:100%;margin:0 auto}
+.st-key-compact-pagination [data-testid="stHorizontalBlock"] {display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.st-key-compact-pagination [data-testid="stColumn"] {flex:0 0 auto!important;width:auto!important;min-width:0!important}
+.st-key-compact-pagination .stButton button {width:auto!important;min-width:38px;min-height:36px;padding:4px 10px;white-space:nowrap;font-size:.85rem}
+.st-key-compact-pagination [data-testid="stCaptionContainer"] {text-align:center}
 @media(max-width:700px){.block-container{padding:1.4rem 1rem 3rem}.hero{padding:1.3rem}.hero h2{font-size:1.55rem!important}}
 </style>
 """
