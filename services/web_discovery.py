@@ -71,17 +71,20 @@ def candidates():
 def diagnostics():
     with db() as con:
         init(con)
-        return [dict(r) for r in con.execute("SELECT * FROM web_search_log ORDER BY family")]
+        return [dict(r) for r in con.execute("SELECT * FROM web_search_log_v2 ORDER BY family")]
+
+class RefreshDeferred(RuntimeError):
+    pass
 
 def discover():
     if not _SEARCH_LOCK.acquire(blocking=False):
-        raise RuntimeError('A web search is already running.')
+        raise RefreshDeferred('A web search is already running.')
     try:
         with db() as con:
             init(con)
-            last=con.execute('SELECT MAX(checked) FROM web_search_log WHERE error IS NULL').fetchone()[0]
-        if last and datetime.now(timezone.utc)-datetime.fromisoformat(last)<timedelta(hours=12):
-            raise RuntimeError('Web search is limited to one batch every 12 hours on this app instance.')
+            last=con.execute('SELECT MAX(checked) FROM web_search_log_v2 WHERE error IS NULL').fetchone()[0]
+        if last and datetime.now(timezone.utc)-datetime.fromisoformat(last)<timedelta(hours=24):
+            raise RefreshDeferred('Web search is limited to one batch every 24 hours on this app instance.')
         # First validate the API with a single real search; stop immediately on failure.
         first_family, first_config = next(iter(FAMILIES.items()))
         return _discover(first_family, first_config)
@@ -104,15 +107,15 @@ def _discover(first_family, first_config):
     if first[3]:
         with db() as con:
             init(con)
-            con.execute("DELETE FROM web_search_log")
-            con.execute("INSERT INTO web_search_log VALUES (?,?,?,?,?)",(first_family,now,0,0,first[3]))
+            con.execute("DELETE FROM web_search_log_v2")
+            con.execute("INSERT INTO web_search_log_v2 VALUES (?,?,?,?,?)",(first_family,now,0,0,first[3]))
         raise RuntimeError(first[3])
     with ThreadPoolExecutor(max_workers=2) as pool:
         results=[first]+list(pool.map(run,[(k,v) for k,v in FAMILIES.items() if k!=first_family]))
     with db() as con:
         init(con)
         for family,count,jobs,error in results:
-            con.execute("INSERT OR REPLACE INTO web_search_log VALUES (?,?,?,?,?)",(family,now,count,len(jobs),error))
+            con.execute("INSERT OR REPLACE INTO web_search_log_v2 VALUES (?,?,?,?,?)",(family,now,count,len(jobs),error))
             for j in jobs:
                 con.execute("INSERT INTO web_candidates(id,payload,checked) VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload,checked=excluded.checked",(j["id"],json.dumps(j),now))
     # Verify discovered public ATS boards independently; never promote search text alone.
