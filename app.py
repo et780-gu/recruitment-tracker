@@ -1,5 +1,7 @@
+from datetime import date
+
 import streamlit as st
-from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES
+from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES, DEMO_RESUMES, DEMO_ROLE_REQUIREMENTS
 from services.discovery import snapshot, refresh_jobs
 from services.mba_search import eligibility, classify, explore, FAMILIES
 from storage import applications, save_status
@@ -40,7 +42,27 @@ def detail(job):
     st.caption(job["evidence"])
     st.write("**Experience:** " + job["experience"])
     st.write("**Deadline:** " + job["deadline"])
-    st.info("AI résumé matching and polishing are not connected yet.")
+    if mode == "Fictional demo":
+        requirements = DEMO_ROLE_REQUIREMENTS.get(job["id"], ())
+        matches = {
+            name: [phrase for phrase in requirements if phrase in resume.lower()]
+            for name, resume in DEMO_RESUMES.items()
+        }
+        best_name = max(matches, key=lambda name: len(matches[name]))
+        best = matches[best_name]
+        if best and sum(len(phrases) == len(best) for phrases in matches.values()) == 1:
+            st.write(f"**Suggested fictional résumé:** {best_name}")
+            st.caption(f"Matching phrases in the sample résumé: {', '.join(best)}.")
+        else:
+            st.caption("No clear match across the sample résumés.")
+    else:
+        st.info("Résumé matching for live postings is not connected yet.")
+    alumni = [record for record in ALUMNI if record["company"].strip().casefold() == job["company"].strip().casefold()]
+    with st.expander("Alumni at this employer (fictional directory)"):
+        if alumni:
+            st.dataframe([{field: record[field] for field in ("name", "role")} for record in alumni], hide_index=True)
+        else:
+            st.caption("No matching records in the fictional directory.")
     if job["url"]:
         st.link_button("Check posting" if job.get("verification") else "Original posting", job["url"])
     else:
@@ -142,13 +164,24 @@ elif page == "My applications":
             with st.container(border=True):
                 st.subheader(job["title"])
                 st.caption(job["company"]+" | Deadline: "+job["deadline"])
+                if saved[job["id"]] == "Saved" and job.get("active") is not False:
+                    try:
+                        deadline = date.fromisoformat(job["deadline"])
+                    except ValueError:
+                        deadline = None
+                    if deadline is not None:
+                        days_left = (deadline - date.today()).days
+                        if days_left == 0:
+                            st.warning("Application due today.")
+                        elif days_left > 0:
+                            st.info(f"Saved role deadline: {deadline.isoformat()} ({days_left} days left).")
                 if job.get("active") is False:
                     st.caption("No longer published in last successful feed.")
                 status=st.selectbox("Status",STATUSES,index=STATUSES.index(saved[job["id"]]),key=student+"-"+job["id"])
                 if status!=saved[job["id"]]:
                     save_status(student,job["id"],status)
                     st.rerun()
-    st.caption("Scheduled reminders are not connected.")
+    st.caption("Deadline reminders appear here for saved roles with confirmed upcoming dates.")
 elif page == "My résumés":
     st.title("My résumés")
     st.warning("Use fictional résumés only. Files stay in this browser session and are not sent to an AI provider.")

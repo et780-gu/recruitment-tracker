@@ -9,3 +9,15 @@ ALUMNI = [
     for i in range(150)
 ]
 STATUSES = ["Saved","Applied","Interviewing","Offer","Rejected","Drop"]
+
+
+DEMO_RESUMES = {
+    "Marketing résumé": "Fictional project: Conducted customer research and translated survey findings into product positioning.",
+    "Strategy résumé": "Fictional project: Analyzed markets and presented strategic recommendations for a mock expansion.",
+}
+
+DEMO_ROLE_REQUIREMENTS = {
+    "demo-1": ("customer research", "product positioning"),
+    "demo-2": ("analyze markets", "analyzed markets", "strategic recommendations"),
+    "demo-3": ("design surveys", "synthesize customer insights"),
+}
