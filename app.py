@@ -1,7 +1,7 @@
 import streamlit as st
 from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES
 from services.discovery import snapshot, refresh_jobs
-from services.mba_search import eligibility, classify, explore, FAMILIES
+from services.mba_search import eligibility, summer_internship_evidence, classify, explore, FAMILIES
 from storage import applications, save_status
 from services.web_discovery import configured, discover, diagnostics, inventory_candidates, canonical
 
@@ -25,6 +25,10 @@ unique = {}
 for j in live_jobs:
     if j["active"] and eligibility(j):
         unique.setdefault(canonical(j["url"]),j)
+mba_matches = len(unique)
+for job in live_jobs:
+    if job["active"] and not job.get("verification") and summer_internship_evidence(job):
+        unique.setdefault(canonical(job["url"]), job)
 JOBS = list(unique.values()) if mode == "Live employer feeds" else DEMO_JOBS
 st.session_state.setdefault("resumes", {})
 
@@ -41,10 +45,14 @@ def detail(job):
         st.caption("Search checked: " + job["checked"])
     with st.expander("Job description"):
         st.text(job["description"])
-    if mode == "Live employer feeds" and eligibility(job):
+    if mode == "Live employer feeds":
         proof = eligibility(job)
-        st.caption("MBA eligibility: " + proof["mba_evidence"])
-        st.caption("Summer term evidence: " + proof["term_evidence"])
+        if proof:
+            st.caption("MBA eligibility: " + proof["mba_evidence"])
+            st.caption("Summer term evidence: " + proof["term_evidence"])
+        else:
+            st.caption("MBA eligibility: Not stated. Check the employer posting before applying.")
+            st.caption("Summer term evidence: " + summer_internship_evidence(job))
     st.caption("Career areas: " + ", ".join(classify(job)))
     st.write("**Sponsorship:** " + job["sponsorship"])
     st.caption(job["evidence"])
@@ -76,7 +84,7 @@ if page == "Dashboard":
         st.caption("You’re viewing fictional postings.")
     elif JOBS:
         web_leads = sum(bool(job.get("verification")) for job in JOBS)
-        st.caption(f"{web_leads} of the current results are web leads whose opening status is unconfirmed.")
+        st.caption(f"{mba_matches} listings have explicit MBA evidence. {web_leads} are web leads whose opening status is unconfirmed.")
     else:
         st.caption("Open Discover to refresh employer feeds or search for internships.")
     st.button("Browse internships", type="primary", on_click=navigate, args=("Discover",))
@@ -94,7 +102,7 @@ if page == "Dashboard":
 elif page == "Discover":
     st.header("Find your next internship")
     if mode == "Live employer feeds":
-        st.caption("Summer 2027 MBA internships • explicit posting evidence required")
+        st.caption("Summer 2027 internships. Check each posting for MBA eligibility.")
         if st.button("Refresh live inventory"):
             with st.spinner("Searching Greenhouse, Lever and Workday employer sites..."):
                 refresh_jobs()
@@ -140,18 +148,20 @@ elif page == "Discover":
     experience = b.selectbox("Experience", ["All","0–2 years","Not stated"])
     location = c.selectbox("Location", ["All"]+sorted({j["location"] for j in JOBS}))
     confirmed = st.checkbox("Confirmed deadlines only")
+    mba_only = mode == "Live employer feeds" and st.checkbox("Require explicit MBA eligibility evidence")
     results = [j for j in JOBS if query in (j["title"]+" "+j["company"]+" "+j["location"]+" "+j["description"]+" "+" ".join(classify(j))).lower()
                and (sponsorship=="All" or j["sponsorship"]==sponsorship)
                and (experience=="All" or j["experience"]==experience)
                and (location=="All" or j["location"]==location)
-               and (not confirmed or j["deadline"]!="Not stated")]
+               and (not confirmed or j["deadline"]!="Not stated")
+               and (not mba_only or eligibility(j))]
     if interests and search_mode == "My career interests":
         results = [j for j in results if explore(j, interests)[0]]
     elif interests and search_mode == "Explore career pivots":
         results = [j for j in results if not explore(j, interests)[0] and explore(j, interests)[1]]
     results.sort(key=lambda j:(-len(explore(j, interests)[1]) if search_mode == "Explore career pivots" else 0,j["deadline"]=="Not stated",j["deadline"]))
     if mode == "Live employer feeds":
-        st.caption(f"{sum(j['active'] and not eligibility(j) for j in live_jobs)} candidate listings withheld because MBA or Summer 2027 evidence is missing or conflicting.")
+        st.caption(f"{mba_matches} listings and leads have explicit MBA evidence before filters.")
     if not results:
         st.info("No matching listings or screened leads. Try a different filter or refresh the search.")
     st.subheader(f"{len(results)} matching listings and leads")
