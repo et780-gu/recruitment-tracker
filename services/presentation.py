@@ -79,7 +79,7 @@ def logo_tile(company):
     image = LOGOS / (slug + ".png")
     if slug and image.is_file():
         encoded = b64encode(image.read_bytes()).decode("ascii")
-        return f'<span class="employer-tile"><img src="data:image/png;base64,{encoded}" alt="{name}"></span>'
+        return f'<span class="employer-tile" title="{name}"><img src="data:image/png;base64,{encoded}" alt="{name}"></span>'
     return f'<span class="employer-tile" role="img" aria-label="{name}" title="{name}">{initial}</span>'
 
 

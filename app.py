@@ -15,9 +15,10 @@ logger = logging.getLogger(__name__)
 st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="wide")
 apply_style()
 with st.container(key="internship-navigation"):
-    st.markdown('<div class="brand">Internship <span>Assistant</span></div>', unsafe_allow_html=True)
-    page = st.radio("Navigate", ["Dashboard", "Discover", "Job details", "My applications", "My résumés", "Alumni"], horizontal=True, label_visibility="collapsed", key="current_page", index=1)
-student = "Demo student A"
+    nav, persona = st.columns([4, 1], gap="medium")
+    nav.markdown('<div class="brand">Internship <span>Assistant</span></div>', unsafe_allow_html=True)
+    page = nav.radio("Navigate", ["Dashboard", "Discover", "Job details", "My applications", "My résumés", "Alumni"], horizontal=True, label_visibility="collapsed", key="current_page", index=1)
+    student = persona.selectbox("Demo student", ["Demo student A", "Demo student B", "Demo student C"], key="demo_persona")
 mode = "Live employer feeds"
 
 # Reuse the public index across reruns. File changes invalidate it immediately.
@@ -122,8 +123,8 @@ if page == "Dashboard":
     if saved:
         for job in (job for job in DEMO_JOBS + live_jobs if job["id"] in saved):
             with st.container(border=True):
-                st.text(job["title"])
-                st.caption(f"{display_employer(job)} · {saved[job['id']]}")
+                role_header(job, ())
+                st.caption(saved[job["id"]])
         st.button("Manage applications", on_click=navigate, args=("My applications",))
     else:
         st.caption("Save a role from Discover to start tracking it.")
@@ -219,7 +220,7 @@ elif page == "Discover":
     with feed:
         st.subheader(f"{len(results)} matching listings and leads")
         if not results:
-            st.info("No roles with explicit sponsorship wording match these filters." if visa == "Sponsorship offered" else "No listings match these filters.")
+            st.info("No matching listings or screened leads. Try a different filter or refresh the search.")
         signature = (query, search_mode, tuple(interests), tuple(selected_fields), mba_year, visa, experience, country, city, deadline_filter, due_by)
         if st.session_state.get("discover_filter_signature") != signature:
             st.session_state.discover_filter_signature = signature
@@ -246,15 +247,6 @@ elif page == "Discover":
                 detail(selected)
                 if search_mode == "Explore career pivots" and interests:
                     st.caption("Transferable skill overlap: " + ", ".join(matches[selected["id"]][1]))
-                st.caption("Résumé match pending")
-                company_name = display_employer(selected)
-                contacts = [person for person in ALUMNI if person["company"].casefold() == company_name.casefold()]
-                st.markdown("**Fictional alumni at this employer**")
-                if contacts:
-                    for person in contacts[:3]:
-                        st.text(person["name"] + " · " + person["role"])
-                else:
-                    st.caption("No matching alumni in the demo directory.")
 elif page == "Job details":
     st.title("Job details")
     if not JOBS:
