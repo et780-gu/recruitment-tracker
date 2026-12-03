@@ -25,7 +25,7 @@ class PresentationTests(unittest.TestCase):
         self.assertIn("&lt;tag&gt;",output)
         self.assertIn("Application status: Check original posting",output)
         self.assertNotIn("2026-12-03",output)
-        self.assertIn("Company: Not stated",output)
+        self.assertIn('aria-label="Not stated"',output)
 
     def test_employer_names(self):
         self.assertEqual(display_employer({"company":"jobs.intuit.com","url":"https://jobs.intuit.com/job/123"}),"Intuit")

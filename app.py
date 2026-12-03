@@ -9,25 +9,16 @@ from services.search_index import build_index, career_matches
 from services.job_filters import UNKNOWN, deadline, geography, posting_details
 from services.presentation import apply_style, hero, role_header
 from services.employer_names import display_employer
-from services.pagination import page_bounds, page_numbers
 import logging
 logger = logging.getLogger(__name__)
 
 st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="wide")
 apply_style()
-with st.sidebar:
-    st.markdown('<div class="brand">Internship<span> Assistant</span></div>', unsafe_allow_html=True)
-    st.caption("MBA Career Intelligence")
-    st.divider()
-page = st.sidebar.radio(
-    "Navigate",
-    ["Dashboard", "Discover", "Job details", "My applications", "My résumés", "Alumni"],
-    horizontal=False,
-    label_visibility="collapsed",
-    key="current_page",
-)
-st.sidebar.divider()
-student = "Demo student A"  # Preserve the existing default demo profile and its saved roles.
+with st.container(key="internship-navigation"):
+    nav, persona = st.columns([4, 1], gap="medium")
+    nav.markdown('<div class="brand">Internship <span>Assistant</span></div>', unsafe_allow_html=True)
+    page = nav.radio("Navigate", ["Dashboard", "Discover", "Job details", "My applications", "My résumés", "Alumni"], horizontal=True, label_visibility="collapsed", key="current_page", index=1)
+    student = persona.selectbox("Demo student", ["Demo student A", "Demo student B", "Demo student C"], key="demo_persona")
 mode = "Live employer feeds"
 
 # Reuse the public index across reruns. File changes invalidate it immediately.
@@ -132,8 +123,8 @@ if page == "Dashboard":
     if saved:
         for job in (job for job in DEMO_JOBS + live_jobs if job["id"] in saved):
             with st.container(border=True):
-                st.text(job["title"])
-                st.caption(f"{display_employer(job)} · {saved[job['id']]}")
+                role_header(job, ())
+                st.caption(saved[job["id"]])
         st.button("Manage applications", on_click=navigate, args=("My applications",))
     else:
         st.caption("Save a role from Discover to start tracking it.")
@@ -153,35 +144,38 @@ elif page == "Discover":
             st.rerun()
     else:
         st.caption("Fictional demo dataset")
-    query = st.text_input("Search internships", placeholder="Search by role, company, location or skill…").lower().strip()
-    search_mode = st.radio("Explore internships", ["All listings","My career interests","Explore career pivots"], horizontal=True)
-    interest_col, field_col = st.columns(2)
-    interests = interest_col.multiselect("Career interests (optional)", list(FAMILIES))
-    if search_mode != "All listings" and not interests:
-        st.info("Select one or more career interests. Until then, all roles are shown.")
-    if search_mode == "Explore career pivots":
-        st.caption("Rule-based skill overlap; not an AI-generated fit score or guarantee of qualification.")
-    selected_fields = field_col.multiselect("Fields", list(FIELDS))
-    with st.expander("Eligibility, location and deadline filters"):
-        first, second = st.columns(2)
-        mba_year = first.selectbox("Year in MBA", ["Any", "First year", "Second year", UNKNOWN])
-        visa = second.selectbox("Visa and work authorization", [
-            "Any", "Sponsorship offered", "Sponsorship not offered",
-            "Work authorization required", "CPT accepted", "OPT accepted", UNKNOWN,
-        ])
-        experience = first.selectbox("Minimum years of experience required", [
-            "Any", "0 years", "1–2 years", "3–5 years", "6+ years", UNKNOWN,
-        ])
-        places = {job["id"]: metadata[job["id"]]["places"] for job in JOBS}
-        country = second.selectbox("Country", ["Any"] + sorted({
-            nation for locations in places.values() for nation, _ in locations
-        }))
-        city = first.selectbox("City", ["Any"] + sorted({
-            city for locations in places.values() for nation, city in locations
-            if country == "Any" or nation == country
-        }), key=f"city_filter_{country}")
-        deadline_filter = second.selectbox("Application deadline", ["Any", "Date stated", UNKNOWN, "Due by date"])
-        due_by = st.date_input("Due on or before") if deadline_filter == "Due by date" else None
+    rail, feed, panel = st.columns([1, 2.1, 1.75], gap="medium")
+    with rail:
+        st.subheader("Filters")
+        query = st.text_input("Search internships", placeholder="Search by role, company, location or skill…").lower().strip()
+        search_mode = st.radio("Explore internships", ["All listings","My career interests","Explore career pivots"], horizontal=True)
+        interest_col, field_col = st, st
+        interests = interest_col.multiselect("Career interests (optional)", list(FAMILIES))
+        if search_mode != "All listings" and not interests:
+            st.info("Select one or more career interests. Until then, all roles are shown.")
+        if search_mode == "Explore career pivots":
+            st.caption("Rule-based skill overlap; not an AI-generated fit score or guarantee of qualification.")
+        selected_fields = field_col.multiselect("Fields", list(FIELDS))
+        with st.expander("Eligibility, location and deadlines"):
+            first, second = st, st
+            mba_year = first.selectbox("Year in MBA", ["Any", "First year", "Second year", UNKNOWN])
+            visa = second.selectbox("Visa and work authorization", [
+                "Any", "Sponsorship offered", "Sponsorship not offered",
+                "Work authorization required", "CPT accepted", "OPT accepted", UNKNOWN,
+            ])
+            experience = first.selectbox("Minimum years of experience required", [
+                "Any", "0 years", "1–2 years", "3–5 years", "6+ years", UNKNOWN,
+            ])
+            places = {job["id"]: metadata[job["id"]]["places"] for job in JOBS}
+            country = second.selectbox("Country", ["Any"] + sorted({
+                nation for locations in places.values() for nation, _ in locations
+            }))
+            city = first.selectbox("City", ["Any"] + sorted({
+                city for locations in places.values() for nation, city in locations
+                if country == "Any" or nation == country
+            }), key=f"city_filter_{country}")
+            deadline_filter = second.selectbox("Application deadline", ["Any", "Date stated", UNKNOWN, "Due by date"])
+            due_by = st.date_input("Due on or before") if deadline_filter == "Due by date" else None
 
     selected_families = set().union(*(FIELDS[field] for field in selected_fields))
     details = {}
@@ -223,45 +217,38 @@ elif page == "Discover":
         elif search_mode == "Explore career pivots":
             results = [j for j in results if not matches[j["id"]][0] and matches[j["id"]][1]]
     results.sort(key=lambda j:(-len(matches.get(j["id"], ([], []))[1]) if search_mode == "Explore career pivots" else 0,details[j["id"]] is None, details[j["id"]],j["title"].lower()))
-    if mode == "Live employer feeds":
-        st.caption(f"{mba_matches} listings and leads have explicit MBA evidence before filters.")
-    if not results:
-        st.info("No matching listings or screened leads. Try a different filter or refresh the search.")
-    st.subheader(f"{len(results)} matching listings and leads")
-    # Reset to page one when a search or filter changes; clamp after inventory updates.
-    filter_signature = (query, search_mode, tuple(interests), tuple(selected_fields),
-                        mba_year, visa, experience, country, city, deadline_filter, due_by)
-    if st.session_state.get("discover_filter_signature") != filter_signature:
-        st.session_state.discover_filter_signature = filter_signature
-        st.session_state.discover_page = 1
-    current, pages, start, end = page_bounds(len(results), st.session_state.get("discover_page", 1))
-    st.session_state.discover_page = current
-    if results:
-        st.caption(f"Showing {start + 1}–{end} of {len(results)} listings")
-    for job in results[start:end]:
-        with st.container(border=True):
-            if search_mode == "Explore career pivots" and interests:
-                st.caption("Transferable skill overlap: " + ", ".join(matches[job["id"]][1]))
-            detail(job)
-    if pages > 1:
-        st.divider()
-        numbers = page_numbers(current, pages)
-        def go_to_page(number):
-            st.session_state.discover_page = number
-        with st.container(key="compact-pagination"):
-            cols = st.columns([2] + [1] * len(numbers) + [2], gap="small")
-            cols[0].button("‹ Previous", key="page-prev", disabled=current == 1,
-                           on_click=go_to_page, args=(current - 1,), use_container_width=True)
-            for col, number in zip(cols[1:-1], numbers):
-                if number is None:
-                    col.markdown("…")
-                else:
-                    col.button(str(number), key=f"page-{number}",
-                               type="primary" if number == current else "secondary",
-                               on_click=go_to_page, args=(number,), use_container_width=True)
-            cols[-1].button("Next ›", key="page-next", disabled=current == pages,
-                            on_click=go_to_page, args=(current + 1,), use_container_width=True)
-            st.caption(f"Page {current} of {pages}")
+    with feed:
+        st.subheader(f"{len(results)} matching listings and leads")
+        if not results:
+            st.info("No matching listings or screened leads. Try a different filter or refresh the search.")
+        signature = (query, search_mode, tuple(interests), tuple(selected_fields), mba_year, visa, experience, country, city, deadline_filter, due_by)
+        if st.session_state.get("discover_filter_signature") != signature:
+            st.session_state.discover_filter_signature = signature
+            st.session_state.visible_roles = 8
+        shown = st.session_state.visible_roles
+        selection = st.session_state.get("selected_role")
+        selected = next((job for job in results if job["id"] == selection), results[0] if results else None)
+        def select_role(job_id):
+            st.session_state.selected_role = job_id
+        def load_more():
+            st.session_state.visible_roles += 6
+        for job in results[:shown]:
+            with st.container(border=True, key="listing-" + job["id"]):
+                role_header(job, metadata[job["id"]]["categories"])
+                if job["url"]:
+                    st.link_button("View original posting", job["url"])
+                st.button("Selected role" if job == selected else "View details", key="open-" + job["id"], on_click=select_role, args=(job["id"],), type="primary" if job == selected else "secondary")
+        if len(results) > shown:
+            st.button("Load more", on_click=load_more, use_container_width=True)
+        elif results:
+            st.caption(f"End of list · {len(results)} listings")
+    with panel:
+        st.subheader("Role details")
+        if selected:
+            with st.container(border=True):
+                detail(selected)
+                if search_mode == "Explore career pivots" and interests:
+                    st.caption("Transferable skill overlap: " + ", ".join(matches[selected["id"]][1]))
 elif page == "Job details":
     st.title("Job details")
     if not JOBS:
@@ -276,7 +263,7 @@ elif page == "My applications":
     for job in DEMO_JOBS + live_jobs:
         if job["id"] in saved:
             with st.container(border=True):
-                st.subheader(job["title"])
+                role_header(job, ())
                 due = deadline(job)
                 st.caption(display_employer(job) + " | Deadline: " + (due.isoformat() if due else UNKNOWN))
                 if job.get("active") is False:
