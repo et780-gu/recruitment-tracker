@@ -14,11 +14,27 @@ logger = logging.getLogger(__name__)
 
 st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="wide")
 apply_style()
+
+
+def navigate(page_name):
+    st.session_state.current_page = page_name
+
+
 with st.container(key="internship-navigation"):
     nav, persona = st.columns([4, 1], gap="medium")
     nav.markdown('<div class="brand">Internship <span>Assistant</span></div>', unsafe_allow_html=True)
-    page = nav.radio("Navigate", ["Dashboard", "Discover", "Job details", "My applications", "My résumés", "Alumni"], horizontal=True, label_visibility="collapsed", key="current_page", index=1)
+    page = nav.radio("Navigate", ["Home", "Dashboard", "Discover", "Job details", "My applications", "My résumés", "Alumni"], horizontal=True, label_visibility="collapsed", key="current_page")
     student = persona.selectbox("Demo student", ["Demo student A", "Demo student B", "Demo student C"], key="demo_persona")
+if page == "Home":
+    st.title("Browse MBA internships")
+    st.write("A course prototype for exploring Summer 2027 MBA internships and leads from public job postings.")
+    st.button("Browse internships", type="primary", on_click=navigate, args=("Discover",))
+    st.subheader("Search and compare postings")
+    st.write("Filter by career area, location, experience, work authorization, or deadline. Some postings leave these details unstated. Check the original posting before applying.")
+    st.subheader("Try the application tracker")
+    st.write("Choose a fictional demo student to save roles and track application status. The alumni directory also uses fictional records.")
+    st.stop()
+
 mode = "Live employer feeds"
 
 # Reuse the public index across reruns. File changes invalidate it immediately.
@@ -61,12 +77,10 @@ if saved and page in ("Dashboard", "My applications"):
             combined[job["id"]] = job
     live_jobs = list(combined.values())
 
-def navigate(page_name):
-    st.session_state.current_page = page_name
-
-def detail(job):
+def detail(job, *, include_header=True):
     entry = metadata[job["id"]]
-    role_header(job, entry["categories"])
+    if include_header:
+        role_header(job, entry["categories"])
     years, visas, minimum, due = entry["details"]
     a,b,c = st.columns(3)
     a.caption("MBA year")
@@ -87,12 +101,14 @@ def detail(job):
             st.write("**Work authorization evidence**")
             for evidence in dict.fromkeys(visas.values()):
                 st.text(evidence)
-    primary, secondary, _ = st.columns([1.3,1.3,2])
-    if job["url"]:
-        primary.link_button("View original posting", job["url"], type="primary", use_container_width=True)
-    else:
-        primary.caption("Fictional posting — no application link.")
-    if secondary.button(
+    save_area = st
+    if include_header:
+        primary, save_area = st.columns(2)
+        if job["url"]:
+            primary.link_button("View original posting", job["url"], type="primary", use_container_width=True)
+        else:
+            primary.caption("Fictional posting — no application link.")
+    if save_area.button(
         "Saved to applications" if job["id"] in saved else "Save role",
         key="save-" + job["id"],
         disabled=job["id"] in saved,
@@ -144,7 +160,7 @@ elif page == "Discover":
             st.rerun()
     else:
         st.caption("Fictional demo dataset")
-    rail, feed, panel = st.columns([1, 2.1, 1.75], gap="medium")
+    rail, feed = st.columns([1, 3.6], gap="medium")
     with rail:
         st.subheader("Filters")
         query = st.text_input("Search internships", placeholder="Search by role, company, location or skill…").lower().strip()
@@ -226,29 +242,24 @@ elif page == "Discover":
             st.session_state.discover_filter_signature = signature
             st.session_state.visible_roles = 8
         shown = st.session_state.visible_roles
-        selection = st.session_state.get("selected_role")
-        selected = next((job for job in results if job["id"] == selection), results[0] if results else None)
-        def select_role(job_id):
-            st.session_state.selected_role = job_id
         def load_more():
             st.session_state.visible_roles += 6
-        for job in results[:shown]:
-            with st.container(border=True, key="listing-" + job["id"]):
-                role_header(job, metadata[job["id"]]["categories"])
-                if job["url"]:
-                    st.link_button("View original posting", job["url"])
-                st.button("Selected role" if job == selected else "View details", key="open-" + job["id"], on_click=select_role, args=(job["id"],), type="primary" if job == selected else "secondary")
+
+        for start in range(0, min(shown, len(results)), 2):
+            row = st.columns(2, gap="medium")
+            for column, job in zip(row, results[start:min(start + 2, shown)]):
+                with column, st.container(border=True, key="listing-" + job["id"]):
+                    role_header(job, metadata[job["id"]]["categories"])
+                    if job["url"]:
+                        st.link_button("View original posting", job["url"])
+                    with st.expander("Role details"):
+                        if search_mode == "Explore career pivots" and interests:
+                            st.caption("Transferable skill overlap: " + ", ".join(matches[job["id"]][1]))
+                        detail(job, include_header=False)
         if len(results) > shown:
             st.button("Load more", on_click=load_more, use_container_width=True)
         elif results:
             st.caption(f"End of list · {len(results)} listings")
-    with panel:
-        st.subheader("Role details")
-        if selected:
-            with st.container(border=True):
-                detail(selected)
-                if search_mode == "Explore career pivots" and interests:
-                    st.caption("Transferable skill overlap: " + ", ".join(matches[selected["id"]][1]))
 elif page == "Job details":
     st.title("Job details")
     if not JOBS:
