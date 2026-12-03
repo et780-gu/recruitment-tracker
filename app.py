@@ -1,5 +1,5 @@
 import streamlit as st
-from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES
+from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES, SAMPLE_RESUME
 from services.discovery import snapshot
 from services.mba_search import eligibility, masters_eligibility, mba_evidence, summer_internship_evidence, relevant_listing, classify, explore, FAMILIES, FIELDS
 from storage import applications, save_status
@@ -9,6 +9,7 @@ from services.search_index import build_index, career_matches
 from services.job_filters import UNKNOWN, deadline, geography, posting_details
 from services.presentation import apply_style, hero, role_header
 from services.employer_names import display_employer
+from services.resume_match import compare_skills, extract_text, skills_in
 import logging
 logger = logging.getLogger(__name__)
 
@@ -64,6 +65,14 @@ except Exception:
     published, published_at, JOBS, metadata = [], None, [], {}
 mba_matches = len(JOBS)
 st.session_state.setdefault("resumes", {})
+personal = st.session_state.resumes.setdefault(student, {})
+active_resumes = st.session_state.setdefault("active_resumes", {})
+active_name = active_resumes.get(student)
+# Index only this session’s active résumé. Public listing caches stay résumé-free.
+active_skills = personal[active_name]["skills"] if active_name in personal else None
+alumni_by_employer = {}
+for person in ALUMNI:
+    alumni_by_employer.setdefault(person["company"].casefold(), []).append(person)
 saved = applications(student)
 
 # Legacy inventory is only needed when rendering existing saved applications.
@@ -77,10 +86,41 @@ if saved and page in ("Dashboard", "My applications"):
             combined[job["id"]] = job
     live_jobs = list(combined.values())
 
-def detail(job, *, include_header=True):
+def listing_context(job):
+    alumni = alumni_by_employer.get(display_employer(job).casefold(), ())
+    evidence = compare_skills(active_skills, job["description"]) if active_skills is not None else None
+    return alumni, evidence
+
+
+def match_summary(evidence):
+    if evidence is None:
+        return
+    posting, matched = evidence
+    if posting:
+        score = round(100 * len(matched) / len(posting))
+        st.caption(f"Résumé match: {score}% · {len(matched)} of {len(posting)} tracked skills")
+    else:
+        st.caption("Résumé match unavailable · no tracked skills stated in the description.")
+
+
+def detail(job, *, include_header=True, context=None):
+    alumni, evidence = listing_context(job) if context is None else context
     entry = metadata[job["id"]]
     if include_header:
         role_header(job, entry["categories"])
+        match_summary(evidence)
+    if evidence is not None:
+        posting, matched = evidence
+        if posting:
+            st.caption("Skills found in both: " + (", ".join(sorted(matched)) or "None"))
+            st.caption("Other tracked skills in the posting: " + (", ".join(sorted(posting - matched)) or "None"))
+    if alumni:
+        st.markdown("**Fictional school alumni at this employer**")
+        for index, person in enumerate(alumni):
+            name_col, connect_col = st.columns([2, 1])
+            name_col.text(person["name"])
+            if connect_col.button("in · Connect", key=f"connect-{job['id']}-{index}", help="Simulated LinkedIn connection"):
+                st.info("This is a fictional profile. No LinkedIn request was sent.")
     years, visas, minimum, due = entry["details"]
     a,b,c = st.columns(3)
     a.caption("MBA year")
@@ -235,6 +275,8 @@ elif page == "Discover":
     results.sort(key=lambda j:(-len(matches.get(j["id"], ([], []))[1]) if search_mode == "Explore career pivots" else 0,details[j["id"]] is None, details[j["id"]],j["title"].lower()))
     with feed:
         st.subheader(f"{len(results)} matching listings and leads")
+        if active_skills is not None:
+            st.caption(f"Matching against {active_name}. Percentages show skill overlap with the posting.")
         if not results:
             st.info("No matching listings or screened leads. Try a different filter or refresh the search.")
         signature = (query, search_mode, tuple(interests), tuple(selected_fields), mba_year, visa, experience, country, city, deadline_filter, due_by)
@@ -250,12 +292,18 @@ elif page == "Discover":
             for column, job in zip(row, results[start:min(start + 2, shown)]):
                 with column, st.container(border=True, key="listing-" + job["id"]):
                     role_header(job, metadata[job["id"]]["categories"])
+                    context = listing_context(job)
+                    alumni, evidence = context
+                    match_summary(evidence)
+                    if alumni:
+                        label = "1 school alum works here" if len(alumni) == 1 else f"{len(alumni)} school alumni work here"
+                        st.caption(label + " · fictional demo")
                     if job["url"]:
                         st.link_button("View original posting", job["url"])
                     with st.expander("Role details"):
                         if search_mode == "Explore career pivots" and interests:
                             st.caption("Transferable skill overlap: " + ", ".join(matches[job["id"]][1]))
-                        detail(job, include_header=False)
+                        detail(job, include_header=False, context=context)
         if len(results) > shown:
             st.button("Load more", on_click=load_more, use_container_width=True)
         elif results:
@@ -286,23 +334,52 @@ elif page == "My applications":
     st.caption("Scheduled reminders are not connected.")
 elif page == "My résumés":
     st.title("My résumés")
-    st.warning("Use fictional résumés only. Files stay in this browser session and are not sent to an AI provider.")
-    uploads=st.file_uploader("Upload fictional résumé versions",type=["pdf","docx","txt"],accept_multiple_files=True,key="uploads-"+student)
-    personal=st.session_state.resumes.setdefault(student,{})
-    if st.button("Add selected files"):
-        for f in uploads:
-            personal[f.name]=f.getvalue()
-    for name,data in list(personal.items()):
-        a,b,c=st.columns([3,1,1])
-        a.write(name)
-        b.download_button("Download",data,file_name=name,key="download-"+name)
-        if c.button("Remove",key="remove-"+name):
-            del personal[name]
-            st.rerun()
-    st.info("Résumé matching and tailoring will be implemented in the AI workstream.")
+    st.caption("Upload a fictional résumé (PDF, DOCX, or TXT, up to 2 MB), or use the sample. Files stay in this app session and are never sent to an AI provider.")
+    st.caption("Discover measures how many tracked skills in the job description also appear in your selected résumé. The score is for the demo.")
+    uploads = st.file_uploader("Upload sample résumés", type=["pdf", "docx", "txt"],
+                               accept_multiple_files=True, key="uploads-" + student)
+    if st.button("Add selected files", disabled=not uploads):
+        for upload in uploads:
+            data = upload.getvalue()
+            try:
+                resume_text = extract_text(upload.name, data)
+            except ValueError as error:
+                st.warning(f"{upload.name}: {error}")
+                continue
+            except Exception:
+                st.warning(f"{upload.name}: Could not read this file. Try a text-based PDF, DOCX, or TXT.")
+                continue
+            personal[upload.name] = {"data": data, "skills": skills_in(resume_text)}
+            active_resumes.setdefault(student, upload.name)
+    if st.button("Use sample résumé"):
+        sample = "Fictional MBA sample.txt"
+        personal[sample] = {"data": SAMPLE_RESUME.encode("utf-8"), "skills": skills_in(SAMPLE_RESUME)}
+        active_resumes[student] = sample
+        st.session_state.pop("match-resume-" + student, None)
+    if personal:
+        names = list(personal)
+        selected_name = active_resumes.get(student)
+        selected = st.selectbox("Résumé used for matching", names,
+                                index=names.index(selected_name) if selected_name in personal else 0,
+                                key="match-resume-" + student)
+        active_resumes[student] = selected
+        for name, record in list(personal.items()):
+            name_col, download_col, remove_col = st.columns([3, 1, 1])
+            name_col.text(name)
+            download_col.download_button("Download", record["data"], file_name=name, key="download-" + name)
+            if remove_col.button("Remove", key="remove-" + name):
+                del personal[name]
+                if selected == name:
+                    active_resumes.pop(student, None)
+                st.rerun()
+        st.button("See internship matches", type="primary", on_click=navigate, args=("Discover",))
 else:
     st.title("Alumni directory")
-    st.caption("150 entirely fictional records. Email addresses are non-deliverable.")
-    company=st.selectbox("Company",["All"]+sorted({a["company"] for a in ALUMNI}))
-    query=st.text_input("Name or role").lower()
-    st.dataframe([a for a in ALUMNI if (company=="All" or a["company"]==company) and query in (a["name"]+" "+a["role"]).lower()],use_container_width=True,hide_index=True)
+    st.caption("All names and employer associations in this directory are fictional.")
+    company = st.selectbox("Company", ["All"] + sorted({person["company"] for person in ALUMNI}))
+    query = st.text_input("Search by name").strip().casefold()
+    st.dataframe(
+        [person for person in ALUMNI if (company == "All" or person["company"] == company)
+         and query in person["name"].casefold()],
+        use_container_width=True, hide_index=True,
+    )
