@@ -68,7 +68,7 @@ def init(con):
 def snapshot():
     with db() as con:
         init(con)
-        jobs=[dict(json.loads(r["payload"]),active=bool(r["active"])) for r in con.execute("SELECT payload,active FROM inventory")]
+        jobs=[dict(json.loads(r["payload"]), active=bool(r["active"]), board=r["board"]) for r in con.execute("SELECT payload,active,board FROM inventory")]
         sources=[dict(r) for r in con.execute("SELECT * FROM inventory_sources ORDER BY board")]
     return jobs,sources
 
@@ -81,17 +81,14 @@ def refresh_jobs():
         _REFRESH_LOCK.release()
 
 def _refresh_jobs():
-    _, previous = snapshot()
-    known = {r["board"]:r for r in previous}
     def key_for(board):
         return board[0]+":"+board[1]+(":"+board[3] if board[0]=="Workday" else "")
-    # Retry previously working sources and new configurations; failed-only endpoints are paused.
+    # Retry failed feeds on subsequent scheduled refreshes.
     with db() as con:
         con.execute("CREATE TABLE IF NOT EXISTS discovered_boards (board TEXT PRIMARY KEY, config TEXT)")
         dynamic=[tuple(json.loads(r["config"])) for r in con.execute("SELECT config FROM discovered_boards")]
     configs={key_for(b):b for b in dynamic+BOARDS+[("Workday",)+site for site in SITES]}
-    boards = [b for key,b in configs.items() if key in known and known[key]["success"] and not known[key]["error"]]
-    # New boards are discovered from actual search hits, never speculative endpoints.
+    boards = list(configs.values())
     def run(board):
         key=board[0]+":"+board[1]+(":"+board[3] if board[0]=="Workday" else "")
         now=datetime.now(timezone.utc).isoformat(timespec="seconds")
