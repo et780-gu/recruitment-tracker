@@ -246,21 +246,22 @@ elif page == "Discover":
     if pages > 1:
         st.divider()
         numbers = page_numbers(current, pages)
-        cols = st.columns([1.5] + [0.65] * len(numbers) + [1.5])
         def go_to_page(number):
             st.session_state.discover_page = number
-        cols[0].button("‹ Previous", key="page-prev", disabled=current == 1,
-                       on_click=go_to_page, args=(current - 1,), use_container_width=True)
-        for col, number in zip(cols[1:-1], numbers):
-            if number is None:
-                col.markdown("…")
-            else:
-                col.button(str(number), key=f"page-{number}",
-                           type="primary" if number == current else "secondary",
-                           on_click=go_to_page, args=(number,), use_container_width=True)
-        cols[-1].button("Next ›", key="page-next", disabled=current == pages,
-                        on_click=go_to_page, args=(current + 1,), use_container_width=True)
-        st.caption(f"Page {current} of {pages}")
+        with st.container(key="compact-pagination"):
+            cols = st.columns([2] + [1] * len(numbers) + [2], gap="small")
+            cols[0].button("‹ Previous", key="page-prev", disabled=current == 1,
+                           on_click=go_to_page, args=(current - 1,), use_container_width=True)
+            for col, number in zip(cols[1:-1], numbers):
+                if number is None:
+                    col.markdown("…")
+                else:
+                    col.button(str(number), key=f"page-{number}",
+                               type="primary" if number == current else "secondary",
+                               on_click=go_to_page, args=(number,), use_container_width=True)
+            cols[-1].button("Next ›", key="page-next", disabled=current == pages,
+                            on_click=go_to_page, args=(current + 1,), use_container_width=True)
+            st.caption(f"Page {current} of {pages}")
 elif page == "Job details":
     st.title("Job details")
     if not JOBS:
