@@ -9,6 +9,7 @@ from services.search_index import build_index, career_matches
 from services.job_filters import UNKNOWN, deadline, geography, posting_details
 from services.presentation import apply_style, hero, role_header
 from services.employer_names import display_employer
+from services.pagination import page_bounds, page_numbers
 import logging
 logger = logging.getLogger(__name__)
 
@@ -227,13 +228,39 @@ elif page == "Discover":
     if not results:
         st.info("No matching listings or screened leads. Try a different filter or refresh the search.")
     st.subheader(f"{len(results)} matching listings and leads")
-    page_size=8
-    page_number=st.selectbox("Results page",list(range(1,max(1,(len(results)+page_size-1)//page_size)+1)))
-    for job in results[(page_number-1)*page_size:page_number*page_size]:
+    # Reset to page one when a search or filter changes; clamp after inventory updates.
+    filter_signature = (query, search_mode, tuple(interests), tuple(selected_fields),
+                        mba_year, visa, experience, country, city, deadline_filter, due_by)
+    if st.session_state.get("discover_filter_signature") != filter_signature:
+        st.session_state.discover_filter_signature = filter_signature
+        st.session_state.discover_page = 1
+    current, pages, start, end = page_bounds(len(results), st.session_state.get("discover_page", 1))
+    st.session_state.discover_page = current
+    if results:
+        st.caption(f"Showing {start + 1}–{end} of {len(results)} listings")
+    for job in results[start:end]:
         with st.container(border=True):
             if search_mode == "Explore career pivots" and interests:
                 st.caption("Transferable skill overlap: " + ", ".join(matches[job["id"]][1]))
             detail(job)
+    if pages > 1:
+        st.divider()
+        numbers = page_numbers(current, pages)
+        cols = st.columns([1.5] + [0.65] * len(numbers) + [1.5])
+        def go_to_page(number):
+            st.session_state.discover_page = number
+        cols[0].button("‹ Previous", key="page-prev", disabled=current == 1,
+                       on_click=go_to_page, args=(current - 1,), use_container_width=True)
+        for col, number in zip(cols[1:-1], numbers):
+            if number is None:
+                col.markdown("…")
+            else:
+                col.button(str(number), key=f"page-{number}",
+                           type="primary" if number == current else "secondary",
+                           on_click=go_to_page, args=(number,), use_container_width=True)
+        cols[-1].button("Next ›", key="page-next", disabled=current == pages,
+                        on_click=go_to_page, args=(current + 1,), use_container_width=True)
+        st.caption(f"Page {current} of {pages}")
 elif page == "Job details":
     st.title("Job details")
     if not JOBS:
