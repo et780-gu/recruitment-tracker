@@ -235,6 +235,8 @@ elif page == "Discover":
         for job in results[:shown]:
             with st.container(border=True, key="listing-" + job["id"]):
                 role_header(job, metadata[job["id"]]["categories"])
+                if job["url"]:
+                    st.link_button("View original posting", job["url"])
                 st.button("Selected role" if job == selected else "View details", key="open-" + job["id"], on_click=select_role, args=(job["id"],), type="primary" if job == selected else "secondary")
         if len(results) > shown:
             st.button("Load more", on_click=load_more, use_container_width=True)
