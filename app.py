@@ -6,22 +6,27 @@ from storage import applications, save_status
 from services.web_discovery import inventory_candidates, canonical
 from services.published_inventory import load as load_published
 from services.job_filters import UNKNOWN, deadline, geography, posting_details
+from services.presentation import apply_style, hero, role_header
 import logging
 logger = logging.getLogger(__name__)
 
-st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="centered")
-st.title("Internship Assistant")
-page = st.radio(
+st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="wide")
+apply_style()
+with st.sidebar:
+    st.markdown('<div class="brand">Internship<span> Assistant</span></div>', unsafe_allow_html=True)
+    st.caption("Georgetown MBA · Applied AI Lab")
+    st.divider()
+page = st.sidebar.radio(
     "Navigate",
     ["Dashboard", "Discover", "Job details", "My applications", "My résumés", "Alumni"],
-    horizontal=True,
+    horizontal=False,
     label_visibility="collapsed",
     key="current_page",
 )
-profile, inventory = st.columns(2)
-student = profile.selectbox("Fictional student", ["Demo student A", "Demo student B", "Demo student C"])
-mode = inventory.selectbox("Inventory", ["Live employer feeds", "Fictional demo"])
-st.divider()
+st.sidebar.divider()
+student = st.sidebar.selectbox("Fictional student", ["Demo student A", "Demo student B", "Demo student C"])
+mode = st.sidebar.selectbox("Inventory", ["Live employer feeds", "Fictional demo"])
+st.sidebar.caption("Course prototype · Fictional student profiles")
 live_jobs, sources = snapshot()
 web_jobs = inventory_candidates()
 try:
@@ -54,45 +59,47 @@ def navigate(page_name):
     st.session_state.current_page = page_name
 
 def detail(job):
-    st.subheader(job["title"])
-    st.caption(job["company"] + " | " + job["location"])
-    if job.get("verification"):
-        st.warning(job["verification"])
-        st.caption("Search checked: " + job["checked"])
-    with st.expander("Job description"):
-        st.text(job["description"])
-    if mode == "Live employer feeds":
-        proof = masters_eligibility(job) or {}
-        st.caption("MBA eligibility: " + (mba_evidence(job) or UNKNOWN))
-        if not mba_evidence(job) and proof:
-            st.caption("Master’s eligibility evidence: " + proof["degree_evidence"])
-        st.caption("Summer 2027 timing: " + (summer_internship_evidence(job) or UNKNOWN))
+    role_header(job, classify(job))
     years, visas, minimum, due = posting_details(job)
-    st.caption("Career areas: " + ", ".join(classify(job)))
-    st.write("**MBA year:** " + ", ".join(sorted(years)))
-    st.write("**Visa and work authorization:** " + (", ".join(visas) or UNKNOWN))
-    if visas:
-        with st.expander("Visa and work authorization evidence"):
+    a,b,c = st.columns(3)
+    a.caption("MBA year")
+    a.write(", ".join(sorted(years)))
+    b.caption("Work authorization")
+    b.write(", ".join(visas) or UNKNOWN)
+    c.caption("Deadline")
+    c.write(due.isoformat() if due else UNKNOWN)
+    with st.expander("Qualifications and job description"):
+        st.write("**Required experience:** " + (f"{minimum}+ years" if minimum is not None else UNKNOWN))
+        if mode == "Live employer feeds":
+            proof = masters_eligibility(job) or {}
+            st.caption("MBA eligibility: " + (mba_evidence(job) or UNKNOWN))
+            if not mba_evidence(job) and proof:
+                st.caption("Master’s eligibility evidence: " + proof["degree_evidence"])
+            st.caption("Summer 2027 timing: " + (summer_internship_evidence(job) or UNKNOWN))
+        if visas:
+            st.write("**Work authorization evidence**")
             for evidence in dict.fromkeys(visas.values()):
                 st.text(evidence)
-    st.write("**Required experience:** " + (f"{minimum}+ years" if minimum is not None else UNKNOWN))
-    st.write("**Application deadline:** " + (due.isoformat() if due else UNKNOWN))
-    st.info("AI résumé matching and polishing are not connected yet.")
+        st.text(job["description"])
+        st.caption("AI résumé matching and polishing are not connected yet.")
+    primary, secondary, _ = st.columns([1.3,1.3,2])
     if job["url"]:
-        st.link_button("Check posting" if job.get("verification") else "Original posting", job["url"])
+        primary.link_button("View original posting", job["url"], type="primary", use_container_width=True)
     else:
-        st.caption("Fictional posting — no application link.")
-    if st.button(
+        primary.caption("Fictional posting — no application link.")
+    if secondary.button(
         "Saved to applications" if job["id"] in saved else "Save role",
         key="save-" + job["id"],
         disabled=job["id"] in saved,
+        use_container_width=True,
     ):
         save_status(student, job["id"], "Saved")
         st.rerun()
 
 if page == "Dashboard":
-    st.header("Internship dashboard")
-    st.caption("MBA internship search and application tracking · Course prototype with fictional students and alumni")
+    st.markdown('<div class="eyebrow">YOUR WORKSPACE</div>', unsafe_allow_html=True)
+    st.title("Overview")
+    hero()
     roles, tracked, applied = st.columns(3)
     roles.metric("Listings and leads", len(JOBS), border=True)
     tracked.metric("Tracked roles", len(saved), border=True)
@@ -119,7 +126,8 @@ if page == "Dashboard":
         st.caption("Save a role from Discover to start tracking it.")
 
 elif page == "Discover":
-    st.header("Find your next internship")
+    st.markdown('<div class="eyebrow">OPPORTUNITIES</div>', unsafe_allow_html=True)
+    st.title("Discover internships")
     if mode == "Live employer feeds":
         st.caption("Summer 2027 MBA internships and leads from the scheduled inventory.")
         if published_at:
@@ -131,14 +139,15 @@ elif page == "Discover":
             st.rerun()
     else:
         st.caption("Fictional demo dataset")
-    query = st.text_input("Search roles, companies, locations or skills").lower().strip()
+    query = st.text_input("Search internships", placeholder="Search by role, company, location or skill…").lower().strip()
     search_mode = st.radio("Explore internships", ["All listings","My career interests","Explore career pivots"], horizontal=True)
-    interests = st.multiselect("Career interests (optional)", list(FAMILIES))
+    interest_col, field_col = st.columns(2)
+    interests = interest_col.multiselect("Career interests (optional)", list(FAMILIES))
     if search_mode != "All listings" and not interests:
         st.info("Select one or more career interests. Until then, all roles are shown.")
     if search_mode == "Explore career pivots":
         st.caption("Rule-based skill overlap; not an AI-generated fit score or guarantee of qualification.")
-    selected_fields = st.multiselect("Fields", list(FIELDS))
+    selected_fields = field_col.multiselect("Fields", list(FIELDS))
     with st.expander("Eligibility, location and deadline filters"):
         first, second = st.columns(2)
         mba_year = first.selectbox("Year in MBA", ["Any", "First year", "Second year", UNKNOWN])
@@ -205,7 +214,7 @@ elif page == "Discover":
     if not results:
         st.info("No matching listings or screened leads. Try a different filter or refresh the search.")
     st.subheader(f"{len(results)} matching listings and leads")
-    page_size=20
+    page_size=12
     page_number=st.selectbox("Results page",list(range(1,max(1,(len(results)+page_size-1)//page_size)+1)))
     for job in results[(page_number-1)*page_size:page_number*page_size]:
         with st.container(border=True):
@@ -213,14 +222,14 @@ elif page == "Discover":
                 st.caption("Transferable skill overlap: " + ", ".join(explore(job, interests)[1]))
             detail(job)
 elif page == "Job details":
-    st.header("Job details")
+    st.title("Job details")
     if not JOBS:
         st.info("Refresh inventory on Discover first.")
         st.stop()
     job_id = st.selectbox("Select posting", [j["id"] for j in JOBS], format_func=lambda x: next(j["title"] for j in JOBS if j["id"]==x))
     detail(next(j for j in JOBS if j["id"]==job_id))
 elif page == "My applications":
-    st.header("My applications")
+    st.title("My applications")
     if not saved:
         st.info("Save a role from Discover to get started.")
     for job in DEMO_JOBS + live_jobs:
@@ -237,7 +246,7 @@ elif page == "My applications":
                     st.rerun()
     st.caption("Scheduled reminders are not connected.")
 elif page == "My résumés":
-    st.header("My résumés")
+    st.title("My résumés")
     st.warning("Use fictional résumés only. Files stay in this browser session and are not sent to an AI provider.")
     uploads=st.file_uploader("Upload fictional résumé versions",type=["pdf","docx","txt"],accept_multiple_files=True,key="uploads-"+student)
     personal=st.session_state.resumes.setdefault(student,{})
@@ -253,7 +262,7 @@ elif page == "My résumés":
             st.rerun()
     st.info("Résumé matching and tailoring will be implemented in the AI workstream.")
 else:
-    st.header("Alumni directory")
+    st.title("Alumni directory")
     st.caption("150 entirely fictional records. Email addresses are non-deliverable.")
     company=st.selectbox("Company",["All"]+sorted({a["company"] for a in ALUMNI}))
     query=st.text_input("Name or role").lower()
