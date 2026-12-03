@@ -3,7 +3,10 @@ from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES
 from services.discovery import snapshot, refresh_jobs
 from services.mba_search import eligibility, masters_eligibility, classify, explore, FAMILIES
 from storage import applications, save_status
-from services.web_discovery import configured, discover, diagnostics, inventory_candidates, canonical
+from services.web_discovery import inventory_candidates, canonical
+from services.published_inventory import load as load_published
+import logging
+logger = logging.getLogger(__name__)
 
 st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="centered")
 st.title("Internship Assistant")
@@ -20,7 +23,18 @@ mode = inventory.selectbox("Inventory", ["Live employer feeds", "Fictional demo"
 st.divider()
 live_jobs, sources = snapshot()
 web_jobs = inventory_candidates()
-live_jobs = live_jobs + web_jobs
+try:
+    published, published_at = load_published()
+except Exception:
+    logger.exception("Unable to load published inventory")
+    published, published_at = [], None
+# Prefer newer scheduled records for the same stable job ID; retain local history.
+combined = {j["id"]:j for j in live_jobs + web_jobs}
+for j in published:
+    old = combined.get(j["id"])
+    if not old or j.get("checked","") >= old.get("checked",""):
+        combined[j["id"]] = j
+live_jobs = list(combined.values())
 unique = {}
 for job in live_jobs:
     if job["active"] and masters_eligibility(job):
@@ -79,7 +93,7 @@ if page == "Dashboard":
         web_leads = sum(bool(job.get("verification")) for job in JOBS)
         st.caption(f"{mba_matches} listings have explicit MBA evidence. {web_leads} are web leads whose opening status is unconfirmed.")
     else:
-        st.caption("Open Discover to refresh employer feeds or search for internships.")
+        st.caption("Open Discover to view the latest internship inventory.")
     st.button("Browse internships", type="primary", on_click=navigate, args=("Discover",))
 
     st.subheader("Your applications")
@@ -96,39 +110,13 @@ elif page == "Discover":
     st.header("Find your next internship")
     if mode == "Live employer feeds":
         st.caption("Summer 2027 internships with explicit master’s or MBA eligibility.")
+        if published_at:
+            st.caption("Inventory last updated: " + published_at[:10])
         if st.button("Refresh live inventory"):
-            with st.spinner("Searching Greenhouse, Lever and Workday employer sites..."):
-                refresh_jobs()
+            # Reload the latest published inventory; network discovery is scheduled separately.
             st.rerun()
-        if not sources:
-            st.info("Click Refresh live inventory to fetch actual postings.")
-        if sources:
-            st.caption(f"{len(sources)} historical sources; {sum(not x['error'] for x in sources)} last attempt successful; {sum(bool(x['error']) for x in sources)} last attempt failed (failed-only sources paused).")
-        with st.expander("Employer feed status"):
-            for source in sources:
-                st.write(source["board"] + " | " + (source["success"] or "No successful refresh"))
-                if source["error"]:
-                    st.warning(source["error"] + " — previous inventory retained if available.")
     else:
         st.caption("Fictional demo dataset")
-    if mode == "Live employer feeds":
-        with st.expander("Search the web for more internships"):
-            st.caption("Searches 20 MBA career families. Evidence-screened web leads appear in the main results, clearly marked as not independently confirmed open.")
-            if not configured():
-                st.warning("Web discovery is not configured. The app owner must add TAVILY_API_KEY to Streamlit secrets.")
-            elif st.button("Search all MBA career families"):
-                with st.spinner("Searching public career pages..."):
-                    try:
-                        discover()
-                    except RuntimeError as exc:
-                        st.warning(str(exc))
-                    else:
-                        st.rerun()
-            logs = diagnostics()
-            if logs:
-                st.caption(f"{len(logs)} career searches recorded; {sum(x['returned'] for x in logs)} results; {sum(bool(x['error']) for x in logs)} errors.")
-                st.dataframe(logs, hide_index=True)
-            st.caption(f"{sum(j['active'] for j in web_jobs)} recent screened web leads in inventory before deduplication.")
     query = st.text_input("Search roles, companies, locations or skills").lower().strip()
     search_mode = st.radio("Explore internships", ["All MBA internships","My career interests","Explore career pivots"], horizontal=True)
     interests = st.multiselect("Career interests (optional)", list(FAMILIES))
