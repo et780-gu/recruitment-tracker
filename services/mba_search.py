@@ -36,6 +36,49 @@ def eligibility(job):
         return None
     return {"mba_evidence":mba_source,"term_evidence":term}
 
+MASTER = r"(?:master(?:['’]s|s)(?:\s+(?:degree|program|students?|candidates?|interns?|internship)|(?=\s+or\s+Ph\.?\s*D\b))|M\.?Sc\.?|M\.?S\.?\b(?=\s+(?:degree|program|students?|candidates?))|" + MBA + r")"
+DOCTORAL = r"(?:Ph\.?\s*D\.?|doctor(?:al|ate))"
+
+
+def masters_eligibility(job):
+    """Return explicit master's or MBA evidence for an eligible summer internship."""
+    term = summer_internship_evidence(job)
+    if not term:
+        return None
+
+    title = job.get("title", "")
+    description = job.get("description", "")
+    text = title + "\n" + description
+    master = r"\b" + MASTER + r"\b"
+    doctoral = r"\b" + DOCTORAL + r"\b"
+    if re.search(doctoral, title, re.I) and not re.search(master, title, re.I):
+        return None
+    if re.search(r"\b(?:no|excluding)\s+" + master + "|" + master + r"\s+(?:students?\s+)?(?:ineligible|not eligible|not accepted)\b", text, re.I):
+        return None
+
+    clauses = re.split(r"(?<=[.!?;])\s+|\n", description)
+    for clause in clauses:
+        if not re.search(doctoral, clause, re.I):
+            continue
+        alternatives = re.search(
+            master + r".{0,45}(?:\bor\b|/).{0,20}" + doctoral
+            + "|" + doctoral + r".{0,45}(?:\bor\b|/).{0,20}" + master,
+            clause, re.I,
+        )
+        if not alternatives and re.search(r"\b(?:must|required|only|enrolled|pursuing|minimum)\b", clause, re.I):
+            return None
+
+    if re.search(master, title, re.I):
+        return {"degree_evidence": title, "term_evidence": term}
+    for clause in clauses:
+        if re.search(master, clause, re.I) and re.search(
+            r"\b(?:currently\s+(?:enrolled|pursuing)|enrolled|pursuing|must|required|eligible|welcome|accepted|only|open\s+to)\b",
+            clause, re.I,
+        ) and not re.search(r"\b(?:not|no|excluding|except)\b.{0,30}" + master, clause, re.I):
+            return {"degree_evidence": clause.strip(), "term_evidence": term}
+    return None
+
+
 # Career families, role synonyms and transferable skills.
 FAMILIES={
 "Consulting":("consulting|consultant|advisory|transformation","problem solving|stakeholder management|market research|strategy|financial modeling"),
