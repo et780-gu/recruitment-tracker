@@ -4,7 +4,8 @@ from services.discovery import snapshot
 from services.mba_search import eligibility, masters_eligibility, mba_evidence, summer_internship_evidence, relevant_listing, classify, explore, FAMILIES, FIELDS
 from storage import applications, save_status
 from services.web_discovery import inventory_candidates, canonical
-from services.published_inventory import load as load_published
+from services.published_inventory import load as load_published, PATH as INVENTORY_PATH
+from services.search_index import build_index, career_matches
 from services.job_filters import UNKNOWN, deadline, geography, posting_details
 from services.presentation import apply_style, hero, role_header
 import logging
@@ -27,40 +28,53 @@ st.sidebar.divider()
 student = "Demo student A"  # Preserve the existing default demo profile and its saved roles.
 mode = "Live employer feeds"
 st.sidebar.caption("Course prototype · Shared demo workspace")
-live_jobs, sources = snapshot()
-web_jobs = inventory_candidates()
-try:
+# Reuse the public index across reruns. File changes invalidate it immediately.
+# Only immutable public data is shared; application records are read separately.
+@st.cache_resource(ttl=300, max_entries=3, show_spinner=False)
+def public_index(version):
     published, published_at = load_published()
+    jobs, metadata = build_index(published)
+    return published, published_at, jobs, metadata
+
+@st.cache_resource(ttl=300, max_entries=8, show_spinner=False)
+def indexed_career_matches(version, interests, _jobs):
+    return career_matches(_jobs, interests)
+
+def inventory_version():
+    try:
+        stat = INVENTORY_PATH.stat()
+        return (stat.st_mtime_ns, stat.st_size)
+    except FileNotFoundError:
+        return (0, 0)
+
+version = inventory_version()
+try:
+    published, published_at, JOBS, metadata = public_index(version)
 except Exception:
     logger.exception("Unable to load published inventory")
-    published, published_at = [], None
-# Prefer newer scheduled records for the same stable job ID; retain local history.
-combined = {j["id"]:j for j in live_jobs + web_jobs}
-for j in published:
-    old = combined.get(j["id"])
-    if not old or j.get("checked","") >= old.get("checked",""):
-        combined[j["id"]] = j
-live_jobs = list(combined.values())
-# Discover uses the scheduled, durable inventory only. Local records remain
-# available for application history, but cannot crowd out published MBA roles.
-unique = {}
-for job in published:
-    if job["active"] and eligibility(job):
-        url = canonical(job["url"])
-        if url not in unique or (unique[url].get("verification") and not job.get("verification")):
-            unique[url] = job
-mba_matches = len(unique)
-JOBS = list(unique.values()) if mode == "Live employer feeds" else DEMO_JOBS
+    published, published_at, JOBS, metadata = [], None, [], {}
+mba_matches = len(JOBS)
 st.session_state.setdefault("resumes", {})
-
 saved = applications(student)
+
+# Legacy inventory is only needed when rendering existing saved applications.
+live_jobs = published
+if saved and page in ("Dashboard", "My applications"):
+    old_jobs, _ = snapshot()
+    combined = {j["id"]: j for j in old_jobs + inventory_candidates()}
+    for job in published:
+        old = combined.get(job["id"])
+        if not old or job.get("checked", "") >= old.get("checked", ""):
+            combined[job["id"]] = job
+    live_jobs = list(combined.values())
 
 def navigate(page_name):
     st.session_state.current_page = page_name
 
 def detail(job):
-    role_header(job, classify(job))
-    years, visas, minimum, due = posting_details(job)
+    entry = metadata[job["id"]]
+    role_header(job, entry["categories"])
+    years, visas, minimum, due = entry["details"]
     a,b,c = st.columns(3)
     a.caption("MBA year")
     a.write(", ".join(sorted(years)))
@@ -68,7 +82,7 @@ def detail(job):
     b.write(", ".join(visas) or UNKNOWN)
     c.caption("Deadline")
     c.write(due.isoformat() if due else UNKNOWN)
-    with st.expander("Eligibility and requirements"):
+    if st.checkbox("Show eligibility and requirements", key="evidence-" + job["id"]):
         st.write("**Required experience:** " + (f"{minimum}+ years" if minimum is not None else UNKNOWN))
         if mode == "Live employer feeds":
             proof = masters_eligibility(job) or {}
@@ -133,7 +147,8 @@ elif page == "Discover":
         else:
             st.warning("The scheduled inventory is not available yet.")
         if st.button("Refresh Jobs"):
-            # Reload the latest published inventory; network discovery is scheduled separately.
+            public_index.clear()
+            indexed_career_matches.clear()
             st.rerun()
     else:
         st.caption("Fictional demo dataset")
@@ -156,7 +171,7 @@ elif page == "Discover":
         experience = first.selectbox("Minimum years of experience required", [
             "Any", "0 years", "1–2 years", "3–5 years", "6+ years", UNKNOWN,
         ])
-        places = {job["id"]: geography(job) for job in JOBS}
+        places = {job["id"]: metadata[job["id"]]["places"] for job in JOBS}
         country = second.selectbox("Country", ["Any"] + sorted({
             nation for locations in places.values() for nation, _ in locations
         }))
@@ -172,18 +187,16 @@ elif page == "Discover":
     details = {}
     results = []
     for job in JOBS:
-        categories = classify(job)
-        searchable = " ".join([job["title"], job["company"], job["location"], job["description"], *categories])
-        if query not in searchable.lower() or (selected_families and not selected_families.intersection(categories)):
-            continue
-        if mba_only and not eligibility(job):
+        entry = metadata[job["id"]]
+        categories = entry["categories"]
+        if query not in entry["searchable"] or (selected_families and not selected_families.intersection(categories)):
             continue
         if not any(
             (country == "Any" or country == nation) and (city == "Any" or city == locality)
             for nation, locality in places[job["id"]]
         ):
             continue
-        years, visas, minimum, due = posting_details(job)
+        years, visas, minimum, due = entry["details"]
         experience_band = (
             UNKNOWN if minimum is None else "0 years" if minimum == 0 else
             "1–2 years" if minimum <= 2 else "3–5 years" if minimum <= 5 else "6+ years"
@@ -202,22 +215,25 @@ elif page == "Discover":
             continue
         details[job["id"]] = due
         results.append(job)
-    if interests and search_mode == "My career interests":
-        results = [j for j in results if explore(j, interests)[0]]
-    elif interests and search_mode == "Explore career pivots":
-        results = [j for j in results if not explore(j, interests)[0] and explore(j, interests)[1]]
-    results.sort(key=lambda j:(-len(explore(j, interests)[1]) if search_mode == "Explore career pivots" else 0,details[j["id"]] is None, details[j["id"]],j["title"].lower()))
+    matches = {}
+    if interests and search_mode != "All listings":
+        matches = indexed_career_matches(version, tuple(sorted(interests)), JOBS)
+        if search_mode == "My career interests":
+            results = [j for j in results if matches[j["id"]][0]]
+        elif search_mode == "Explore career pivots":
+            results = [j for j in results if not matches[j["id"]][0] and matches[j["id"]][1]]
+    results.sort(key=lambda j:(-len(matches.get(j["id"], ([], []))[1]) if search_mode == "Explore career pivots" else 0,details[j["id"]] is None, details[j["id"]],j["title"].lower()))
     if mode == "Live employer feeds":
         st.caption(f"{mba_matches} listings and leads have explicit MBA evidence before filters.")
     if not results:
         st.info("No matching listings or screened leads. Try a different filter or refresh the search.")
     st.subheader(f"{len(results)} matching listings and leads")
-    page_size=12
+    page_size=8
     page_number=st.selectbox("Results page",list(range(1,max(1,(len(results)+page_size-1)//page_size)+1)))
     for job in results[(page_number-1)*page_size:page_number*page_size]:
         with st.container(border=True):
             if search_mode == "Explore career pivots" and interests:
-                st.caption("Transferable skill overlap: " + ", ".join(explore(job, interests)[1]))
+                st.caption("Transferable skill overlap: " + ", ".join(matches[job["id"]][1]))
             detail(job)
 elif page == "Job details":
     st.title("Job details")
