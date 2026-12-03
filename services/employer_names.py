@@ -1,0 +1,60 @@
+"""Display names only. Preserve original source and stable job IDs."""
+import re
+from urllib.parse import urlsplit
+
+# Explicit aliases for employer-owned career domains and known ATS tenants.
+DOMAINS = {
+    "careers.landolakesinc.com": "Land O'Lakes", "careers.walmart.com": "Walmart",
+    "search-careers.gm.com": "General Motors", "corporate.target.com": "Target",
+    "www.pepsicojobs.com": "PepsiCo", "jobs.intuit.com": "Intuit",
+    "careers.mckesson.com": "McKesson", "jj.wd5.myworkdayjobs.com": "Johnson & Johnson",
+    "www.careers.jnj.com": "Johnson & Johnson", "careers.withwaymo.com": "Waymo",
+    "jobs.kenvue.com": "Kenvue", "www.jobs-ups.com": "UPS", "careers.amgen.com": "Amgen",
+    "medtronic.wd1.myworkdayjobs.com": "Medtronic", "jobs.bostonscientific.com": "Boston Scientific",
+    "careers.mars.com": "Mars", "jobs.colgate.com": "Colgate-Palmolive",
+    "careers.humana.com": "Humana", "humana.wd5.myworkdayjobs.com": "Humana",
+    "careers.danone.com": "Danone", "amazon.jobs": "Amazon", "www.amazon.jobs": "Amazon",
+    "careers.cargill.com": "Cargill", "jobs.whirlpool.com": "Whirlpool",
+    "www.accenture.com": "Accenture", "www.alixpartners.com": "AlixPartners",
+    "www.bain.com": "Bain & Company", "jobs.nvidia.com": "NVIDIA",
+    "nvidia.wd5.myworkdayjobs.com": "NVIDIA", "koch.avature.net": "Koch",
+    "careers.adobe.com": "Adobe", "careers.keurigdrpepper.com": "Keurig Dr Pepper",
+    "wsfsbank.wd1.myworkdayjobs.com": "WSFS Bank", "pipersandler.wd501.myworkdayjobs.com": "Piper Sandler",
+    "careers-harpercollins.icims.com": "HarperCollins", "careers.fedex.com": "FedEx",
+    "careers.marzetticompany.com": "The Marzetti Company", "www.rubrik.com": "Rubrik",
+    "careers.servicenow.com": "ServiceNow", "careers.hpe.com": "Hewlett Packard Enterprise",
+    "careers.thecampbellscompany.com": "The Campbell's Company", "jobs.danaher.com": "Danaher",
+    "careers.formlabs.com": "Formlabs", "jobs.kraftheinz.com": "Kraft Heinz",
+    "www.vanguardjobs.com": "Vanguard", "vanguard.wd5.myworkdayjobs.com": "Vanguard",
+    "www.goldmansachs.com": "Goldman Sachs", "jobs.gsk.com": "GSK",
+    "careers.precisiongroupcompanies.com": "Precision Medicine Group", "careers.bms.com": "Bristol Myers Squibb",
+    "corporate.dow.com": "Dow", "www.deshaw.com": "D. E. Shaw Group",
+    "www.edisoncareers.com": "Southern California Edison",
+}
+TENANTS = {"momentumcompany3":"Momentum","gofundme":"GoFundMe","zoox":"Zoox","fanaticscollectibles":"Fanatics Collectibles"}
+KNOWN_NAMES = set(DOMAINS.values()) | set(TENANTS.values()) | {
+    "Google","Macy's","Vertiv","Capital One","Medline Industries","OC&C Strategy Consultants USA Inc.",
+    "Guardian","NewYork-Presbyterian","NewYork-Presbyterian Hospital","Kemps","Sandisk","PwC",
+}
+
+def display_employer(job):
+    raw = str(job.get("company") or "").strip()
+    host = (urlsplit(job.get("url") or "").hostname or "").lower()
+    if host in DOMAINS:
+        return DOMAINS[host]
+    if raw.lower() in TENANTS:
+        return TENANTS[raw.lower()]
+    if host in {"job-boards.greenhouse.io","boards.greenhouse.io","jobs.lever.co"}:
+        tenant = urlsplit(job["url"]).path.strip("/").split("/")[0].lower()
+        if tenant in TENANTS:
+            return TENANTS[tenant]
+    # Direct-feed records already have employer names rather than source domains.
+    if raw and raw.lower() not in {"not stated","verify employer on source"} and "." not in raw and raw.lower() != host and re.fullmatch(r"[\w &’'(),/-]+",raw):
+        return raw
+    title = str(job.get("title") or "")
+    # Third-party hosts are not employers. Only accept explicit names in posting titles.
+    for name in sorted(KNOWN_NAMES, key=len, reverse=True):
+        n = re.escape(name)
+        if re.search(r"(?:\bat\s+|\bwith\s+|@\s*|[|–—]\s+| - )"+n+r"(?=\s*(?:[|–—-]|$|Careers\b))|^"+n+r"\s+(?:[-–—]|2027\b|MBA\b)|\b"+n+r"\s+Careers\b",title,re.I):
+            return name
+    return "Not stated"
