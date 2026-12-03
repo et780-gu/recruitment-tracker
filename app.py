@@ -37,7 +37,7 @@ def public_index(version):
     return published, published_at, jobs, metadata
 
 @st.cache_resource(ttl=300, max_entries=8, show_spinner=False)
-def indexed_career_matches(version, interests, _jobs):
+def indexed_career_matches(version, active_ids, interests, _jobs):
     return career_matches(_jobs, interests)
 
 def inventory_version():
@@ -181,7 +181,6 @@ elif page == "Discover":
         }), key=f"city_filter_{country}")
         deadline_filter = second.selectbox("Application deadline", ["Any", "Date stated", UNKNOWN, "Due by date"])
         due_by = st.date_input("Due on or before") if deadline_filter == "Due by date" else None
-        mba_only = mode == "Live employer feeds"
 
     selected_families = set().union(*(FIELDS[field] for field in selected_fields))
     details = {}
@@ -217,7 +216,7 @@ elif page == "Discover":
         results.append(job)
     matches = {}
     if interests and search_mode != "All listings":
-        matches = indexed_career_matches(version, tuple(sorted(interests)), JOBS)
+        matches = indexed_career_matches(version, tuple(j["id"] for j in JOBS), tuple(sorted(interests)), JOBS)
         if search_mode == "My career interests":
             results = [j for j in results if matches[j["id"]][0]]
         elif search_mode == "Explore career pivots":
