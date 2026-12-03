@@ -2,6 +2,7 @@
 from services.mba_search import eligibility, classify, explore
 from services.job_filters import geography, posting_details
 from services.web_discovery import canonical
+from services.employer_names import display_employer
 
 def build_index(published):
     unique = {}
@@ -16,7 +17,7 @@ def build_index(published):
         categories = classify(job)
         metadata[job["id"]] = {
             "categories": categories,
-            "searchable": " ".join([job["title"], job["company"], job["location"], job["description"], *categories]).lower(),
+            "searchable": " ".join([job["title"], display_employer(job), job["company"], job["location"], job["description"], *categories]).lower(),
             "places": geography(job),
             "details": posting_details(job),
         }

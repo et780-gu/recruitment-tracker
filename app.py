@@ -8,6 +8,7 @@ from services.published_inventory import load as load_published, PATH as INVENTO
 from services.search_index import build_index, career_matches
 from services.job_filters import UNKNOWN, deadline, geography, posting_details
 from services.presentation import apply_style, hero, role_header
+from services.employer_names import display_employer
 import logging
 logger = logging.getLogger(__name__)
 
@@ -15,7 +16,7 @@ st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="
 apply_style()
 with st.sidebar:
     st.markdown('<div class="brand">Internship<span> Assistant</span></div>', unsafe_allow_html=True)
-    st.caption("Georgetown MBA · Applied AI Lab")
+    st.caption("MBA Career Intelligence")
     st.divider()
 page = st.sidebar.radio(
     "Navigate",
@@ -27,7 +28,7 @@ page = st.sidebar.radio(
 st.sidebar.divider()
 student = "Demo student A"  # Preserve the existing default demo profile and its saved roles.
 mode = "Live employer feeds"
-st.sidebar.caption("Course prototype · Shared demo workspace")
+
 # Reuse the public index across reruns. File changes invalidate it immediately.
 # Only immutable public data is shared; application records are read separately.
 @st.cache_resource(ttl=300, max_entries=3, show_spinner=False)
@@ -109,7 +110,6 @@ def detail(job):
         st.rerun()
 
 if page == "Dashboard":
-    st.markdown('<div class="eyebrow">YOUR WORKSPACE</div>', unsafe_allow_html=True)
     st.title("Overview")
     hero()
     roles, tracked, applied = st.columns(3)
@@ -122,7 +122,7 @@ if page == "Dashboard":
         st.caption("You’re viewing fictional postings.")
     elif JOBS:
         web_leads = sum(bool(job.get("verification")) for job in JOBS)
-        st.caption(f"{mba_matches} listings have explicit MBA evidence. {web_leads} are web leads whose opening status is unconfirmed.")
+        st.caption(f"{mba_matches} MBA internship listings and leads. Confirm application availability on the original posting.")
     else:
         st.caption("Open Discover to view the latest internship inventory.")
     st.button("Browse internships", type="primary", on_click=navigate, args=("Discover",))
@@ -132,7 +132,7 @@ if page == "Dashboard":
         for job in (job for job in DEMO_JOBS + live_jobs if job["id"] in saved):
             with st.container(border=True):
                 st.text(job["title"])
-                st.caption(f"{job['company']} · {saved[job['id']]}")
+                st.caption(f"{display_employer(job)} · {saved[job['id']]}")
         st.button("Manage applications", on_click=navigate, args=("My applications",))
     else:
         st.caption("Save a role from Discover to start tracking it.")
@@ -250,7 +250,7 @@ elif page == "My applications":
             with st.container(border=True):
                 st.subheader(job["title"])
                 due = deadline(job)
-                st.caption(job["company"] + " | Deadline: " + (due.isoformat() if due else UNKNOWN))
+                st.caption(display_employer(job) + " | Deadline: " + (due.isoformat() if due else UNKNOWN))
                 if job.get("active") is False:
                     st.caption("No longer published in last successful feed.")
                 status=st.selectbox("Status",STATUSES,index=STATUSES.index(saved[job["id"]]),key=student+"-"+job["id"])
