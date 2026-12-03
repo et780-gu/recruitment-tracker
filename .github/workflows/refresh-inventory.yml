@@ -1,0 +1,35 @@
+name: Refresh internship inventory
+on:
+  schedule:
+    - cron: '15 13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: public-inventory-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: foundation
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Discover and validate
+        env:
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          TRACKER_DB: ${{ runner.temp }}/inventory.sqlite
+        run: python -m scripts.refresh_public_inventory
+      - name: Publish public inventory only
+        run: |
+          git config user.name "internship-inventory[bot]"
+          git config user.email "internship-inventory[bot]@users.noreply.github.com"
+          git add -- data/public_jobs.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh public internship inventory"
+          git pull --rebase origin foundation
+          git push origin HEAD:foundation
