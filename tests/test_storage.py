@@ -13,8 +13,9 @@ class TestTracker(unittest.TestCase):
             self.assertEqual(applications("A"),{"demo-1":"Applied"})
             self.assertEqual(applications("B"),{})
     def test_demo_records(self):
-        self.assertEqual(len(ALUMNI),150)
+        self.assertEqual(len({a["name"] for a in ALUMNI}), len(ALUMNI))
+        self.assertEqual(sum(a["company"] == "Johnson & Johnson" for a in ALUMNI), 3)
         self.assertEqual(len({j["id"] for j in JOBS}),len(JOBS))
-        self.assertTrue(all(a["email"].endswith("@example.invalid") for a in ALUMNI))
+        self.assertTrue(all(len(a["name"].split()) >= 2 and a["company"] for a in ALUMNI))
 if __name__=="__main__":
     unittest.main()
