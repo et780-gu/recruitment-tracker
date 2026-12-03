@@ -1,6 +1,16 @@
 import unittest
 from unittest.mock import patch
-from services.presentation import role_header
+import sys
+from types import SimpleNamespace
+
+# The inventory runner intentionally has no Streamlit dependency.
+try:
+    import streamlit
+except ModuleNotFoundError:
+    with patch.dict(sys.modules, {"streamlit": SimpleNamespace(markdown=lambda *args, **kwargs: None)}):
+        from services.presentation import role_header
+else:
+    from services.presentation import role_header
 
 class PresentationTests(unittest.TestCase):
     @patch("services.presentation.st.markdown")
