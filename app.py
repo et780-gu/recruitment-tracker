@@ -3,7 +3,9 @@ from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES
 from services.discovery import snapshot, refresh_jobs
 from services.mba_search import eligibility, classify, explore, FAMILIES
 from storage import applications, save_status
-from services.web_discovery import configured, discover, candidates, diagnostics, inventory_candidates, canonical
+from services.web_discovery import configured, discover, diagnostics, inventory_candidates, canonical, RefreshDeferred
+import logging
+logger = logging.getLogger(__name__)
 
 st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="wide")
 st.sidebar.title("Internship Assistant")
@@ -53,40 +55,37 @@ def detail(job):
 if page == "Discover":
     st.title("Find your next internship")
     if mode == "Live employer feeds":
-        st.caption("Summer 2027 MBA internships • explicit posting evidence required")
+        st.caption("Summer 2027 MBA internships")
+        if st.session_state.pop("inventory_refresh_partial", False):
+            st.info("Some sources could not be refreshed. Previously collected listings are still available.")
         if st.button("Refresh live inventory"):
-            with st.spinner("Searching Greenhouse, Lever and Workday employer sites..."):
-                refresh_jobs()
-            st.rerun()
-        if not sources:
-            st.info("Click Refresh live inventory to fetch actual postings.")
-        if sources:
-            st.caption(f"{len(sources)} historical sources; {sum(not x['error'] for x in sources)} last attempt successful; {sum(bool(x['error']) for x in sources)} last attempt failed (failed-only sources paused).")
-        with st.expander("Source status and last successful refresh", expanded=not bool(JOBS)):
-            for source in sources:
-                st.write(source["board"] + " | " + (source["success"] or "No successful refresh"))
-                if source["error"]:
-                    st.warning(source["error"] + " — previous inventory retained if available.")
-    else:
-        st.caption("Fictional demo dataset")
-    if mode == "Live employer feeds":
-        with st.expander("Discover more internships across the web", expanded=True):
-            st.caption("Searches 20 MBA career families. Evidence-screened web leads appear in the main results, clearly marked as not independently confirmed open.")
-            if not configured():
-                st.warning("Web discovery is not configured. The app owner must add TAVILY_API_KEY to Streamlit secrets.")
-            elif st.button("Search all MBA career families"):
-                with st.spinner("Searching public career pages..."):
+            partial = False
+            with st.spinner("Updating internship inventory..."):
+                try:
+                    refresh_jobs()
+                except Exception:
+                    logger.exception("Employer inventory refresh failed")
+                    partial = True
+                if configured():
                     try:
                         discover()
-                    except RuntimeError as exc:
-                        st.warning(str(exc))
-                    else:
-                        st.rerun()
-            logs = diagnostics()
-            if logs:
-                st.caption(f"{len(logs)} career searches recorded; {sum(x['returned'] for x in logs)} results; {sum(bool(x['error']) for x in logs)} errors.")
-                st.dataframe(logs, hide_index=True)
-            st.caption(f"{sum(j['active'] for j in web_jobs)} recent screened web leads in inventory before deduplication.")
+                    except RefreshDeferred:
+                        logger.info("Web search already running or daily cooldown active")
+                    except Exception:
+                        logger.exception("Web inventory refresh failed")
+                        partial = True
+                else:
+                    logger.warning("Web search API not configured")
+                    partial = True
+                try:
+                    logger.info("Employer source status: %s", snapshot()[1])
+                    logger.info("Web search status: %s", diagnostics())
+                except Exception:
+                    logger.exception("Unable to read refresh diagnostics")
+            st.session_state["inventory_refresh_partial"] = partial
+            st.rerun()
+    else:
+        st.caption("Fictional demo dataset")
     a,b,c,d = st.columns(4)
     a.metric("Listings & leads", len(JOBS))
     b.metric("Web leads", sum(bool(j.get("verification")) for j in JOBS))
@@ -114,8 +113,6 @@ if page == "Discover":
     elif interests and search_mode == "Explore career pivots":
         results = [j for j in results if not explore(j, interests)[0] and explore(j, interests)[1]]
     results.sort(key=lambda j:(-len(explore(j, interests)[1]) if search_mode == "Explore career pivots" else 0,j["deadline"]=="Not stated",j["deadline"]))
-    if mode == "Live employer feeds":
-        st.caption(f"{sum(j['active'] and not eligibility(j) for j in live_jobs)} candidate listings withheld because MBA or Summer 2027 evidence is missing or conflicting.")
     if not results:
         st.info("No matching listings or screened leads. Try a different filter or refresh the search.")
     st.subheader(f"{len(results)} matching listings and leads")
