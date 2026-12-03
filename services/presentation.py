@@ -1,5 +1,6 @@
 """Presentation-only helpers. Never interpolate unescaped posting content into HTML."""
 from html import escape
+from services.employer_names import display_employer
 import streamlit as st
 
 CSS = """
@@ -33,10 +34,11 @@ h3 {font-size:1.13rem!important;font-weight:650!important}
 .role-head {display:flex;align-items:flex-start;gap:14px;margin:2px 0 10px}
 .role-icon {background:#e5f3f0;color:#116b68;width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
 .role-title {font-size:1.08rem;font-weight:700;color:#142d49;line-height:1.4;overflow-wrap:anywhere}
+.role-company {font-size:1rem;font-weight:700;color:#116b68;margin-top:5px;overflow-wrap:anywhere}
 .role-meta {font-size:.82rem;color:#53677f;margin-top:4px;overflow-wrap:anywhere}
 .chips {display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
 .chip {background:#eaf0f7;color:#314d6c;border-radius:7px;padding:4px 8px;font-size:.72rem;font-weight:600}
-.lead {font-size:.78rem;color:#80551a;background:#fff4dc;padding:7px 10px;border-radius:8px;margin:5px 0 9px;overflow-wrap:anywhere}
+.lead {font-size:.75rem;color:#53677f;margin:4px 0 8px;overflow-wrap:anywhere}
 @media(max-width:700px){.block-container{padding:1.4rem 1rem 3rem}.hero{padding:1.3rem}.hero h2{font-size:1.55rem!important}}
 </style>
 """
@@ -48,11 +50,11 @@ def hero():
     st.markdown('<div class="hero"><div class="eyebrow">MBA CAREER WORKSPACE</div><h2>Find your next opportunity.</h2><p>Discover internships, explore career paths and keep every application organized in one place.</p></div>',unsafe_allow_html=True)
 
 def role_header(job, categories):
-    company=str(job.get("company") or "Not stated")
+    company=display_employer(job)
     title=escape(str(job["title"]))
     location=escape(str(job.get("location") or "Not stated"))
-    initial=escape(company.removeprefix("www.").removeprefix("careers.").removeprefix("jobs.")[:1].upper())
+    initial=escape(company[:1].upper() if company != "Not stated" else "?")
     chips="".join('<span class="chip">'+escape(str(c))+'</span>' for c in categories)
-    st.markdown(f'<div class="role-head"><div class="role-icon">{initial}</div><div><div class="role-title">{title}</div><div class="role-meta">{escape(company)} · {location}</div></div></div><div class="chips">{chips}</div>',unsafe_allow_html=True)
+    st.markdown(f'<div class="role-head"><div class="role-icon">{initial}</div><div><div class="role-title">{title}</div><div class="role-company">Company: {escape(company)}</div><div class="role-meta">Location: {location}</div></div></div><div class="chips">{chips}</div>',unsafe_allow_html=True)
     if job.get("verification"):
-        st.markdown('<div class="lead">'+escape(str(job["verification"]))+' · Checked '+escape(str(job.get("checked","Not stated"))[:10])+'</div>',unsafe_allow_html=True)
+        st.markdown('<div class="lead">'+'Application status: Check original posting'+'</div>',unsafe_allow_html=True)
