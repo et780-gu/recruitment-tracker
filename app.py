@@ -1,7 +1,7 @@
 import streamlit as st
 from demo_data import JOBS as DEMO_JOBS, ALUMNI, STATUSES
 from services.discovery import snapshot, refresh_jobs
-from services.mba_search import eligibility, summer_internship_evidence, classify, explore, FAMILIES
+from services.mba_search import eligibility, masters_eligibility, classify, explore, FAMILIES
 from storage import applications, save_status
 from services.web_discovery import configured, discover, diagnostics, inventory_candidates, canonical
 
@@ -22,13 +22,10 @@ live_jobs, sources = snapshot()
 web_jobs = inventory_candidates()
 live_jobs = live_jobs + web_jobs
 unique = {}
-for j in live_jobs:
-    if j["active"] and eligibility(j):
-        unique.setdefault(canonical(j["url"]),j)
-mba_matches = len(unique)
 for job in live_jobs:
-    if job["active"] and not job.get("verification") and summer_internship_evidence(job):
+    if job["active"] and masters_eligibility(job):
         unique.setdefault(canonical(job["url"]), job)
+mba_matches = sum(bool(eligibility(job)) for job in unique.values())
 JOBS = list(unique.values()) if mode == "Live employer feeds" else DEMO_JOBS
 st.session_state.setdefault("resumes", {})
 
@@ -46,13 +43,9 @@ def detail(job):
     with st.expander("Job description"):
         st.text(job["description"])
     if mode == "Live employer feeds":
-        proof = eligibility(job)
-        if proof:
-            st.caption("MBA eligibility: " + proof["mba_evidence"])
-            st.caption("Summer term evidence: " + proof["term_evidence"])
-        else:
-            st.caption("MBA eligibility: Not stated. Check the employer posting before applying.")
-            st.caption("Summer term evidence: " + summer_internship_evidence(job))
+        proof = masters_eligibility(job)
+        st.caption("Master’s eligibility evidence: " + proof["degree_evidence"])
+        st.caption("Summer term evidence: " + proof["term_evidence"])
     st.caption("Career areas: " + ", ".join(classify(job)))
     st.write("**Sponsorship:** " + job["sponsorship"])
     st.caption(job["evidence"])
@@ -73,7 +66,7 @@ def detail(job):
 
 if page == "Dashboard":
     st.header("Internship dashboard")
-    st.caption("Summer 2027 MBA internships · Course prototype with fictional students and alumni")
+    st.caption("Summer 2027 master’s and MBA internships · Course prototype with fictional students and alumni")
     roles, tracked, applied = st.columns(3)
     roles.metric("Listings and leads", len(JOBS), border=True)
     tracked.metric("Tracked roles", len(saved), border=True)
@@ -102,7 +95,7 @@ if page == "Dashboard":
 elif page == "Discover":
     st.header("Find your next internship")
     if mode == "Live employer feeds":
-        st.caption("Summer 2027 internships. Check each posting for MBA eligibility.")
+        st.caption("Summer 2027 internships with explicit master’s or MBA eligibility.")
         if st.button("Refresh live inventory"):
             with st.spinner("Searching Greenhouse, Lever and Workday employer sites..."):
                 refresh_jobs()
