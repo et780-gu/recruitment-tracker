@@ -88,6 +88,6 @@ def role_header(job, categories):
     title=escape(str(job["title"]))
     location=escape(str(job.get("location") or "Not stated"))
     chips="".join('<span class="chip">'+escape(str(c))+'</span>' for c in categories)
-    st.markdown(f'<div class="role-head">{logo_tile(company)}<div><div class="role-title">{title}</div><div class="role-meta">Location: {location}</div></div></div><div class="chips">{chips}</div>',unsafe_allow_html=True)
+    st.markdown(f'<div class="role-head">{logo_tile(company)}<div><div class="role-title">{title}</div><div class="role-company">{escape(company)}</div><div class="role-meta">Location: {location}</div></div></div><div class="chips">{chips}</div>',unsafe_allow_html=True)
     if job.get("verification"):
         st.markdown('<div class="lead">'+'Application status: Check original posting'+'</div>',unsafe_allow_html=True)
