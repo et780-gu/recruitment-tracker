@@ -61,7 +61,7 @@ def candidate(row):
 
 def init(con):
     con.execute("CREATE TABLE IF NOT EXISTS web_candidates (id TEXT PRIMARY KEY, payload TEXT, checked TEXT, review TEXT DEFAULT 'Pending')")
-    con.execute("CREATE TABLE IF NOT EXISTS web_search_log_v2 (family TEXT PRIMARY KEY, checked TEXT, returned INTEGER, accepted INTEGER, error TEXT)")
+    con.execute("CREATE TABLE IF NOT EXISTS web_search_log (family TEXT PRIMARY KEY, checked TEXT, returned INTEGER, accepted INTEGER, error TEXT)")
 
 def candidates():
     with db() as con:
