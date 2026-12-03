@@ -24,9 +24,9 @@ page = st.sidebar.radio(
     key="current_page",
 )
 st.sidebar.divider()
-student = st.sidebar.selectbox("Fictional student", ["Demo student A", "Demo student B", "Demo student C"])
-mode = st.sidebar.selectbox("Inventory", ["Live employer feeds", "Fictional demo"])
-st.sidebar.caption("Course prototype · Fictional student profiles")
+student = "Demo student A"  # Preserve the existing default demo profile and its saved roles.
+mode = "Live employer feeds"
+st.sidebar.caption("Course prototype · Shared demo workspace")
 live_jobs, sources = snapshot()
 web_jobs = inventory_candidates()
 try:
@@ -68,7 +68,7 @@ def detail(job):
     b.write(", ".join(visas) or UNKNOWN)
     c.caption("Deadline")
     c.write(due.isoformat() if due else UNKNOWN)
-    with st.expander("Qualifications and job description"):
+    with st.expander("Eligibility and requirements"):
         st.write("**Required experience:** " + (f"{minimum}+ years" if minimum is not None else UNKNOWN))
         if mode == "Live employer feeds":
             proof = masters_eligibility(job) or {}
@@ -80,8 +80,6 @@ def detail(job):
             st.write("**Work authorization evidence**")
             for evidence in dict.fromkeys(visas.values()):
                 st.text(evidence)
-        st.text(job["description"])
-        st.caption("AI résumé matching and polishing are not connected yet.")
     primary, secondary, _ = st.columns([1.3,1.3,2])
     if job["url"]:
         primary.link_button("View original posting", job["url"], type="primary", use_container_width=True)
@@ -131,10 +129,10 @@ elif page == "Discover":
     if mode == "Live employer feeds":
         st.caption("Summer 2027 MBA internships and leads from the scheduled inventory.")
         if published_at:
-            st.caption("Inventory last updated: " + published_at[:10])
+            st.caption("Jobs last updated: " + published_at[:10])
         else:
             st.warning("The scheduled inventory is not available yet.")
-        if st.button("Refresh live inventory"):
+        if st.button("Refresh Jobs"):
             # Reload the latest published inventory; network discovery is scheduled separately.
             st.rerun()
     else:
@@ -224,7 +222,7 @@ elif page == "Discover":
 elif page == "Job details":
     st.title("Job details")
     if not JOBS:
-        st.info("Refresh inventory on Discover first.")
+        st.info("Refresh Jobs on Discover first.")
         st.stop()
     job_id = st.selectbox("Select posting", [j["id"] for j in JOBS], format_func=lambda x: next(j["title"] for j in JOBS if j["id"]==x))
     detail(next(j for j in JOBS if j["id"]==job_id))
