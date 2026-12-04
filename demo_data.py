@@ -29,8 +29,8 @@ ALUMNI = [
 
 SAMPLE_RESUME = (
     "Fictional MBA Student — Marketing and Analytics\n"
-    "Conducted customer research and market research. Developed product positioning "
-    "and segmentation for a fictional launch. Used Excel, SQL, data analysis, and "
-    "stakeholder management to present findings."
+    "- Conducted customer research and market research.\n"
+    "- Developed product positioning and segmentation for a fictional launch.\n"
+    "- I used Excel, SQL, data analysis, and stakeholder management to present findings."
 )
 STATUSES = ["Saved","Applied","Interviewing","Offer","Rejected","Drop"]
