@@ -68,7 +68,9 @@ CSS = """
     margin-bottom: 1rem;
 }
 .st-key-home-intro h1 { padding: 0; text-align: center; }
-.st-key-home-intro .stButton button { margin: .4rem auto 0; padding: .65rem 1.2rem; }
+.st-key-home-intro > :has(> .stButton) { align-self: center; }
+.st-key-home-intro .stButton { display: flex; justify-content: center; }
+.st-key-home-intro .stButton button { margin-top: .4rem; padding: .65rem 1.2rem; }
 
 [data-testid="stMetric"], [data-testid="stVerticalBlockBorderWrapper"],
 .st-key-home-search, .st-key-home-tracker, [class*="st-key-listing-"] {
