@@ -29,13 +29,17 @@ with st.container(key="internship-navigation"):
     page = nav.radio("Navigate", ["Home", "Dashboard", "Discover", "Job details", "My applications", "My résumés", "Alumni"], horizontal=True, label_visibility="collapsed", key="current_page")
     student = persona.selectbox("Demo student", ["Demo student A", "Demo student B", "Demo student C"], key="demo_persona")
 if page == "Home":
-    st.title("Browse MBA internships")
-    st.write("A course prototype for exploring Summer 2027 MBA internships and leads from public job postings.")
-    st.button("Browse internships", type="primary", on_click=navigate, args=("Discover",))
-    st.subheader("Search and compare postings")
-    st.write("Filter by career area, location, experience, work authorization, or deadline. Some postings leave these details unstated. Check the original posting before applying.")
-    st.subheader("Try the application tracker")
-    st.write("Choose a fictional demo student to save roles and track application status. The alumni directory also uses fictional records.")
+    with st.container(key="home-intro"):
+        st.title("Browse MBA internships")
+        st.write("Search Summer 2027 opportunities, compare requirements, and keep track of applications.")
+        st.button("Browse internships", type="primary", on_click=navigate, args=("Discover",))
+    search, tracker = st.columns(2)
+    with search, st.container(border=True, key="home-search"):
+        st.subheader("Search and compare postings")
+        st.write("Filter by career area, location, experience, work authorization, or deadline. Check the original posting for any missing details.")
+    with tracker, st.container(border=True, key="home-tracker"):
+        st.subheader("Try the application tracker")
+        st.write("Choose a fictional demo student to save roles and track application status. The alumni directory also uses fictional records.")
     st.stop()
 
 mode = "Live employer feeds"
@@ -188,7 +192,6 @@ if page == "Dashboard":
         st.caption("Save a role from Discover to start tracking it.")
 
 elif page == "Discover":
-    st.markdown('<div class="eyebrow">OPPORTUNITIES</div>', unsafe_allow_html=True)
     st.title("Discover internships")
     if mode == "Live employer feeds":
         st.caption("Summer 2027 MBA internships and leads from the scheduled inventory.")

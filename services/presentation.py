@@ -8,58 +8,123 @@ import streamlit as st
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-:root {--ink:#0b0d12;--paper:#f4f3ef;--line:#d6d4cd;--tile-border:#e3e1db;--muted:#5b5f6a;--signal:#2b4cff}
-.stApp {font-family:Inter,sans-serif}
-h1,h2,h3,.brand,.role-title {font-family:'Inter Tight',Inter,sans-serif}
-.eyebrow {font-family:'JetBrains Mono',monospace}
-.st-key-internship-navigation {background:var(--ink);padding:14px 20px;border-radius:14px;margin-bottom:18px}
-.st-key-internship-navigation .brand,.st-key-internship-navigation label p {color:white}
-.st-key-internship-navigation .brand span {color:#aebcff}
-.role-head .employer-tile {position:relative;isolation:isolate;display:grid;place-items:center;flex:none;width:44px;height:44px;background:white;border:1px solid var(--tile-border);border-radius:10px;color:var(--ink);font-weight:700}
-.employer-tile img {position:absolute;inset:0;width:100%;height:100%;padding:18%;object-fit:contain;background:white;border-radius:inherit}
-@media(max-width:760px){.st-key-internship-navigation [role=radiogroup]{flex-wrap:wrap}}
+:root {
+    --app-font: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --navy: #041e42;
+    --ink: #172438;
+    --muted: #516075;
+    --paper: #f5f6f8;
+    --line: #d9dfe7;
+}
+.stApp, .stApp [data-testid="stMarkdownContainer"], .stApp button, .stApp input, .stApp textarea,
+.stApp [data-baseweb="select"], .stApp [data-baseweb="tag"] {
+    font-family: var(--app-font);
+}
+.stApp, [data-testid="stHeader"] { background: var(--paper); color: var(--ink); }
+.block-container { max-width: 1280px; padding: 2.2rem 2.5rem 4rem; }
+.stApp h1, .stApp h2, .stApp h3 {
+    font-family: var(--app-font);
+    color: var(--navy);
+    letter-spacing: -.04em;
+    line-height: 1.12;
+}
+.stApp h1 { font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 700; }
+.stApp h2 { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 650; }
+.stApp h3 { font-size: 1.25rem; font-weight: 650; }
 
-.stApp {background:#f4f3ef;color:#0b0d12}
-[data-testid="stHeader"] {background:#f4f3ef}
-[data-testid="stSidebar"] {background:#fff;border-right:1px solid #e3e8ef}
-.block-container {max-width:1480px;padding:2.2rem 3rem 4rem}
-h1,h2,h3 {letter-spacing:-.035em;line-height:1.2}
-h1 {font-size:2.15rem!important;font-weight:750!important}
-h2 {font-size:1.65rem!important;font-weight:700!important}
-h3 {font-size:1.13rem!important;font-weight:650!important}
-[data-testid="stMetric"] {background:#fff;border:1px solid #e2e8f0!important;border-radius:18px;padding:1.2rem 1.4rem;box-shadow:0 3px 12px #142b4710}
-[data-testid="stMetricValue"] {font-weight:750;letter-spacing:-.045em;color:#0b0d12}
-[data-testid="stVerticalBlockBorderWrapper"] {background:#fff;border-color:#e3e1db!important;border-radius:16px!important}
-[data-testid="stExpander"] details {background:#fff;border:1px solid #e3e1db;border-radius:12px}
-.stButton button,.stLinkButton a,.stDownloadButton button {border-radius:10px;min-height:42px;font-weight:600}
-.stButton button[kind="primary"] {background:#2b4cff;border-color:#2b4cff;color:white}
-[data-testid="stTextInput"] input {min-height:43px}
-[data-testid="stRadio"] [role="radiogroup"] {gap:.55rem}
-[data-testid="stRadio"] label {padding:.3rem .4rem}
-[data-testid="stSidebar"] [data-testid="stRadio"] label {padding:.65rem .6rem;border-radius:9px}
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {background:#e9f4f2}
-.brand {font-weight:800;font-size:1.3rem;letter-spacing:-.055em;color:#112d4e;margin:.2rem 0 .3rem}
-.brand span {color:#2b4cff}
-.eyebrow {font-size:.69rem;text-transform:uppercase;letter-spacing:.14em;font-weight:750;color:#2b4cff;margin-bottom:.5rem}
-.hero {background:linear-gradient(115deg,#0b0d12,#252b46);color:#fff;border-radius:22px;padding:2rem 2.3rem;margin:.3rem 0 1rem;box-shadow:0 12px 26px #0b0d1218}
-.hero .eyebrow {color:#aebcff}
-.hero h2 {color:#fff!important;font-size:2rem!important;margin:.25rem 0 .65rem;padding:0}
-.hero p {color:#dce9f2;font-size:1rem;margin:0;max-width:690px;line-height:1.6}
-.role-head {display:flex;align-items:flex-start;gap:14px;margin:2px 0 10px}
-.role-icon {background:#e5f3f0;color:#2b4cff;width:44px;height:44px;flex:0 0 44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem}
-.role-title {font-size:1.08rem;font-weight:700;color:#0b0d12;line-height:1.4;overflow-wrap:anywhere}
-.role-company {font-size:1rem;font-weight:700;color:#2b4cff;margin-top:5px;overflow-wrap:anywhere}
-.role-meta {font-size:.82rem;color:#5b5f6a;margin-top:4px;overflow-wrap:anywhere}
-.chips {display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 10px}
-.chip {background:#f1efea;color:#3a3e48;border-radius:7px;padding:4px 8px;font-size:.72rem;font-weight:600}
-.lead {font-size:.75rem;color:#5b5f6a;margin:4px 0 8px;overflow-wrap:anywhere}
-.st-key-compact-pagination {width:fit-content;max-width:100%;margin:0 auto}
-.st-key-compact-pagination [data-testid="stHorizontalBlock"] {display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
-.st-key-compact-pagination [data-testid="stColumn"] {flex:0 0 auto!important;width:auto!important;min-width:0!important}
-.st-key-compact-pagination .stButton button {width:auto!important;min-width:38px;min-height:36px;padding:4px 10px;white-space:nowrap;font-size:.85rem}
-.st-key-compact-pagination [data-testid="stCaptionContainer"] {text-align:center}
-@media(max-width:700px){.block-container{padding:1.4rem 1rem 3rem}.hero{padding:1.3rem}.hero h2{font-size:1.55rem!important}}
+.st-key-internship-navigation {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: .85rem 1.25rem;
+    margin-bottom: 1.25rem;
+}
+.brand { color: var(--navy); font-weight: 700; font-size: 1.2rem; letter-spacing: -.035em; }
+.brand span { color: var(--muted); }
+.st-key-internship-navigation [role="radiogroup"] { gap: .3rem; flex-wrap: wrap; }
+.st-key-internship-navigation [role="radiogroup"] label { padding: .35rem .65rem; border-radius: 999px; }
+.st-key-internship-navigation [role="radiogroup"] label:hover,
+.st-key-internship-navigation label:has(input:checked) { background: #e8eef6; }
+.st-key-internship-navigation label:has(input:focus-visible) {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+}
+
+.hero { background: #e9eef5; border-radius: 28px; padding: clamp(1.5rem, 5vw, 4rem); text-align: center; }
+.hero h2 { margin: 0; padding: 0; }
+.hero p, .st-key-home-intro > [data-testid="stElementContainer"] > [data-testid="stMarkdown"] p {
+    color: var(--muted);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    line-height: 1.55;
+    max-width: 36rem;
+    margin: .25rem auto 0;
+    text-align: center;
+}
+.st-key-home-intro {
+    background: #e9eef5;
+    border-radius: 28px;
+    padding: clamp(2rem, 7vw, 5.25rem) 1.25rem;
+    text-align: center;
+    margin-bottom: 1rem;
+}
+.st-key-home-intro h1 { padding: 0; text-align: center; }
+.st-key-home-intro .stButton button { margin: .4rem auto 0; padding: .65rem 1.2rem; }
+
+[data-testid="stMetric"], [data-testid="stVerticalBlockBorderWrapper"],
+.st-key-home-search, .st-key-home-tracker, [class*="st-key-listing-"] {
+    background: #fff;
+    border-color: var(--line);
+    border-radius: 22px;
+}
+[data-testid="stMetric"] { padding: 1.3rem 1.5rem; }
+[data-testid="stMetricValue"] {
+    color: var(--navy);
+    font-weight: 700;
+    letter-spacing: -.045em;
+}
+[data-testid="stExpander"] details { background: #fff; border-color: var(--line); border-radius: 14px; }
+.stButton button, .stLinkButton a, .stDownloadButton button {
+    border-radius: 999px;
+    min-height: 44px;
+    font-weight: 600;
+}
+.stButton button:focus-visible, .stLinkButton a:focus-visible, .stDownloadButton button:focus-visible {
+    outline: 2px solid var(--navy);
+    outline-offset: 2px;
+}
+[data-testid="stTextInput"] input { min-height: 44px; }
+
+.role-head { display: flex; align-items: flex-start; gap: 14px; margin: .15rem 0 .6rem; }
+.employer-tile {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    color: var(--navy);
+    font-weight: 700;
+}
+.employer-tile img { position: absolute; inset: 0; width: 100%; height: 100%; padding: 16%; object-fit: contain; background: #fff; border-radius: inherit; }
+.role-title { font-size: 1.18rem; font-weight: 700; color: var(--navy); line-height: 1.3; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.role-company { font-size: .98rem; font-weight: 600; color: var(--ink); margin-top: .3rem; overflow-wrap: anywhere; }
+.role-meta, .lead { font-size: .85rem; color: var(--muted); margin-top: .25rem; overflow-wrap: anywhere; }
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0 .7rem; }
+.chip { background: #e9eef5; color: var(--navy); border-radius: 999px; padding: .3rem .65rem; font-size: .78rem; font-weight: 600; }
+
+.st-key-compact-pagination { width: fit-content; max-width: 100%; margin: 0 auto; }
+.st-key-compact-pagination [data-testid="stHorizontalBlock"] { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.st-key-compact-pagination [data-testid="stColumn"] { flex: 0 0 auto!important; width: auto!important; min-width: 0!important; }
+.st-key-compact-pagination .stButton button { width: auto!important; min-width: 38px; min-height: 36px; padding: 4px 10px; white-space: nowrap; font-size: .85rem; }
+.st-key-compact-pagination [data-testid="stCaptionContainer"] { text-align: center; }
+@media (max-width: 700px) {
+    .block-container { padding: 1.4rem 1rem 3rem; }
+    .st-key-internship-navigation { padding: .75rem; }
+}
 </style>
 """
 
@@ -67,7 +132,7 @@ def apply_style():
     st.markdown(CSS,unsafe_allow_html=True)
 
 def hero():
-    st.markdown('<div class="hero"><div class="eyebrow">MBA CAREER WORKSPACE</div><h2>Find your next opportunity.</h2><p>Discover internships, explore career paths and keep every application organized in one place.</p></div>',unsafe_allow_html=True)
+    st.markdown('<div class="hero"><h2>Find your next opportunity.</h2><p>Discover internships, explore career paths and keep every application organized in one place.</p></div>',unsafe_allow_html=True)
 
 LOGOS = Path(__file__).resolve().parents[1] / "assets" / "logos"
 
