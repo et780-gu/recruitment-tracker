@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Upload your base résumé · Internship Assistant</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+<div id="app-header"></div>
+<main id="main" class="page page--narrow">
+  <div class="kicker">Step 2 of 4</div>
+  <h1 style="margin: 8px 0;">Upload your base résumé</h1>
+  <p class="muted" style="font-size: 16px; max-width: 640px; margin-bottom: 32px;">This is the version every tailored résumé starts from. We read it once to build your profile, and you can check everything we found.</p>
+
+  <div class="split">
+    <div class="stack" style="flex: 1 1 360px; min-width: 0;">
+      <label class="dropzone" id="dropzone">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="#2B4CFF" stroke-width="1.8" aria-hidden="true" style="margin: 0 auto;"><path d="M20 26V8M13 15l7-7 7 7"/><path d="M8 26v4a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2v-4"/></svg>
+        <span style="display: block; font-weight: 600; font-size: 16px; margin-top: 12px;">Drop your résumé here</span>
+        <span class="small muted" style="display: block; margin-top: 4px;">PDF or DOCX, up to 5 MB</span>
+        <span class="btn" style="margin-top: 16px;">Choose a file</span>
+        <input id="file" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" class="sr-only">
+      </label>
+      <p class="small" id="file-error" role="alert" style="color: var(--danger);" hidden></p>
+      <div class="file-row" id="file-row" hidden>
+        <span class="file-row__icon" id="file-type">PDF</span>
+        <span style="flex: 1; min-width: 0;"><b id="file-name" style="display: block; font-size: 14px; overflow-wrap: anywhere;"></b><span class="small muted" id="file-meta"></span></span>
+        <button type="button" class="btn btn--sm" id="replace">Replace</button>
+      </div>
+      <div class="note-box">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#0B0D12" stroke-width="1.6" aria-hidden="true" style="flex-shrink: 0;"><rect x="3" y="8" width="12" height="8" rx="2"/><path d="M6 8V5.5a3 3 0 0 1 6 0V8"/></svg>
+        <span>Your résumé is private to you. It is used only to match roles and suggest edits, and you can delete it at any time.</span>
+      </div>
+    </div>
+
+    <section class="card" aria-labelledby="found-title" style="flex: 2 1 560px; min-width: 0;">
+      <div class="card__head">
+        <h2 id="found-title">What we found</h2>
+        <span class="badge badge--amber" id="check-count">1 item to check</span>
+      </div>
+      <div class="card__section" id="parse-note" style="background: #FAF9F6;">
+        <p class="small muted">Sample results from a fictional résumé. Real parsing runs on the server once the back end is connected.</p>
+      </div>
+      <div class="card__section"><div class="label" style="margin-bottom: 12px;">Education</div><div class="stack" id="education" style="gap: 10px;"></div></div>
+      <div class="card__section"><div class="label" style="margin-bottom: 12px;">Experience</div><div class="stack" id="experience" style="gap: 14px;"></div></div>
+      <div class="card__section"><div class="label" style="margin-bottom: 12px;">Skills and languages</div><div class="row" id="skills"></div></div>
+    </section>
+  </div>
+
+  <div class="flow-actions">
+    <a class="link-back" href="register.html">← Back</a>
+    <a class="btn btn--primary btn--lg" id="continue" href="goals.html">Looks right, continue</a>
+  </div>
+</main>
+<script src="assets/js/jobs-data.js"></script>
+<script src="assets/js/demo-data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/upload.js"></script>
+</body>
+</html>

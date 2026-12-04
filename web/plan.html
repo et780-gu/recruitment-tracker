@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your first weekly plan · Internship Assistant</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+<div id="app-header"></div>
+<main id="main" class="page page--narrow">
+  <div class="page-head">
+    <div>
+      <div class="kicker" id="week"></div>
+      <h1 style="margin-top: 8px;" id="title">Your first week</h1>
+      <p class="lede" id="lede"></p>
+    </div>
+    <a class="btn" href="goals.html">Adjust my answers</a>
+  </div>
+
+  <div class="grid-3" style="margin-bottom: 24px;">
+    <div class="stat-tile stat-tile--dark"><div class="label">Coffee chats</div><div class="stat-tile__num" id="t-chats"></div><div class="small muted" id="t-chats-sub"></div></div>
+    <div class="stat-tile"><div class="label" style="color: var(--signal);">Roles to review</div><div class="stat-tile__num" id="t-jobs"></div><div class="small muted">matches from today's public inventory</div></div>
+    <div class="stat-tile"><div class="label" style="color: var(--signal);">Tailored résumés</div><div class="stat-tile__num">1</div><div class="small muted">for your strongest match</div></div>
+  </div>
+
+  <div class="split">
+    <section class="card main" aria-labelledby="checklist-title" style="gap: 0;">
+      <div class="card__head"><h2 id="checklist-title">This week's checklist</h2><span class="small muted" id="total-time"></span></div>
+      <ol id="tasks" style="margin: 0; padding: 0; list-style: none;"></ol>
+    </section>
+    <aside class="side" style="gap: 16px;">
+      <div class="card card--pad">
+        <h2 style="font-size: 18px; margin-bottom: 16px;">How we picked these</h2>
+        <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; color: var(--body);">
+          <li>People are alumni working in your target roles, first at companies with open roles that match you.</li>
+          <li>Roles are scored against your industries, functions and locations. Sponsorship shows only where the employer states it.</li>
+          <li>The résumé task goes to the role where your experience lines up best.</li>
+        </ul>
+      </div>
+      <div class="card card--wash card--pad small" id="next-plan" style="font-size: 14px;"></div>
+    </aside>
+  </div>
+
+  <div class="flow-actions">
+    <a class="link-back" href="goals.html">← Back</a>
+    <a class="btn btn--signal btn--lg" id="start" href="dashboard.html">Start my week</a>
+  </div>
+</main>
+<script src="assets/js/jobs-data.js"></script>
+<script src="assets/js/demo-data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/plan.js"></script>
+</body>
+</html>
