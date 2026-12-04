@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="An MBA recruiting workspace for job applications, coffee chats, and résumé feedback.">
+<title>MBA Launchpad</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<aside class="rail">
+  <a class="brand" href="#today"><span class="mark" aria-hidden="true">◩</span><span>MBA<br>Launchpad</span></a>
+  <nav aria-label="Workspace">
+    <a href="#today" data-nav="today"><span aria-hidden="true">◫</span> Today</a>
+    <a href="#resume" data-nav="resume"><span aria-hidden="true">▤</span> Résumé</a>
+    <a href="#goals" data-nav="goals"><span aria-hidden="true">◎</span> Goals</a>
+  </nav>
+  <div class="account" id="account"></div>
+</aside>
+<main id="content" tabindex="-1">
+  <div id="view" aria-busy="true"><p>Loading your workspace…</p></div>
+  <p id="status" role="status"></p>
+</main>
+</body>
+</html>
