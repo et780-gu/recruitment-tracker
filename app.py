@@ -10,6 +10,8 @@ from services.job_filters import UNKNOWN, deadline, geography, posting_details
 from services.presentation import apply_style, hero, role_header
 from services.employer_names import display_employer
 from services.resume_match import compare_skills, extract_text, skills_in
+from services.resume_polish import polish_resume
+from hashlib import sha256
 import logging
 logger = logging.getLogger(__name__)
 
@@ -369,10 +371,70 @@ elif page == "My résumés":
             download_col.download_button("Download", record["data"], file_name=name, key="download-" + name)
             if remove_col.button("Remove", key="remove-" + name):
                 del personal[name]
+                st.session_state.pop("resume-polish-result", None)
                 if selected == name:
                     active_resumes.pop(student, None)
                 st.rerun()
         st.button("See internship matches", type="primary", on_click=navigate, args=("Discover",))
+    with st.container(border=True):
+        st.subheader("Polish for a job")
+        st.caption("Choose a résumé and posting. Review the suggested edits before using the plain-text draft.")
+        documents = {("saved", name): (name, record["data"]) for name, record in personal.items()}
+        documents.update({("upload", i): (upload.name, upload.getvalue()) for i, upload in enumerate(uploads or [])})
+        postings = {job["id"]: job for job in JOBS if job.get("description", "").strip()}
+        postings.update({
+            job["id"]: job for job in DEMO_JOBS + live_jobs
+            if job["id"] in saved and job.get("description", "").strip()
+        })
+        document_col, job_col = st.columns(2)
+        document = document_col.selectbox(
+            "Résumé to polish", list(documents), index=len(personal) if uploads else (0 if documents else None),
+            format_func=lambda key: documents[key][0] + (" · upload" if key[0] == "upload" else ""),
+            placeholder="Upload or select a résumé", key="polish-document-" + student,
+        )
+        job_id = job_col.selectbox(
+            "Target job", sorted(postings, key=lambda key: (key not in saved, postings[key]["title"].casefold())),
+            index=None, placeholder="Choose a posting",
+            format_func=lambda key: f"{postings[key]['title']} · {display_employer(postings[key])}"
+            + (" · saved" if key in saved else ""),
+            key="polish-job-" + student,
+        )
+        target = postings.get(job_id)
+        result_key = "resume-polish-result"
+        inputs = None
+        if document in documents and target:
+            filename, data = documents[document]
+            description = target["description"]
+            inputs = (student, filename, sha256(data).digest(), job_id, sha256(description.encode()).digest())
+            with st.expander("Target job description"):
+                st.text(description)
+        if st.button("Polish résumé", type="primary", disabled=inputs is None):
+            st.session_state.pop(result_key, None)
+            try:
+                source_text = extract_text(filename, data)
+            except ValueError as error:
+                st.warning(str(error))
+            except Exception:
+                st.warning("Could not read this file. Try a text-based PDF, DOCX, or TXT.")
+            else:
+                st.session_state[result_key] = (inputs, *polish_resume(source_text, description))
+        result = st.session_state.get(result_key)
+        if result and result[0] == inputs:
+            _, polished, edits = result
+            if edits:
+                st.subheader("What changed")
+                for number, edit in enumerate(edits, start=1):
+                    with st.expander(f"Edit {number}: {edit.reason}"):
+                        before, after = st.columns(2)
+                        before.markdown("**Before**")
+                        before.text(edit.before)
+                        after.markdown("**After**")
+                        after.text(edit.after)
+            else:
+                st.info("No evidence-backed wording or ordering changes were found for this posting.")
+            with st.expander("Preview polished résumé", expanded=True):
+                st.text(polished)
+            st.download_button("Download polished résumé (.txt)", polished, "polished-resume.txt", mime="text/plain")
 else:
     st.title("Alumni directory")
     st.caption("All names and employer associations in this directory are fictional.")
