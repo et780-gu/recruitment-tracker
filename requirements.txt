@@ -1,2 +1,2 @@
-streamlit>=1.50,<2
+streamlit>=1.51,<2
 pypdf>=5,<7

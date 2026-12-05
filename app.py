@@ -1,13 +1,14 @@
 """Internship Assistant: Streamlit entry point.
 
-Pages live in views/. This file sets the theme, builds shared state, draws the
-header and routes to the selected page.
+Screens live in views/. The landing page is first, then Register. Today's list (Discover) is public.
+Everything else belongs to a signed-in student: onboarding (résumé, goals, plan), then Dashboard, Jobs,
+People, Résumé, Tracker and Settings.
 """
 import streamlit as st
 
-from services.presentation import BRAND, apply_style
-from views import dashboard, jobs, landing, onboarding, people, register, resume, settings, tracker
-from views.context import STUDENTS, build
+from services.presentation import apply_style
+from views import (dashboard, discover, jobs, landing, onboarding, people, register, resume, settings, tracker)
+from views.context import SIGNED_IN, build, go
 
 st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="wide")
 apply_style()
@@ -15,37 +16,32 @@ apply_style()
 PAGES = {
     "landing": st.Page(landing.render, title="Internship Assistant", url_path="home", default=True),
     "register": st.Page(register.render, title="Create your account", url_path="register"),
+    "signin": st.Page(register.render_signin, title="Sign in", url_path="signin"),
+    "today": st.Page(discover.render, title="Today's list", url_path="today"),
+    "upload": st.Page(onboarding.render_upload, title="Upload your base résumé", url_path="upload"),
+    "goals": st.Page(onboarding.render_goals, title="Shape your recruiting week", url_path="goals"),
+    "plan": st.Page(onboarding.render_plan, title="Your first week", url_path="plan"),
     "dashboard": st.Page(dashboard.render, title="Dashboard", url_path="dashboard"),
     "jobs": st.Page(jobs.render, title="Jobs", url_path="jobs"),
     "people": st.Page(people.render, title="People", url_path="people"),
     "resume": st.Page(resume.render, title="Résumé", url_path="resume"),
     "tracker": st.Page(tracker.render, title="Tracker", url_path="tracker"),
     "settings": st.Page(settings.render, title="Settings", url_path="settings"),
-    "onboarding": st.Page(onboarding.render, title="Get started", url_path="get-started"),
 }
 st.session_state["pages"] = PAGES
-# Keep the demo student when a page without the header (landing, register) runs.
-st.session_state["demo_persona"] = st.session_state.get("demo_persona", STUDENTS[0])
 current = st.navigation(list(PAGES.values()), position="hidden")
+name = next(key for key, page in PAGES.items() if page.url_path == current.url_path)
+
+if "_nav" in st.session_state:  # a click handler asked for another page
+    target, params = st.session_state.pop("_nav")
+    if target != name or params:
+        go(target, **params)
 if st.session_state.get("_open_page") in PAGES:  # deep link used by tests
-    st.switch_page(PAGES[st.session_state.pop("_open_page")])
+    go(st.session_state.pop("_open_page"))
 
-ctx = build()
-if current in (PAGES["landing"], PAGES["register"]):  # full-bleed pages draw their own header
-    current.run()
-    st.stop()
-
-with st.container(key="app-header"):
-    brand, nav, who = st.columns([1.5, 5, 1.6], vertical_alignment="center")
-    brand.markdown(BRAND, unsafe_allow_html=True)
-    with nav, st.container(key="app-nav"):
-        links = st.columns(6, gap="small")
-        for column, name in zip(links, ["dashboard", "jobs", "people", "resume", "tracker", "settings"]):
-            column.page_link(PAGES[name], label=PAGES[name].title)
-    who.selectbox("Demo student", STUDENTS, key="demo_persona", label_visibility="collapsed",
-                  help="Switch between fictional demo students. Each keeps its own profile, plan and tracker.")
-
-if current is not PAGES["onboarding"] and not (ctx.profile or {}).get("onboarded"):
-    st.markdown('<div class="demo-note">This demo student hasn’t been set up yet. '
-                'Their goals personalize the plan, the roles and the people below.</div>', unsafe_allow_html=True)
+c = build()
+if name in SIGNED_IN and not c.uid:
+    go("signin")
+if name in SIGNED_IN - {"upload", "goals", "plan", "settings"} and not (c.profile or {}).get("onboarded"):
+    go(onboarding.next_step(c.profile))
 current.run()
