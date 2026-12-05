@@ -1,65 +1,100 @@
-"""Tracker: every saved role with its status, deadline and posting (from the original My applications page)."""
+"""Application tracker (journey screen 9): every saved role, its status, résumé version and next step."""
+from datetime import date, timedelta
+
 import streamlit as st
 
-from demo_data import STATUSES
 from services.employer_names import display_employer
-from services.job_filters import UNKNOWN, deadline
-from services.presentation import badges, kicker, role_header
-from storage import remove_application, save_status
-from views.context import ctx, go, legacy_jobs
+from services.job_filters import UNKNOWN
+from storage import remove_application, save_profile, save_status
+from views import ui
+from views.chrome import app_header
+from views.context import ctx, legacy_jobs
+from views.shared import logo_html, polish_target
+
+STATUS_OPTIONS = ["Saved", "Applied", "Interviewing", "Offer", "Rejected", "Drop"]
+LABEL = {"Rejected": "Closed · not selected", "Drop": "Closed · not a fit"}
+TAB = {"Saved": "Saved", "Applied": "Applied", "Interviewing": "Interviewing", "Offer": "Offer", "Rejected": "Closed", "Drop": "Closed"}
+COLORS = {"Saved": ("#F1EFEA", "#0B0D12"), "Applied": ("#DCE3FF", "#1A34C8"), "Interviewing": ("#DDF3E9", "#14694A"),
+          "Offer": ("#DDF3E9", "#14694A"), "Closed": ("#ECEAE4", "#4A4E58")}
+
+
+def friday(week):
+    d = date.fromisoformat(week) + timedelta(days=4)
+    return f"{d:%a}, {d:%b} {d.day}"
 
 
 def render():
     c = ctx()
-    kicker("Full-time roles" if (c.profile or {}).get("goal") == "fulltime" else "Summer 2027 internships")
-    head, add = st.columns([4, 1], vertical_alignment="bottom")
-    head.title("Application tracker")
-    if add.button("Add a role", type="primary", use_container_width=True):
-        go("jobs")
+    flt = st.session_state.get("tracker_filter", "All")
+    jobs = {job["id"]: job for job in legacy_jobs(c)}
+    applied_on = (c.profile or {}).get("applied_on") or {}
+    tailored = (c.profile or {}).get("tailored") or {}
+    rows, deadlines = [], []
+    for job_id, status in c.saved.items():
+        job = jobs.get(job_id)
+        if not job:
+            continue
+        tab = TAB.get(status, "Saved")
+        company = display_employer(job)
+        version = tailored.get(job_id)
+        due = job.get("deadline") or UNKNOWN
+        if due != UNKNOWN:
+            deadlines.append((due, job["title"]))
+        applied = applied_on.get(job_id, "—")
+        nxt = {"Saved": f"Apply by {friday(c.week)} (your plan)", "Applied": "Check the posting for updates in two weeks",
+               "Interviewing": "Prepare with an alum on People", "Offer": "Review the offer and deadline", "Closed": "Closed"}[tab]
+        bg, fg = COLORS[tab]
+        rows.append(dict(id=job_id, logo=logo_html(company, 22), title=job["title"],
+                         company=f'{"Employer: check posting" if company == "Not stated" else company} · {job.get("location") or UNKNOWN}',
+                         url=job.get("url") or "", tab=tab, stbg=bg, stfg=fg,
+                         options=[{"value": o, "label": LABEL.get(o, o), "selected": o == status} for o in STATUS_OPTIONS],
+                         resume=(f'Tailored · {len(version["accepted"])} of {version["total"]} edits' if version else ("Base résumé" if c.resume else "—")),
+                         applied=applied, next=nxt, deadline=due, dlbg="#F1EFEA" if due == UNKNOWN else "#DCE3FF",
+                         dlfg="#4A4E58" if due == UNKNOWN else "#1A34C8"))
+    labels = ["All", "Saved", "Applied", "Interviewing", "Offer", "Closed"]
+    tabs = []
+    for label in labels:
+        on = label == flt
+        tabs.append(dict(label="All roles" if label == "All" else label, count=len(rows) if label == "All" else sum(r["tab"] == label for r in rows),
+                         on="true" if on else "false", bg="#0B0D12" if on else "#FFFFFF", fg="#FFFFFF" if on else "#0B0D12",
+                         border="1px solid #0B0D12" if on else "1px solid #E3E1DB", pick=f"filter:{label}"))
+    shown = [r for r in rows if flt == "All" or r["tab"] == flt]
+    empty = ""
+    if not rows:
+        empty = "No roles yet. Save roles from Jobs or Today's list and they appear here."
+    elif not shown:
+        empty = "Nothing here yet. When you move a role to this stage, it shows up here."
+    reminder = ("We remind you 3 days before a confirmed deadline. " +
+                (f"Your next confirmed deadline: {sorted(deadlines)[0][1]} on {sorted(deadlines)[0][0]}." if deadlines
+                 else "None of your saved roles has a confirmed deadline yet, so check each posting directly."))
+    target = polish_target(c)
+    version = tailored.get(target["id"]) if target else None
+    if target and version:
+        plan_note, cta = f"Apply to your top 2 saved roles by Friday. Your tailored résumé for {display_employer(target)} has {len(version['accepted'])} of {version['total']} edits.", "Open the polisher"
+    elif target:
+        plan_note, cta = f"Apply to your top 2 saved roles by Friday. Tailor your résumé for {target['title']} first.", "Start tailoring"
+    else:
+        plan_note, cta = "Save two roles you want to apply to this week, then tailor your résumé for the first one.", "Start tailoring"
+    html = ui.render("tracker", header=app_header(c, "tracker"), tabs=tabs, rows=shown, empty=empty, reminder=reminder,
+                     planNote=plan_note, planCta=cta)
+    ui.screen(html, key="tracker", on_event=lambda e: handle(c, e))
 
-    rows = [job for job in legacy_jobs(c) if job["id"] in c.saved]
-    counts = {s: sum(c.saved[j["id"]] == s for j in rows) for s in STATUSES}
-    options = ["All"] + STATUSES
-    status_filter = st.segmented_control("Status", options, default="All", key="tracker-filter",
-                                         format_func=lambda s: f"{s} · {len(rows) if s == 'All' else counts[s]}", label_visibility="collapsed") or "All"
-    shown = [j for j in rows if status_filter == "All" or c.saved[j["id"]] == status_filter]
 
-    main, side = st.columns([3, 1.1], gap="large")
-    with main:
-        if not rows:
-            st.info("No roles tracked yet. Save roles from Jobs and they appear here.")
-        elif not shown:
-            st.info("Nothing at this stage yet.")
-        for job in shown:
-            with st.container(border=True, key="card-app-" + job["id"]):
-                info, status_col, actions = st.columns([3, 1.3, 1.2], vertical_alignment="center")
-                with info:
-                    role_header(job, ())
-                    due = deadline(job)
-                    items = [("Deadline: " + (due.isoformat() if due else UNKNOWN), "")]
-                    if job.get("active") is False:
-                        items.append(("No longer in the latest feed", "amber"))
-                    badges(*items)
-                current = c.saved[job["id"]]
-                status = status_col.selectbox("Status", STATUSES, index=STATUSES.index(current), key=f"{c.student}-{job['id']}")
-                if status != current:
-                    save_status(c.student, job["id"], status)
-                    st.toast(f"Status updated to {status}")
-                    st.rerun()
-                if job.get("url"):
-                    actions.link_button("Posting ↗", job["url"], use_container_width=True)
-                if actions.button("Remove", key="remove-" + job["id"], use_container_width=True):
-                    remove_application(c.student, job["id"])
-                    st.toast("Removed from your tracker")
-                    st.rerun()
-    with side:
-        with st.container(border=True, key="card-reminders"):
-            st.subheader("Reminders")
-            stated = sum(deadline(j) is not None for j in rows)
-            st.caption(f"{stated} of your roles {'has' if stated == 1 else 'have'} a stated deadline. "
-                       "Scheduled reminders are not connected yet, so check each posting directly.")
-        with st.container(key="dark-plan"):
-            st.subheader("This week's plan")
-            st.caption("Apply to your top 2 saved roles by Friday, with a tailored résumé for each.")
-            if st.button("Tailor a résumé", type="primary", use_container_width=True):
-                go("resume")
+def handle(c, event):
+    act, arg = event.get("act"), event.get("arg")
+    if act == "nav":
+        ui.nav(arg)
+    elif act and act.startswith("filter:"):
+        st.session_state["tracker_filter"] = act.split(":", 1)[1]
+    elif act == "status" and arg and event.get("value") in STATUS_OPTIONS:
+        save_status(c.student, arg, event["value"])
+        if event["value"] == "Applied":
+            profile = dict(c.profile or {})
+            d = date.today()
+            profile["applied_on"] = dict(profile.get("applied_on") or {}, **{arg: f"{d:%b} {d.day}"})
+            save_profile(c.student, profile)
+    elif act == "remove" and arg:
+        remove_application(c.student, arg)
+    elif act == "add":
+        st.session_state["jobs_tab"] = "all"
+        ui.nav("jobs")

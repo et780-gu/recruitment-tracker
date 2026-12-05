@@ -1,179 +1,127 @@
-"""Jobs: this week's ranked roles, saved roles and the full inventory, with every Discover filter."""
+"""Jobs (journey screen 7): this week's ranked roles, saved roles and all roles, with the evidence behind each fit."""
+from datetime import date
+
 import streamlit as st
 
 from services.employer_names import display_employer
 from services.job_filters import UNKNOWN
-from services.mba_search import FAMILIES, FIELDS, masters_eligibility, mba_evidence, summer_internship_evidence
-from services.presentation import FIT_CLASS, badges, kicker, reasons, role_header
-from services.resume_match import compare_skills
+from services.plan import STAGES
 from storage import save_status
-from views.context import ctx, indexed_career_matches, public_index, weekly_roles
+from views import ui
+from views.chrome import app_header
+from views.context import ctx, stage_of, weekly_roles
+from views.shared import alumni_label, employer, logo_html, mark_reviewed
+
+TAB_ON = "height: 40px; padding: 0 16px; border-radius: 9px; border: 0; background: #FFFFFF; font: inherit; font-weight: 600; cursor: pointer"
+TAB_OFF = "height: 40px; padding: 0 16px; border-radius: 9px; border: 0; background: transparent; font: inherit; color: #4A4E58; cursor: pointer"
+FIT = {"Strong fit": ("#DCE3FF", "#1A34C8"), "Good fit": ("#F1EFEA", "#0B0D12"), "Possible fit": ("#F1EFEA", "#0B0D12"), "Stretch": ("#FBEBDD", "#8A4A12")}
+CTA = {"suggested": "Draft a note", "sent": "Follow up", "replied": "Book a chat", "booked": "Prepare", "met": "Say thanks"}
+STAGE_TEXT = {"suggested": "New suggestion", "sent": "Note sent", "replied": "Replied", "booked": "Chat booked", "met": "Met"}
+PAGE = 12
 
 
-def listing_context(c, job):
-    alumni = c.alumni_by_employer.get(display_employer(job).casefold(), ())
-    evidence = compare_skills(c.active_skills, job["description"]) if c.active_skills is not None else None
-    return alumni, evidence
+def why_line(reasons):
+    good = [text for ok, text in reasons if ok]
+    return good[0] if good else ""
 
 
-def detail(c, job, context):
-    """Role details: skills, alumni, eligibility evidence and the save action (from the original Discover page)."""
-    alumni, evidence = context
-    entry = c.metadata[job["id"]]
-    if evidence is not None:
-        posting, matched = evidence
-        if posting:
-            st.caption("Skills found in both: " + (", ".join(sorted(matched)) or "None"))
-            st.caption("Other tracked skills in the posting: " + (", ".join(sorted(posting - matched)) or "None"))
-        else:
-            st.caption("Résumé match unavailable · no tracked skills stated in the description.")
-    years, visas, minimum, due = entry["details"]
-    a, b, d = st.columns(3)
-    a.caption("MBA year")
-    a.write(", ".join(sorted(years)))
-    b.caption("Work authorization")
-    b.write(", ".join(visas) or UNKNOWN)
-    d.caption("Deadline")
-    d.write(due.isoformat() if due else UNKNOWN)
-    st.write("**Required experience:** " + (f"{minimum}+ years" if minimum is not None else UNKNOWN))
-    proof = masters_eligibility(job) or {}
-    st.caption("MBA eligibility: " + (mba_evidence(job) or UNKNOWN))
-    if not mba_evidence(job) and proof:
-        st.caption("Master’s eligibility evidence: " + proof["degree_evidence"])
-    st.caption("Summer 2027 timing: " + (summer_internship_evidence(job) or UNKNOWN))
-    if visas:
-        st.write("**Work authorization evidence**")
-        for text in dict.fromkeys(visas.values()):
-            st.text(text)
-    if alumni:
-        st.markdown("**Fictional school alumni at this employer**")
-        for person in alumni:
-            st.caption(person["name"] + " · open People to plan outreach")
+def facts(c, job):
+    years, visas, minimum, due = c.metadata[job["id"]]["details"]
+    sponsorship = job.get("sponsorship") or (", ".join(visas) if visas else UNKNOWN)
+    experience = job.get("experience") if job.get("experience") not in (None, "", UNKNOWN) else (f"{minimum}+ years" if minimum is not None else UNKNOWN)
+    deadline = job.get("deadline") if job.get("deadline") not in (None, "", UNKNOWN) else (due.isoformat() if due else UNKNOWN)
+    return [{"label": "Sponsorship", "value": sponsorship}, {"label": "Experience", "value": experience}, {"label": "Due date", "value": deadline}]
 
 
 def render():
     c = ctx()
-    kicker("Summer 2027 · inventory updated " + (c.published_at[:10] if c.published_at else "not available"))
-    st.title("Roles for you")
+    tab = st.session_state.get("jobs_tab", "week")
+    week = weekly_roles(c)
+    saved = [row for row in c.ranked if row[0]["id"] in c.saved]
+    lists = {"week": week, "saved": saved, "all": c.ranked}
+    rows = lists[tab]
+    shown = st.session_state.get("jobs_shown", PAGE)
+    visible = rows if tab == "week" else rows[:shown]
 
-    tab = st.segmented_control("List", ["This week", "Saved", "All roles"], default="This week", key="jobs-tab", label_visibility="collapsed")
-    tab = tab or "This week"
-    rail, feed = st.columns([1, 3.2], gap="large")
+    selected = st.session_state.get("jobs_sel")
+    if selected not in [job["id"] for job, _, _ in visible]:
+        selected = visible[0][0]["id"] if visible else None
 
-    with rail:
-        st.subheader("Filters")
-        query = st.text_input("Search", placeholder="Role, company, location or skill").lower().strip()
-        g = c.goals
-        if g["interests"] or g["locations"]:
-            st.caption("From your goals: " + ", ".join(g["interests"] + g["locations"]) + ". Edit them in Settings.")
-        search_mode = st.radio("Explore", ["All listings", "My career interests", "Explore career pivots"])
-        interests = st.multiselect("Career interests", list(FAMILIES), default=[i for i in g["interests"] if i in FAMILIES])
-        if search_mode == "Explore career pivots":
-            st.caption("Rule-based skill overlap; not an AI-generated fit score or guarantee of qualification.")
-        selected_fields = st.multiselect("Fields", list(FIELDS))
-        with st.expander("Eligibility, location and deadlines"):
-            mba_year = st.selectbox("Year in MBA", ["Any", "First year", "Second year", UNKNOWN])
-            visa = st.selectbox("Visa and work authorization", ["Any", "Sponsorship offered", "Sponsorship not offered",
-                                                               "Work authorization required", "CPT accepted", "OPT accepted", UNKNOWN])
-            experience = st.selectbox("Minimum years of experience required", ["Any", "0 years", "1–2 years", "3–5 years", "6+ years", UNKNOWN])
-            places = {job["id"]: c.metadata[job["id"]]["places"] for job in c.jobs}
-            country = st.selectbox("Country", ["Any"] + sorted({n for locs in places.values() for n, _ in locs}))
-            city = st.selectbox("City", ["Any"] + sorted({town for locs in places.values() for n, town in locs if country == "Any" or n == country}), key=f"city_filter_{country}")
-            deadline_filter = st.selectbox("Application deadline", ["Any", "Date stated", UNKNOWN, "Due by date"])
-            due_by = st.date_input("Due on or before") if deadline_filter == "Due by date" else None
-        if st.button("Refresh jobs", use_container_width=True):
-            public_index.clear()
-            indexed_career_matches.clear()
-            st.session_state.pop("_ranked", None)
-            st.rerun()
+    today = date.today().isoformat()
+    new_today = sum(str(job.get("checked", ""))[:10] == today for job, _, _ in week)
+    monday = date.fromisoformat(c.week)
+    kicker = f"WEEK OF {monday:%b} {monday.day}".upper() + (f" · {new_today} NEW TODAY" if new_today else "")
 
-    fit = {job["id"]: (label, why) for job, label, why in c.ranked}
-    if tab == "This week":
-        pool = [job for job, _, _ in weekly_roles(c)]
-    elif tab == "Saved":
-        pool = [job for job, _, _ in c.ranked if job["id"] in c.saved]
-    else:
-        pool = [job for job, _, _ in c.ranked]
+    cards = []
+    for job, label, reasons in visible:
+        company = display_employer(job)
+        bg, fg = FIT[label]
+        on = job["id"] == selected
+        cards.append(dict(id=job["id"], logo=logo_html(company), title=job["title"], company=employer(job), loc=job.get("location") or UNKNOWN,
+                          fit=label, fitbg=bg, fitfg=fg, why=why_line(reasons), sponsor="Sponsorship: " + (job.get("sponsorship") or UNKNOWN),
+                          deadline="Deadline: " + (job.get("deadline") or UNKNOWN), alumni=alumni_label(c, company),
+                          saved=("Saved · " + c.saved[job["id"]]) if job["id"] in c.saved else "",
+                          border="1.5px solid #2B4CFF" if on else "1px solid #E3E1DB",
+                          shadow="0 6px 20px rgba(43,76,255,0.12)" if on else "none", pick=f"pick:{job['id']}", pressed="true" if on else "false"))
 
-    selected_families = set().union(*(FIELDS[f] for f in selected_fields))
-    results = []
-    for job in pool:
-        entry = c.metadata[job["id"]]
-        if query not in entry["searchable"] or (selected_families and not selected_families.intersection(entry["categories"])):
-            continue
-        if not any((country == "Any" or country == n) and (city == "Any" or city == town) for n, town in entry["places"]):
-            continue
-        years, visas, minimum, due = entry["details"]
-        band = UNKNOWN if minimum is None else "0 years" if minimum == 0 else "1–2 years" if minimum <= 2 else "3–5 years" if minimum <= 5 else "6+ years"
-        if mba_year != "Any" and mba_year not in years:
-            continue
-        if visa != "Any" and visa not in (visas or {UNKNOWN}):
-            continue
-        if experience != "Any" and experience != band:
-            continue
-        if deadline_filter == "Date stated" and due is None:
-            continue
-        if deadline_filter == UNKNOWN and due is not None:
-            continue
-        if due_by and (due is None or due > due_by):
-            continue
-        results.append(job)
+    sel = None
+    if selected:
+        job, label, reasons = next(row for row in visible if row[0]["id"] == selected)
+        company = display_employer(job)
+        people = []
+        for person in c.alumni_by_employer.get(company.casefold(), ()):
+            stage = stage_of(person["name"], c)
+            people.append({"ini": "".join(x[0] for x in person["name"].split()[:2]), "name": f'{person["name"]}, {person.get("cls", "Alum")}',
+                           "full": person["name"], "role": f'{person.get("role", "Alum")} · {STAGE_TEXT[stage]}', "cta": CTA[stage]})
+        years, visas, minimum, due = c.metadata[job["id"]]["details"]
+        stated = job.get("evidence") or ""
+        evidence = "; ".join(dict.fromkeys(visas.values())) if visas else ("" if stated.startswith(UNKNOWN) else stated)
+        is_saved = job["id"] in c.saved
+        sel = dict(id=job["id"], logo=logo_html(company, 32), company=employer(job), loc=job.get("location") or UNKNOWN, title=job["title"],
+                   url=job.get("url") or "", facts=facts(c, job), evidence=("Posting wording: " + evidence) if evidence else "",
+                   reasons=[{"text": text, "icon": "✓" if ok else "!", "bg": "#DCE3FF" if ok else "#FBEBDD", "fg": "#1A34C8" if ok else "#8A4A12"}
+                            for ok, text in reasons] or [{"text": "Set your goals to see why a role fits.", "icon": "!", "bg": "#FBEBDD", "fg": "#8A4A12"}],
+                   people=people, noPeople=not people, saveLabel=("Saved · " + c.saved[job["id"]]) if is_saved else "Save to tracker",
+                   saveBg="#DDF3E9" if is_saved else "#FFFFFF", saveFg="#14694A" if is_saved else "#0B0D12",
+                   saveBorder="#BFE5D2" if is_saved else "#D6D4CD")
 
-    matches = {}
-    if interests and search_mode != "All listings":
-        matches = indexed_career_matches(c.version, tuple(j["id"] for j in c.jobs), tuple(sorted(interests)), c.jobs)
-        if search_mode == "My career interests":
-            results = [j for j in results if matches[j["id"]][0]]
-        else:
-            results = [j for j in results if not matches[j["id"]][0] and matches[j["id"]][1]]
-            results.sort(key=lambda j: -len(matches[j["id"]][1]))
+    tabs = [{"id": key, "label": f"{name} · {len(lists[key])}", "selected": "true" if key == tab else "false", "style": TAB_ON if key == tab else TAB_OFF}
+            for key, name in (("week", "This week"), ("saved", "Saved"), ("all", "All roles"))]
+    chips = c.goals.get("industries", []) + c.goals.get("functions", []) + c.goals.get("locations", [])
+    empty = ""
+    if not rows:
+        empty = ("No saved roles yet. Save a role from This week or All roles and it appears here, and in your tracker."
+                 if tab == "saved" else "No roles match yet. The list refreshes every day.")
+    more = f"Show more roles · {len(rows) - len(visible)} left" if len(rows) > len(visible) else ""
+    html = ui.render("jobs", header=app_header(c, "jobs"), kicker=kicker, tabs=tabs, chips=chips, noChips=not chips,
+                     jobs=cards, sel=sel, empty=empty, more=more)
+    ui.screen(html, key="jobs", on_event=lambda e: handle(c, e))
 
-    with feed:
-        label = {"This week": f"{len(results)} of this week's {c.goals['roles']} roles", "Saved": f"{len(results)} saved roles", "All roles": f"{len(results)} roles"}[tab]
-        st.subheader(label)
-        if c.active_skills is not None:
-            st.caption(f"Matching against {c.active_name}. Fit combines your goals, your résumé's skills and stated locations.")
-        if not results:
-            st.info("No saved roles yet. Save roles from This week or All roles." if tab == "Saved" else "No roles match these filters. Try a different filter or refresh the jobs.")
-        signature = (tab, query, search_mode, tuple(interests), tuple(selected_fields), mba_year, visa, experience, country, city, deadline_filter, due_by)
-        if st.session_state.get("jobs_signature") != signature:
-            st.session_state.jobs_signature = signature
-            st.session_state.visible_roles = 8
-        shown = st.session_state.visible_roles
 
-        for start in range(0, min(shown, len(results)), 2):
-            for column, job in zip(st.columns(2, gap="medium"), results[start:min(start + 2, shown)]):
-                with column, st.container(border=True, key="listing-" + job["id"]):
-                    context = listing_context(c, job)
-                    alumni, evidence = context
-                    role_header(job, c.metadata[job["id"]]["categories"][:3])
-                    label_text, why = fit.get(job["id"], ("Possible fit", []))
-                    items = [(label_text, FIT_CLASS[label_text]), ("Sponsorship: " + job.get("sponsorship", "Not stated"), ""),
-                             ("Deadline: " + job.get("deadline", "Not stated"), "")]
-                    if job["id"] in c.saved:
-                        items.append(("Saved · " + c.saved[job["id"]], "positive"))
-                    if alumni:
-                        items.append((f"{len(alumni)} alum{'ni' if len(alumni) > 1 else ''} · fictional", ""))
-                    badges(*items)
-                    if search_mode == "Explore career pivots" and interests and matches:
-                        st.caption("Transferable skill overlap: " + ", ".join(matches[job["id"]][1]))
-                    with st.expander("Why this fits and role details"):
-                        reasons(why)
-                        st.caption("Fit is an estimate from your goals, résumé skills and the posting text.")
-                        detail(c, job, context)
-                    a, b, d = st.columns(3)
-                    if job["url"]:
-                        a.link_button("Posting ↗", job["url"], use_container_width=True)
-                    saved = job["id"] in c.saved
-                    if b.button("Saved ✓" if saved else "Save", key="save-" + job["id"], disabled=saved, use_container_width=True):
-                        save_status(c.student, job["id"], "Saved")
-                        st.toast("Saved to your tracker")
-                        st.rerun()
-                    if d.button("Tailor", key="tailor-" + job["id"], use_container_width=True, disabled=not job.get("description", "").strip()):
-                        st.session_state[f"polish-job-{c.student}"] = job["id"]
-                        st.switch_page(st.session_state["pages"]["resume"])
-
-        if len(results) > shown:
-            st.button("Load more", on_click=lambda: st.session_state.update(visible_roles=st.session_state.visible_roles + 6), use_container_width=True)
-        elif results:
-            st.caption(f"End of list · {len(results)} roles")
+def handle(c, event):
+    act, arg = event.get("act"), event.get("arg")
+    if act == "nav":
+        ui.nav(arg)
+    elif act == "tab":
+        st.session_state["jobs_tab"] = arg
+        st.session_state["jobs_shown"] = PAGE
+        st.session_state.pop("jobs_sel", None)
+    elif act and act.startswith("pick:"):
+        job_id = act.split(":", 1)[1]
+        st.session_state["jobs_sel"] = job_id
+        mark_reviewed(c, job_id)
+    elif act == "more":
+        st.session_state["jobs_shown"] = st.session_state.get("jobs_shown", PAGE) + PAGE
+    elif act == "save" and arg:
+        if arg not in c.saved:
+            save_status(c.student, arg, "Saved")
+        mark_reviewed(c, arg)
+    elif act == "tailor" and arg:
+        st.session_state["polish_job"] = arg
+        mark_reviewed(c, arg)
+        ui.nav("resume")
+    elif act == "person" and arg:
+        st.session_state["people_sel"] = arg
+        ui.nav("people")
+    elif act == "edit_goals":
+        ui.nav("goals", **{"from": "settings"})

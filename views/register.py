@@ -1,10 +1,11 @@
-"""Register: step 1 of onboarding. Demo only: no real account is created and nothing secret is collected."""
+"""Register (journey screen 1) and Sign in. Passwords are stored only as salted hashes (see storage.py)."""
 import re
 
 import streamlit as st
 
-from storage import save_profile
-from views.context import ctx
+from storage import create_user, get_profile, new_session, save_profile, student_id, verify_user
+from views.context import ctx, go, sign_in
+from views.onboarding import next_step
 
 PROGRAMS = ["MBA", "MS Finance", "MS Business Analytics", "Other master's"]
 GRADS = ["May 2027", "Dec 2027", "May 2028"]
@@ -59,6 +60,7 @@ CSS = """
 .st-key-rg-form [data-testid="stFormSubmitButton"] button { width: 100%; height: 50px; border-radius: 10px; background: var(--ink) !important; border-color: var(--ink) !important; margin-top: 4px; }
 .st-key-rg-form [data-testid="stFormSubmitButton"] button p { color: #fff !important; font-weight: 600; font-size: 15px; }
 .st-key-rg-form [data-testid="stFormSubmitButton"] button:hover { background: #22252d !important; }
+.rg-hint { font-size: 12px; color: var(--muted); margin-top: -10px; }
 .rg-demo { font-size: 12px; line-height: 1.5; color: var(--muted); background: var(--stone); border-radius: 8px; padding: 8px 12px; }
 .st-key-rg-signin { flex-direction: row !important; justify-content: center; align-items: center; gap: 4px !important; font-size: 12px; color: var(--muted); }
 .st-key-rg-signin > div { width: auto !important; }
@@ -78,49 +80,97 @@ MAIL = ('<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="cur
         '<rect x="2" y="4" width="14" height="10" rx="2"/><path d="M2.5 5l6.5 5 6.5-5"/></svg>')
 
 
+def school_from(email):
+    domain = email.split("@")[-1].lower()
+    return "Georgetown McDonough" if domain.endswith("georgetown.edu") else "my school"
+
+
+def left_panel(step_on=0, title="Recruiting, planned around your week.",
+               lead="Tell us your goals once. Each week you get a short list of people to contact, roles worth applying to and résumé edits for each one."):
+    steps = "".join(f'<li class="{"on" if i == step_on else ""}"><i>{i + 1}</i>{s}</li>' for i, s in enumerate(STEPS))
+    st.markdown(f'<div class="rg-brand"><span>{MARK}</span>Internship Assistant</div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="rg-copy"><h1>{title}</h1><p class="rg-lead">{lead}</p></div>', unsafe_allow_html=True)
+    st.markdown(f'<ol class="rg-steps">{steps}</ol>', unsafe_allow_html=True)
+
+
+def finish(uid):
+    token = new_session(uid)
+    sign_in(uid, token)
+    return token
+
+
 def render():
     c = ctx()
     pages = st.session_state["pages"]
-    profile = dict(c.profile or {})
+    if c.uid:  # already signed in: carry on where they left off
+        go("dashboard" if (c.profile or {}).get("onboarded") else next_step(c.profile))
     st.markdown(CSS, unsafe_allow_html=True)
-    steps = "".join(f'<li class="{"on" if i == 0 else ""}"><i>{i + 1}</i>{s}</li>' for i, s in enumerate(STEPS))
 
     with st.container(key="rg"):
         left, right = st.columns([1, 1.08], gap=None)
         with left, st.container(key="rg-left"):
-            st.markdown(f'<div class="rg-brand"><span>{MARK}</span>Internship Assistant</div>', unsafe_allow_html=True)
-            st.markdown('<div class="rg-copy"><h1>Recruiting, planned around your week.</h1>'
-                        '<p class="rg-lead">Tell us your goals once. Each week you get a short list of people to contact, '
-                        'roles worth applying to and résumé edits for each one.</p></div>', unsafe_allow_html=True)
-            st.markdown(f'<ol class="rg-steps">{steps}</ol>', unsafe_allow_html=True)
+            left_panel()
 
         with right, st.container(key="rg-right"), st.container(key="rg-form"):
             st.markdown('<div class="rg-head"><div class="kicker">Step 1 of 4</div><h2>Create your account</h2></div>', unsafe_allow_html=True)
-            st.markdown(f'<button class="rg-sso" type="button" disabled title="Available in the full version">{MAIL}'
+            st.markdown(f'<button class="rg-sso" type="button" disabled title="School sign-in is not connected in this prototype">{MAIL}'
                         'Continue with school SSO · coming soon</button><div class="rg-or">or with email</div>',
                         unsafe_allow_html=True)
             with st.form("register", border=False):
-                name = st.text_input("Full name", value=profile.get("name", ""), placeholder="e.g. Alex Rivera (fictional)")
+                name = st.text_input("Full name", placeholder="Alex Rivera")
                 email = st.text_input("School email", placeholder="alex.rivera@school.edu")
                 a, b = st.columns(2)
-                program = a.selectbox("Program", PROGRAMS, index=PROGRAMS.index(profile.get("program", "MBA")))
-                grad = b.selectbox("Graduation", GRADS, index=GRADS.index(profile.get("grad", "May 2027")))
-                goal = st.radio("Recruiting for", list(GOALS), format_func=GOALS.get,
-                                captions=[GOAL_NOTES[g] for g in GOALS],
-                                index=list(GOALS).index(profile.get("goal", "internship")))
-                st.markdown('<div class="rg-demo">Demo: use fictional details. No account or password is created, '
-                            'and your email isn’t stored.</div>', unsafe_allow_html=True)
+                program = a.selectbox("Program", PROGRAMS)
+                grad = b.selectbox("Graduation", GRADS)
+                goal = st.radio("Recruiting for", list(GOALS), format_func=GOALS.get, captions=[GOAL_NOTES[g] for g in GOALS])
+                password = st.text_input("Password", type="password")
+                st.markdown('<div class="rg-hint">At least 12 characters</div>', unsafe_allow_html=True)
                 if st.form_submit_button("Create account", type="primary"):
                     if not name.strip():
-                        st.error("Enter a fictional name to continue.")
-                    elif email.strip() and not EMAIL.match(email.strip()):
-                        st.error("Check the email format, or leave it blank for the demo.")
+                        st.error("Enter your full name.")
+                    elif not EMAIL.match(email.strip()):
+                        st.error("Enter a valid school email.")
+                    elif len(password) < 12:
+                        st.error("Use a password with at least 12 characters.")
                     else:
-                        profile.update(name=name.strip(), program=program, grad=grad, goal=goal,
-                                       school=profile.get("school", "Georgetown McDonough"))
-                        save_profile(c.student, profile)
-                        st.session_state.onboard_step = 1
-                        st.switch_page(pages["onboarding"])
+                        try:
+                            uid = create_user(email, password)
+                        except ValueError as error:
+                            st.error(str(error))
+                        else:
+                            finish(uid)
+                            save_profile(student_id(uid), {"name": name.strip(), "program": program, "grad": grad, "goal": goal,
+                                                           "school": school_from(email.strip())})
+                            go("upload")
             with st.container(key="rg-signin", horizontal=True, horizontal_alignment="center", vertical_alignment="center"):
                 st.markdown("Already have an account?")
-                st.page_link(pages["dashboard"], label="Sign in")
+                st.page_link(pages["signin"], label="Sign in")
+
+
+def render_signin():
+    c = ctx()
+    pages = st.session_state["pages"]
+    if c.uid:
+        go("dashboard" if (c.profile or {}).get("onboarded") else next_step(c.profile))
+    st.markdown(CSS, unsafe_allow_html=True)
+    with st.container(key="rg"):
+        left, right = st.columns([1, 1.08], gap=None)
+        with left, st.container(key="rg-left"):
+            left_panel(step_on=-1, title="Welcome back.",
+                       lead="Sign in to pick up this week’s plan: your checklist, the people to contact and the roles worth applying to.")
+        with right, st.container(key="rg-right"), st.container(key="rg-form"):
+            st.markdown('<div class="rg-head"><div class="kicker">Your account</div><h2>Sign in</h2></div>', unsafe_allow_html=True)
+            with st.form("signin", border=False):
+                email = st.text_input("School email", placeholder="alex.rivera@school.edu")
+                password = st.text_input("Password", type="password")
+                if st.form_submit_button("Sign in", type="primary"):
+                    uid = verify_user(email, password)
+                    if not uid:
+                        st.error("That email and password don’t match an account.")
+                    else:
+                        finish(uid)
+                        profile = get_profile(student_id(uid)) or {}
+                        go("dashboard" if profile.get("onboarded") else next_step(profile))
+            with st.container(key="rg-signin", horizontal=True, horizontal_alignment="center", vertical_alignment="center"):
+                st.markdown("New here?")
+                st.page_link(pages["register"], label="Create an account")

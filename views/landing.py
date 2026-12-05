@@ -40,8 +40,11 @@ CSS = """
 .lp-anchors a:hover { color: #fff !important; }
 .st-key-lp [data-testid="stPageLink"] a { border-radius: 999px; padding: 10px 18px; transition: background .15s; }
 .st-key-lp [data-testid="stPageLink"] a p { font-weight: 600; font-size: 14px; white-space: nowrap; }
-.st-key-lp-signin a p { color: #C9CCD4 !important; font-weight: 500 !important; }
-.st-key-lp-signin a:hover { background: rgba(255,255,255,.08) !important; }
+.st-key-lp-signin a p, .st-key-lp-today a p { color: #C9CCD4 !important; font-weight: 500 !important; }
+.st-key-lp-signin a:hover, .st-key-lp-today a:hover { background: rgba(255,255,255,.08) !important; }
+.st-key-lp-today-hero a { border: 1px solid rgba(255,255,255,.24); padding: 15px 26px !important; }
+.st-key-lp-today-hero a p { color: #fff !important; font-weight: 500 !important; font-size: 15px !important; }
+.st-key-lp-today-hero a:hover { border-color: #fff; }
 .st-key-lp-start-nav a { background: #fff !important; }
 .st-key-lp-start-nav a p { color: var(--ink) !important; }
 
@@ -160,7 +163,7 @@ CSS = """
   .st-key-lp-links { gap: 8px !important; }
   .lp-brand { font-size: 15px; }
 }
-@media (max-width: 480px) { .st-key-lp-signin { display: none !important; } }
+@media (max-width: 480px) { .st-key-lp-signin, .st-key-lp-today { display: none !important; } }
 @media (max-width: 860px) {
   .st-key-lp-hero { padding-top: 72px; }
   .lp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -212,6 +215,10 @@ def step(top, tone, num, kicker, title, body, tags, rows):
 def render():
     c = ctx()
     pages = st.session_state["pages"]
+    token = st.session_state.get("token")
+    qp = {"s": token} if token else None
+    start_page, start_label = (("dashboard", "Open my dashboard") if c.uid and (c.profile or {}).get("onboarded")
+                               else ("upload", "Continue setup") if c.uid else ("register", "Get started"))
     counts = Counter(display_employer(job) for job in c.jobs)
     unnamed = counts.pop("Not stated", 0)
     named = [name for name, _ in counts.most_common()]
@@ -229,10 +236,13 @@ def render():
                     st.markdown('<nav class="lp-anchors lp" aria-label="On this page"><a href="#method">How it works</a>'
                                 '<a href="#employers">Employers</a><a href="#trust">Data and trust</a></nav>',
                                 unsafe_allow_html=True, width="content")
-                    with st.container(key="lp-signin", width="content"):
-                        st.page_link(pages["dashboard"], label="Sign in")
+                    with st.container(key="lp-today", width="content"):
+                        st.page_link(pages["today"], label="Today's list", query_params=qp)
+                    if not c.uid:
+                        with st.container(key="lp-signin", width="content"):
+                            st.page_link(pages["signin"], label="Sign in")
                     with st.container(key="lp-start-nav", width="content"):
-                        st.page_link(pages["register"], label="Get started")
+                        st.page_link(pages[start_page], label=start_label, query_params=qp)
 
         # Hero
         with st.container(key="lp-hero"):
@@ -244,8 +254,9 @@ def render():
                 unsafe_allow_html=True)
             with st.container(key="lp-hero-ctas", horizontal=True, vertical_alignment="center"):
                 with st.container(key="lp-start-hero", width="content"):
-                    st.page_link(pages["register"], label="Get started")
-                st.markdown('<a class="lp-ghost" href="#method">See how it works</a>', unsafe_allow_html=True, width="content")
+                    st.page_link(pages[start_page], label=start_label, query_params=qp)
+                with st.container(key="lp-today-hero", width="content"):
+                    st.page_link(pages["today"], label="Open today's list", query_params=qp)
             st.markdown(
                 '<div class="lp-stats">'
                 f'<div><div class="lp-mono">Last refresh</div><b>{escape(day)}</b><small>{escape(clock)}</small></div>'
@@ -259,7 +270,7 @@ def render():
         shift = len(logos) // 2
         row_b = "".join(employer_tile(name, counts[name]) for name in logos[shift:] + logos[:shift])
         st.markdown(
-            '<section class="lp lp-employers" id="employers"><div class="lp-wrap lp-mono">Career sites we check every day</div>'
+            '<section class="lp lp-employers" id="employers"><div class="lp-wrap lp-mono">Career sites we check each morning</div>'
             f'<div class="lp-track"><div class="lp-mq">{row_a}{row_a}</div></div>'
             f'<div class="lp-track"><div class="lp-mqr">{row_b}{row_b}</div></div></section>',
             unsafe_allow_html=True)
@@ -283,7 +294,7 @@ def render():
         top_rows.append(row("Employer not named", f"{unnamed} postings · open the posting to confirm", "CHECK", "ns")
                         if unnamed else row("All postings", "Employer named on every listing", "OK"))
         steps = [
-            step(96, "dark", "01", "FIND", "Every day, one list.",
+            step(96, "dark", "01", "FIND", "Every morning, one list.",
                  "A scheduled job collects published listings from employer career sites and job feeds. Reruns never create duplicates, "
                  "and a failed source keeps its last good results.", ["Career sites", "Job feeds", "Daily refresh"], top_rows),
             step(120, "light", "02", "READ", "Four fields, in the employer’s words.",
@@ -324,7 +335,7 @@ def render():
         with st.container(key="lp-cta"):
             st.markdown('<div class="lp"><h2>Start your week with the right list.</h2></div>', unsafe_allow_html=True)
             with st.container(key="lp-start-cta", width="content"):
-                st.page_link(pages["register"], label="Get started")
+                st.page_link(pages[start_page], label=start_label, query_params=qp)
 
         st.markdown('<footer class="lp-footer"><span>Internship Assistant · Applied AI Lab, Georgetown McDonough</span>'
                     '<span>Course prototype. Public job postings; fictional students and alumni.</span></footer>',
