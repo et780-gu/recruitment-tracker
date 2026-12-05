@@ -75,7 +75,7 @@ def diagnostics():
 class RefreshDeferred(RuntimeError):
     pass
 
-def discover():
+def discover(industry_gaps=()):
     if not _SEARCH_LOCK.acquire(blocking=False):
         raise RefreshDeferred('A web search is already running.')
     try:
@@ -86,18 +86,22 @@ def discover():
             raise RefreshDeferred('Web search is limited to one batch every 24 hours on this app instance.')
         # First validate the API with a single real search; stop immediately on failure.
         first_family, first_config = next(iter(FAMILIES.items()))
-        return _discover(first_family, first_config)
+        return _discover(first_family, first_config, industry_gaps)
     finally:
         _SEARCH_LOCK.release()
 
-def _discover(first_family, first_config):
+def _discover(first_family, first_config, industry_gaps=()):
     now=datetime.now(timezone.utc).isoformat(timespec="seconds")
     def run(item):
-        family,(roles,skills)=item
-        terms=[x.replace("."," ") for x in roles.split("|")]
-        term=terms[datetime.now(timezone.utc).toordinal()%len(terms)]
+        family,config=item
         degree = ('MBA', 'graduate', 'business')[datetime.now(timezone.utc).toordinal() % 3]
-        query=f'Summer 2027 {degree} internship {family} {term} employer careers application'
+        if config is None:  # an industry that is still below its coverage target
+            query=f'Summer 2027 {degree} internship {family} industry employer careers application'
+            family="Industry: "+family
+        else:
+            terms=[x.replace("."," ") for x in config[0].split("|")]
+            term=terms[datetime.now(timezone.utc).toordinal()%len(terms)]
+            query=f'Summer 2027 {degree} internship {family} {term} employer careers application'
         try:
             rows=request_search(query)
             jobs=[j for j in (candidate(r) for r in rows) if j]
@@ -112,7 +116,8 @@ def _discover(first_family, first_config):
             con.execute("INSERT INTO web_search_log VALUES (?,?,?,?,?)",(first_family,now,0,0,first[3]))
         raise RuntimeError(first[3])
     with ThreadPoolExecutor(max_workers=2) as pool:
-        results=[first]+list(pool.map(run,[(k,v) for k,v in FAMILIES.items() if k!=first_family]))
+        items=[(k,v) for k,v in FAMILIES.items() if k!=first_family]+[(name,None) for name in list(industry_gaps)[:4]]
+        results=[first]+list(pool.map(run,items))
     with db() as con:
         init(con)
         for family,count,jobs,error in results:
