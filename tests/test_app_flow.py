@@ -87,9 +87,12 @@ class AppFlowTests(TempDB):
 
     def test_landing_is_the_first_page(self):
         at = self.ok(AppTest.from_file(APP, default_timeout=90))
-        html = " ".join(m.value for m in at.markdown)
-        self.assertIn("One list of the right internships", html)
-        self.assertIn("How it works", html)
+        self.assertEqual(at.session_state["ctx"].uid, None)
+        from views.landing import page_html
+        html = page_html(at.session_state["ctx"])
+        self.assertIn("Your recruiting week, planned.", html)
+        self.assertIn('data-arg="register"', html)
+        self.assertIn(f'>{len(at.session_state["ctx"].jobs)}</dd>', html)
 
     def test_register_creates_an_account(self):
         at = self.open("register")

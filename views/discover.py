@@ -49,7 +49,7 @@ def evidence_chip(job):
 
 
 def state():
-    return st.session_state.setdefault("today", {"sponsor": "any", "exp": "any", "areas": [], "confirmed": False, "explicit": False,
+    return st.session_state.setdefault("today_filters", {"sponsor": "any", "exp": "any", "areas": [], "confirmed": False, "explicit": False,
                                                   "q": "", "shown": PAGE, "sel": None, "saved_only": False})
 
 

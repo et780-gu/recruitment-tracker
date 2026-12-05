@@ -313,8 +313,8 @@ BASE_CSS = """
 .ia-root { font-family: Inter, system-ui, sans-serif; line-height: normal; font-size: 16px; letter-spacing: normal; text-align: left; -webkit-font-smoothing: antialiased; }
 .ia-root button, .ia-root [data-act], .ia-root [data-val], .ia-root [data-step], .ia-root [data-copy] { cursor: pointer; }
 .ia-root [data-act][disabled] { cursor: default; opacity: .55; }
-.ia-root a { color: #2B4CFF; }
-.ia-root a:hover { color: #1A34C8; }
+:where(.ia-root) a { color: #2B4CFF; }
+:where(.ia-root) a:hover { color: #1A34C8; }
 .ia-root input, .ia-root select, .ia-root textarea { font: inherit; color: inherit; box-sizing: border-box; }
 .ia-root :focus-visible { outline: 2px solid #2B4CFF; outline-offset: 2px; }
 """
