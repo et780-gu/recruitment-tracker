@@ -1,0 +1,68 @@
+<style>
+
+a{color:#2B4CFF}a:hover{color:#1A34C8}
+</style>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 980px">
+
+{{!header}}
+
+<main style="max-width: 1440px; margin: 0 auto; padding: 32px 28px 56px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 24px">
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5B5F6A">ALUMNI FROM YOUR SCHOOL · FICTIONAL RECORDS</div>
+<h1 style="margin: 6px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -0.025em">People</h1>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
+<div style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 14px; padding: 12px 16px; min-width: 220px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #4A4E58"><span>Coffee chats this week</span><b style="color: #0B0D12">{{chats}}</b></div>
+<div style="height: 6px; border-radius: 6px; background: #ECEAE4; margin-top: 8px; overflow: hidden"><div style="height: 6px; width: {{chatsPct}}; background: #2B4CFF; border-radius: 6px"></div></div>
+</div>
+<button type="button" data-act="more" style="height: 46px; padding: 0 16px; border-radius: 10px; border: 1px solid #D6D4CD; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">Suggest more people</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 3 1 640px; min-width: 0; overflow-x: auto">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(170px, 1fr)); gap: 12px; min-width: 880px">
+<sc-for list="{{cols}}" as="c" hint-placeholder-count="5">
+<section aria-label="{{c.name}}" style="background: #E9E7E1; border-radius: 16px; padding: 12px; min-height: 520px">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 4px 4px 12px"><span style="font-weight: 600; font-size: 14px">{{c.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A4E58">{{c.count}}</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{c.people}}" as="p" hint-placeholder-count="2">
+<button type="button" onClick="{{p.pick}}" style="text-align: left; font: inherit; color: inherit; cursor: pointer; background: #FFFFFF; border-radius: 12px; padding: 12px; border: {{p.border}}; box-shadow: {{p.shadow}}; display: flex; flex-direction: column; gap: 8px">
+<span style="display: flex; gap: 10px; align-items: center"><span style="width: 32px; height: 32px; flex-shrink: 0; border-radius: 99px; background: #ECEAE4; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600">{{p.ini}}</span><span style="min-width: 0"><span style="display: block; font-weight: 600; font-size: 13px">{{p.name}}</span><span style="display: block; font-size: 12px; color: #4A4E58">{{p.company}}</span></span></span>
+<span style="font-size: 12px; color: #4A4E58">{{p.meta}}</span>
+</button>
+</sc-for>
+</div>
+</section>
+</sc-for>
+</div>
+</div>
+
+<sc-if value="{{sel}}">
+<aside aria-label="Selected person" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; overflow: hidden">
+<div style="padding: 22px; border-bottom: 1px solid #ECEAE4">
+<div style="display: flex; gap: 14px; align-items: center"><span style="width: 52px; height: 52px; flex-shrink: 0; border-radius: 99px; background: #ECEAE4; display: flex; align-items: center; justify-content: center; font-weight: 600">{{sel.ini}}</span><div><div style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">{{sel.name}}</div><div style="font-size: 13px; color: #4A4E58">{{sel.title}} · {{sel.company}} · {{sel.cls}}</div></div></div>
+<div style="display: flex; gap: 6px; margin-top: 14px; flex-wrap: wrap"><span style="font-size: 12px; padding: 5px 9px; border-radius: 6px; background: #DCE3FF; color: #1A34C8; font-weight: 500">{{sel.stage}}</span><span style="font-size: 12px; padding: 5px 9px; border-radius: 6px; background: #F1EFEA; color: #4A4E58">{{sel.roles}}</span><sc-if value="{{sel.back}}"><a href="#" data-act="back" data-arg="{{sel.name}}" style="font-size: 12px; padding: 5px 4px; text-decoration: none">Undo last step</a></sc-if></div>
+<p style="margin: 14px 0 0; font-size: 13px; line-height: 1.55; color: #3A3E48"><b>Why {{sel.first}}:</b> {{sel.why}}</p>
+</div>
+<div style="padding: 22px; border-bottom: 1px solid #ECEAE4">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1A34C8">{{sel.kind}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B5F6A">{{sel.counter}}</span></div>
+<div id="msg" style="border: 1px solid #C9D3FF; background: #F7F8FF; border-radius: 12px; padding: 14px; font-size: 14px; line-height: 1.6; white-space: pre-line">{{sel.msg}}</div>
+<div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap">
+<button type="button" data-copy-from="#msg" data-copied="Copied" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #0B0D12; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">{{sel.primary}}</button>
+<sc-if value="{{sel.linkedin}}"><a href="{{sel.linkedin}}" target="_blank" rel="noopener" style="height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #D6D4CD; background: #FFFFFF; color: #0B0D12; text-decoration: none; display: flex; align-items: center; font-size: 14px; box-sizing: border-box">Open LinkedIn ↗</a></sc-if><sc-if value="{{sel.secondary}}"><button type="button" data-act="advance" data-arg="{{sel.name}}" style="height: 44px; padding: 0 14px; border-radius: 10px; border: 1px solid #D6D4CD; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">{{sel.secondary}}</button></sc-if>
+</div>
+</div>
+<div style="padding: 22px">
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #5B5F6A; margin-bottom: 12px">HISTORY</div>
+<sc-for list="{{sel.history}}" as="h" hint-placeholder-count="2"><div style="display: flex; gap: 12px; font-size: 13px; margin-bottom: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B5F6A; width: 52px; padding-top: 2px">{{h.d}}</span><span>{{h.t}}</span></div></sc-for>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500; margin-top: 8px">Your notes<textarea name="notes" data-blur-act="save_notes" data-arg="{{sel.name}}" rows="3" placeholder="What did you learn? Who did they suggest you meet?" style="border-radius: 10px; border: 1px solid #D6D4CD; padding: 10px 12px; font: inherit; font-size: 14px; resize: vertical">{{sel.notes}}</textarea><span style="font-weight: 400; font-size: 12px; color: #5B5F6A">Saved when you click away.</span></label>
+</div>
+</aside>
+</sc-if>
+</div>
+</main>
+
+</div>

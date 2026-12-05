@@ -1,0 +1,93 @@
+<style>
+
+a{color:#2B4CFF}a:hover{color:#1A34C8}
+</style>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 1240px">
+
+{{!header}}
+
+<main style="max-width: 1440px; margin: 0 auto; padding: 32px 28px 56px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 24px">
+<div>
+<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5B5F6A">{{kicker}}</div>
+<h1 style="margin: 6px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -0.025em">{{greeting}}</h1>
+</div>
+<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<sc-for list="{{goals}}" as="g" hint-placeholder-count="3">
+<div style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 14px; padding: 14px 16px; min-width: 170px">
+<div style="display: flex; justify-content: space-between; font-size: 13px; color: #4A4E58"><span>{{g.label}}</span><b style="color: #0B0D12">{{g.value}}</b></div>
+<div style="height: 6px; border-radius: 6px; background: #ECEAE4; margin-top: 10px; overflow: hidden"><div style="height: 6px; border-radius: 6px; background: #2B4CFF; width: {{g.pct}}"></div></div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div style="flex: 3 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+
+<section aria-label="This week's checklist" style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; overflow: hidden">
+<div style="padding: 18px 22px; border-bottom: 1px solid #ECEAE4; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">This week</h2><span style="font-size: 13px; color: #4A4E58">{{doneCount}} of {{taskCount}} done</span></div>
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="5">
+<div style="display: flex; gap: 14px; padding: 14px 22px; border-bottom: 1px solid #F1EFEA; align-items: center; background: {{t.rowbg}}">
+<button type="button" onClick="{{t.toggle}}" aria-label="{{t.aria}}" style="width: 26px; height: 26px; flex-shrink: 0; border-radius: 8px; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; background: {{t.boxbg}}; border: {{t.boxborder}}"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#FFFFFF" stroke-width="2.2" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"></path></svg></button>
+<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B5F6A; width: 34px">{{t.day}}</span>
+<span style="flex: 1; min-width: 0; font-size: 15px; color: {{t.fg}}; text-decoration: {{t.strike}}"><b style="font-weight: 600">{{t.title}}</b><br><span style="font-size: 13px; color: #5B5F6A">{{t.sub}}</span></span>
+<sc-if value="{{t.hasCta}}" hint-placeholder-val="{{false}}"><a href="#" data-act="nav" data-arg="{{t.page}}" style="font-size: 13px; text-decoration: none; padding: 9px 14px; border-radius: 9px; background: #0B0D12; color: #FFFFFF; font-weight: 500; white-space: nowrap">{{t.cta}}</a></sc-if>
+</div>
+</sc-for>
+</section>
+
+<section aria-label="Roles for you" style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; overflow: hidden">
+<div style="padding: 18px 22px; border-bottom: 1px solid #ECEAE4; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">Roles for you this week</h2><a href="#" data-act="nav" data-arg="jobs" style="font-size: 13px; text-decoration: none">See all {{roleCount}}</a></div>
+<sc-for list="{{jobs}}" as="j" hint-placeholder-count="4">
+<div style="display: flex; gap: 14px; padding: 16px 22px; border-bottom: 1px solid #F1EFEA; align-items: center; flex-wrap: wrap">
+<span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; border: 1px solid #E3E1DB; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 18px; overflow: hidden; background: #FFFFFF">{{!j.logo}}</span>
+<span style="flex: 1 1 260px; min-width: 0"><span style="display: block; font-weight: 600; font-size: 15px">{{j.title}}</span><span style="display: block; font-size: 13px; color: #4A4E58; margin-top: 2px">{{j.company}} · {{j.loc}}</span>
+<span style="display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap"><span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: {{j.fitbg}}; color: {{j.fitfg}}; font-weight: 500">{{j.fit}}</span><span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #F1EFEA; color: #4A4E58">{{j.sponsor}}</span><sc-if value="{{j.alumni}}"><span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #F1EFEA; color: #4A4E58">{{j.alumni}}</span></sc-if></span></span>
+<span style="display: flex; gap: 8px"><a href="#" data-act="tailor" data-arg="{{j.id}}" style="font-size: 13px; text-decoration: none; padding: 9px 12px; border-radius: 9px; border: 1px solid #D6D4CD; color: #0B0D12">Tailor résumé</a><a href="#" data-act="save" data-arg="{{j.id}}" style="font-size: 13px; text-decoration: none; padding: 9px 12px; border-radius: 9px; background: {{j.savebg}}; color: {{j.savefg}}">{{j.saveLabel}}</a></span>
+</div>
+</sc-for>
+</section>
+</div>
+
+<div style="flex: 2 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section aria-label="People to reach out to" style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; overflow: hidden">
+<div style="padding: 18px 22px; border-bottom: 1px solid #ECEAE4; display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">People to reach out to</h2><span style="font-size: 12px; color: #5B5F6A">Fictional records</span></div>
+<div style="padding: 10px">
+<sc-for list="{{people}}" as="p" hint-placeholder-count="3">
+<button type="button" onClick="{{p.pick}}" style="width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; display: flex; gap: 12px; align-items: center; padding: 12px; border-radius: 12px; background: {{p.bg}}; border: {{p.border}}; margin-bottom: 4px">
+<span style="width: 40px; height: 40px; flex-shrink: 0; border-radius: 99px; background: #ECEAE4; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 13px">{{p.initials}}</span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 14px">{{p.name}} <span style="font-weight: 400; color: #5B5F6A">· {{p.cls}}</span></span><span style="display: block; font-size: 13px; color: #4A4E58">{{p.role}}</span></span>
+<span style="font-size: 11px; padding: 4px 8px; border-radius: 6px; white-space: nowrap; background: {{p.stbg}}; color: {{p.stfg}}; font-weight: 500">{{p.status}}</span>
+</button>
+</sc-for>
+</div>
+<div style="padding: 0 22px 22px">
+<div style="font-size: 13px; line-height: 1.5; color: #3A3E48; margin-bottom: 12px"><b>Why {{sel.first}}:</b> {{sel.why}}</div>
+<div style="border: 1px solid #C9D3FF; background: #F7F8FF; border-radius: 12px; padding: 16px">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #1A34C8">{{sel.kind}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B5F6A">{{sel.count}} / 300</span></div>
+<p id="msg" style="margin: 0; font-size: 14px; line-height: 1.6; white-space: pre-line">{{sel.msg}}</p>
+</div>
+<div style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap">
+<button type="button" data-copy-from="#msg" data-copied="Copied" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #0B0D12; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Copy message</button>
+<a href="{{sel.linkedin}}" target="_blank" rel="noopener" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D6D4CD; color: #0B0D12; text-decoration: none; display: flex; align-items: center; font-size: 14px">Open LinkedIn profile ↗</a>
+<a href="#" data-act="sent" data-arg="{{sel.name}}" style="height: 44px; padding: 0 12px; display: flex; align-items: center; font-size: 14px; text-decoration: none">{{sel.next}}</a>
+</div>
+<p style="margin: 10px 0 0; font-size: 12px; color: #5B5F6A">You send every message yourself. We never post on your behalf.</p>
+</div>
+</section>
+
+<section aria-label="Résumé polisher" style="background: #0B0D12; color: #FFFFFF; border-radius: 18px; padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">Résumé polisher</h2><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8FA2FF">{{polish.due}}</span></div>
+<p style="margin: 10px 0 16px; font-size: 14px; line-height: 1.55; color: #B7BBC6">{{polish.lead}} <b style="color: #FFFFFF">{{polish.role}}</b>.</p>
+<div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; margin-bottom: 18px">
+<div style="display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.06)"><span>Base résumé</span><span style="color: #B7BBC6">{{polish.updated}}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.06)"><span>Tailored versions</span><span style="color: #B7BBC6">{{polish.versions}}</span></div>
+</div>
+<a href="#" data-act="polish" data-arg="{{polish.job}}" style="display: flex; justify-content: center; align-items: center; height: 46px; border-radius: 10px; background: #2B4CFF; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Open the polisher</a>
+</section>
+</div>
+</div>
+</main>
+
+</div>
