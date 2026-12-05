@@ -1,9 +1,10 @@
-"""Shared per-run state: the demo student, their profile and goals, the public index and ranking.
+"""Shared per-run state: the signed-in student, their profile and goals, the public index and ranking.
 
 Only immutable public data is cached across sessions. Student records are read per run.
 """
 import json
 import logging
+from datetime import date
 from types import SimpleNamespace
 
 import streamlit as st
@@ -11,14 +12,14 @@ import streamlit as st
 from demo_data import ALUMNI, JOBS as DEMO_JOBS
 from services.discovery import snapshot
 from services.employer_names import display_employer
-from services.plan import DEFAULT_GOALS, rank, week_key
+from services.plan import DEFAULT_GOALS, interests_for, rank, week_key
 from services.published_inventory import PATH as INVENTORY_PATH, load as load_published
 from services.search_index import build_index, career_matches
 from services.web_discovery import inventory_candidates
-from storage import applications, contacts, get_profile
+from storage import applications, contacts, get_profile, session_user, student_id, user_email
 
 logger = logging.getLogger(__name__)
-STUDENTS = ["Demo student A", "Demo student B", "Demo student C"]
+SIGNED_IN = {"dashboard", "jobs", "people", "resume", "tracker", "settings", "upload", "goals", "plan"}
 
 
 @st.cache_resource(ttl=300, max_entries=3, show_spinner=False)
@@ -41,9 +42,39 @@ def inventory_version():
         return (0, 0)
 
 
+def current_user():
+    """The signed-in user id, restored from the sign-in token in the address bar after a reload."""
+    if st.session_state.get("uid"):
+        return st.session_state["uid"]
+    token = st.query_params.get("s")
+    uid = session_user(token)
+    if uid:
+        st.session_state["uid"], st.session_state["token"] = uid, token
+    return uid
+
+
+def sign_in(uid, token):
+    st.session_state["uid"], st.session_state["token"] = uid, token
+    st.session_state.pop("_ranked", None)
+
+
+def sign_out():
+    for key in ("uid", "token", "_ranked", "ctx"):
+        st.session_state.pop(key, None)
+    st.query_params.clear()
+
+
+def goals_of(profile):
+    goals = dict(DEFAULT_GOALS, **((profile or {}).get("goals") or {}))
+    if goals.get("functions"):
+        goals["interests"] = interests_for(goals["functions"])
+    return goals
+
+
 def build():
     """Collect everything a page needs for this run and store it in session state."""
-    student = st.session_state.get("demo_persona", STUDENTS[0])
+    uid = current_user()
+    student = student_id(uid) if uid else None
     version = inventory_version()
     try:
         published, published_at, jobs, metadata = public_index(version)
@@ -51,15 +82,12 @@ def build():
         logger.exception("Unable to load published inventory")
         published, published_at, jobs, metadata = [], None, [], {}
 
-    profile = get_profile(student)
-    goals = dict(DEFAULT_GOALS, **((profile or {}).get("goals") or {}))
-    resumes = st.session_state.setdefault("resumes", {})
-    personal = resumes.setdefault(student, {})
-    active = st.session_state.setdefault("active_resumes", {})
-    active_name = active.get(student)
-    active_skills = personal[active_name]["skills"] if active_name in personal else None
+    profile = (get_profile(student) if student else None) or {}
+    goals = goals_of(profile)
+    resume = profile.get("resume") or {}
+    active_skills = set(resume.get("skills") or []) if resume else None
 
-    # Ranking depends on goals and the active résumé; cache it per student for this session.
+    # Ranking depends on goals and the résumé; cache it per student for this session.
     key = json.dumps([version, student, goals, sorted(active_skills) if active_skills is not None else None], sort_keys=True)
     cache = st.session_state.setdefault("_ranked", {})
     if cache.get(student, (None,))[0] != key:
@@ -71,11 +99,10 @@ def build():
         alumni_by_employer.setdefault(person["company"].casefold(), []).append(person)
 
     ctx = SimpleNamespace(
-        student=student, version=version, published=published, published_at=published_at,
-        jobs=jobs, metadata=metadata, profile=profile, goals=goals, personal=personal,
-        active_resumes=active, active_name=active_name, active_skills=active_skills,
-        ranked=ranked, saved=applications(student), contacts=contacts(student),
-        alumni_by_employer=alumni_by_employer, week=week_key(),
+        uid=uid, student=student, email=user_email(uid) if uid else None, version=version, published=published,
+        published_at=published_at, jobs=jobs, metadata=metadata, profile=profile, goals=goals, resume=resume,
+        active_skills=active_skills, ranked=ranked, saved=applications(student) if student else {},
+        contacts=contacts(student) if student else {}, alumni_by_employer=alumni_by_employer, week=week_key(),
     )
     st.session_state["ctx"] = ctx
     return ctx
@@ -85,8 +112,10 @@ def ctx():
     return st.session_state["ctx"]
 
 
-def go(name):
-    st.switch_page(st.session_state["pages"][name])
+def go(name, **params):
+    token = st.session_state.get("token")
+    query = dict(params, **({"s": token} if token else {}))
+    st.switch_page(st.session_state["pages"][name], query_params=query or None)
 
 
 def weekly_roles(c=None):
@@ -142,4 +171,16 @@ def pipeline(c=None):
 
 def first_name(c=None):
     c = c or ctx()
-    return ((c.profile or {}).get("name") or c.student).split()[0]
+    return ((c.profile or {}).get("name") or "there").split()[0]
+
+
+def initials(c=None):
+    c = c or ctx()
+    name = (c.profile or {}).get("name") or c.email or "?"
+    return "".join(part[0] for part in name.split()[:2]).upper()
+
+
+def week_label(c=None):
+    c = c or ctx()
+    monday = date.fromisoformat(c.week)
+    return f"Week of {monday:%b} {monday.day}"

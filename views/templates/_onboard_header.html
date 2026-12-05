@@ -1,0 +1,13 @@
+<header style="border-bottom: 1px solid #E3E1DB; background: #FFFFFF">
+<div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 10px"><span style="width: 28px; height: 28px; border-radius: 7px; background: #2B4CFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h5"></path></svg></span><span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 16px">Internship Assistant</span></div>
+<ol aria-label="Progress" style="margin: 0; padding: 0; list-style: none; display: flex; gap: 8px; flex-wrap: wrap; font-size: 13px">
+<sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+<sc-if value="{{s.done}}"><li style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; color: #1A34C8"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#1A34C8" stroke-width="2" aria-hidden="true"><path d="M2.5 7.5l3 3 6-7"></path></svg>{{s.name}}</li></sc-if>
+<sc-if value="{{s.current}}"><li aria-current="step" style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; background: #0B0D12; color: #FFFFFF; font-weight: 600">{{s.num}} · {{s.name}}</li></sc-if>
+<sc-if value="{{s.todo}}"><li style="display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 99px; color: #5B5F6A">{{s.num}} · {{s.name}}</li></sc-if>
+</sc-for>
+</ol>
+<a href="#" data-act="save_exit" style="font-size: 14px; color: #4A4E58; text-decoration: none">Save and exit</a>
+</div>
+</header>

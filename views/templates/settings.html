@@ -1,0 +1,79 @@
+<style>
+
+a{color:#2B4CFF}a:hover{color:#1A34C8}
+</style>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 1780px">
+
+{{!header}}
+
+<main style="max-width: 1200px; margin: 0 auto; padding: 32px 28px 56px; box-sizing: border-box">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin: 0 0 24px"><h1 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -0.025em">Settings</h1><a href="#" data-act="signout" style="font-size: 14px; text-decoration: none; color: #4A4E58">Sign out</a></div>
+<div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+<nav aria-label="Settings sections" style="flex: 1 1 200px; max-width: 240px; display: flex; flex-direction: column; gap: 2px; font-size: 14px">
+<a href="#profile" style="text-decoration: none; color: #0B0D12; background: #FFFFFF; border: 1px solid #E3E1DB; padding: 12px 14px; border-radius: 10px; font-weight: 600">Profile</a>
+<a href="#goals" style="text-decoration: none; color: #3A3E48; padding: 12px 14px; border-radius: 10px">Goals and targets</a>
+<a href="#resumes" style="text-decoration: none; color: #3A3E48; padding: 12px 14px; border-radius: 10px">Résumés</a>
+<a href="#notifications" style="text-decoration: none; color: #3A3E48; padding: 12px 14px; border-radius: 10px">Notifications</a>
+<a href="#privacy" style="text-decoration: none; color: #3A3E48; padding: 12px 14px; border-radius: 10px">Privacy and data</a>
+</nav>
+
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<section id="profile" style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; padding: 24px">
+<h2 style="margin: 0 0 18px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">Profile</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Full name<input type="text" name="name" value="{{p.name}}" style="height: 44px; border-radius: 10px; border: 1px solid #D6D4CD; padding: 0 12px; font: inherit; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">School email<input type="email" name="email" value="{{p.email}}" style="height: 44px; border-radius: 10px; border: 1px solid #D6D4CD; padding: 0 12px; font: inherit; font-size: 15px"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Program<select name="program" style="height: 44px; border-radius: 10px; border: 1px solid #D6D4CD; padding: 0 10px; font: inherit; font-size: 15px; background: #FFFFFF"><sc-for list="{{p.programs}}" as="o" hint-placeholder-count="3"><option value="{{o.v}}" selected="{{o.on}}">{{o.v}}</option></sc-for></select></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 500">Recruiting for<select name="goal" style="height: 44px; border-radius: 10px; border: 1px solid #D6D4CD; padding: 0 10px; font: inherit; font-size: 15px; background: #FFFFFF"><option value="internship" selected="{{p.intern}}">Summer 2027 internship</option><option value="fulltime" selected="{{p.fulltime}}">Full-time role</option></select></label>
+</div>
+<div style="display: flex; align-items: center; gap: 12px; margin-top: 16px"><button type="button" data-act="save_profile" style="height: 40px; padding: 0 16px; border-radius: 10px; border: 0; background: #0B0D12; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600">Save profile</button><span role="status" style="font-size: 13px; color: {{p.msgColor}}">{{p.msg}}</span></div>
+</section>
+
+<section id="goals" style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; overflow: hidden">
+<div style="padding: 24px 24px 8px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">Goals and targets</h2><span style="font-size: 13px; color: #4A4E58">Changes apply to next Monday's plan</span></div>
+<dl style="margin: 0">
+<sc-for list="{{goals}}" as="g" hint-placeholder-count="8">
+<div style="display: flex; gap: 16px; align-items: center; padding: 14px 24px; border-top: 1px solid #F1EFEA">
+<dt style="width: 220px; flex-shrink: 0; font-size: 14px; color: #4A4E58">{{g.k}}</dt>
+<dd style="margin: 0; flex: 1; font-size: 14px; font-weight: 500">{{g.v}}</dd>
+<a href="#" data-act="edit_goals" style="font-size: 13px; text-decoration: none">Edit</a>
+</div>
+</sc-for>
+</dl>
+</section>
+
+<section id="resumes" style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; padding: 24px">
+<h2 style="margin: 0 0 16px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">Résumés</h2>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-if value="{{base}}"><div style="display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 12px; border: 1px solid #E3E1DB; flex-wrap: wrap"><span style="width: 40px; height: 48px; border-radius: 6px; background: #F1EFEA; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #4A4E58">{{base.kind}}</span><span style="flex: 1 1 220px"><b style="font-size: 14px">Base résumé · v1</b><br><span style="font-size: 13px; color: #4A4E58">Updated {{base.updated}} · every tailored version starts here</span></span><a href="#" data-act="nav" data-arg="upload" style="font-size: 13px; text-decoration: none; padding: 9px 12px; border-radius: 9px; border: 1px solid #D6D4CD; color: #0B0D12">Replace</a><a href="#" data-download="{{base.file}}" data-source="#base-text" data-type="text/plain" style="font-size: 13px; text-decoration: none; padding: 9px 12px">Download</a><textarea id="base-text" hidden aria-hidden="true">{{base.text}}</textarea></div></sc-if>
+<sc-if value="{{noBase}}"><div style="padding: 14px; border-radius: 12px; border: 1px dashed #D6D4CD; font-size: 14px; color: #4A4E58">No base résumé yet. <a href="#" data-act="nav" data-arg="upload" style="text-decoration: none">Upload one</a></div></sc-if>
+<sc-for list="{{versions}}" as="v" hint-placeholder-count="1"><div style="display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 12px; border: 1px solid #E3E1DB; flex-wrap: wrap"><span style="width: 40px; height: 48px; border-radius: 6px; background: #DCE3FF; display: flex; align-items: center; justify-content: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #1A34C8">{{v.mono}}</span><span style="flex: 1 1 220px"><b style="font-size: 14px">{{v.title}}</b><br><span style="font-size: 13px; color: #4A4E58">{{v.meta}}</span></span><a href="#" data-act="open_version" data-arg="{{v.id}}" style="font-size: 13px; text-decoration: none; padding: 9px 12px; border-radius: 9px; border: 1px solid #D6D4CD; color: #0B0D12">Open</a><a href="#" data-act="delete_version" data-arg="{{v.id}}" style="font-size: 13px; text-decoration: none; padding: 9px 12px">Delete</a></div></sc-for>
+</div>
+</section>
+
+<section id="notifications" style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; overflow: hidden">
+<h2 style="margin: 0; padding: 24px 24px 8px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">Notifications</h2>
+<sc-for list="{{notes}}" as="n" hint-placeholder-count="4">
+<label style="display: flex; gap: 16px; align-items: center; padding: 16px 24px; border-top: 1px solid #F1EFEA; cursor: pointer">
+<span style="flex: 1"><span style="display: block; font-size: 14px; font-weight: 600">{{n.t}}</span><span style="display: block; font-size: 13px; color: #4A4E58; margin-top: 2px">{{n.d}}</span></span>
+<span onChange="{{n.toggle}}" style="display: flex"><input type="checkbox" checked="{{n.on}}" aria-label="{{n.t}}" style="width: 20px; height: 20px; accent-color: #2B4CFF"></span>
+</label>
+</sc-for>
+<p style="margin: 0; padding: 12px 24px 18px; border-top: 1px solid #F1EFEA; font-size: 12px; color: #5B5F6A">Email delivery isn’t connected in this prototype yet. Your choices are saved for when it is.</p>
+</section>
+
+<section id="privacy" style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; padding: 24px">
+<h2 style="margin: 0 0 10px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">Privacy and data</h2>
+<p style="margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: #3A3E48; max-width: 640px">Your résumé and answers are private to you. We never contact anyone or post on LinkedIn for you, and your sponsorship answer is used only to sort roles.</p>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button type="button" data-download="internship-assistant-data.json" data-source="#my-data" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D6D4CD; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">Download my data</button>
+<sc-if value="{{confirmDelete}}"><button type="button" data-act="delete_yes" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #A83A24; background: #A83A24; color: #FFFFFF; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer">Yes, delete my account and data</button><button type="button" data-act="delete_no" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #D6D4CD; background: #FFFFFF; font: inherit; font-size: 14px; cursor: pointer">Cancel</button></sc-if><sc-if value="{{askDelete}}"><button type="button" data-act="delete" style="height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #C4472F; background: #FFFFFF; color: #A83A24; font: inherit; font-size: 14px; cursor: pointer">Delete my account</button></sc-if>
+</div>
+<sc-if value="{{confirmDelete}}"><p style="margin: 12px 0 0; font-size: 13px; color: #A83A24">This removes your profile, résumé, plan, outreach notes and tracker. It cannot be undone.</p></sc-if>
+<textarea id="my-data" hidden aria-hidden="true">{{data}}</textarea>
+</section>
+</div>
+</div>
+</main>
+
+</div>

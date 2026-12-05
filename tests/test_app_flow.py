@@ -1,4 +1,4 @@
-"""End-to-end checks of the Streamlit app with Streamlit's headless test runner."""
+"""End-to-end checks of the Streamlit app with Streamlit's headless test runner, plus the design-screen engine."""
 import os
 import tempfile
 import unittest
@@ -9,15 +9,15 @@ try:
 except ModuleNotFoundError:  # The inventory refresh job runs without Streamlit.
     AppTest = None
 
-from storage import applications, contacts, get_profile, save_profile
+from storage import (applications, create_user, delete_user, end_session, get_profile, new_session, save_profile, session_user,
+                     student_id, user_email, verify_user)
 from services.plan import DEFAULT_GOALS
 
-STUDENT = "Demo student A"
 APP = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "app.py")
+PASSWORD = "a-long-test-password"
 
 
-@unittest.skipIf(AppTest is None, "Streamlit not installed")
-class AppFlowTests(unittest.TestCase):
+class TempDB(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.env = patch.dict(os.environ, {"TRACKER_DB": os.path.join(self.tmp.name, "t.db")})
@@ -27,76 +27,112 @@ class AppFlowTests(unittest.TestCase):
         self.env.stop()
         self.tmp.cleanup()
 
+
+class AccountTests(TempDB):
+    def test_register_verify_and_sessions(self):
+        uid = create_user("Alex@School.edu", PASSWORD)
+        self.assertEqual(user_email(uid), "alex@school.edu")
+        self.assertEqual(verify_user("alex@school.edu", PASSWORD), uid)
+        self.assertIsNone(verify_user("alex@school.edu", "wrong password here"))
+        with self.assertRaises(ValueError):
+            create_user("alex@school.edu", PASSWORD)
+        token = new_session(uid)
+        self.assertEqual(session_user(token), uid)
+        end_session(token)
+        self.assertIsNone(session_user(token))
+
+    def test_delete_user_removes_everything(self):
+        uid = create_user("sam@school.edu", PASSWORD)
+        save_profile(student_id(uid), {"name": "Sam"})
+        token = new_session(uid)
+        delete_user(uid)
+        self.assertIsNone(get_profile(student_id(uid)))
+        self.assertIsNone(session_user(token))
+        self.assertIsNone(verify_user("sam@school.edu", PASSWORD))
+
+
+@unittest.skipIf(AppTest is None, "Streamlit not installed")
+class EngineTests(unittest.TestCase):
+    def test_template_engine_escapes_and_binds(self):
+        from views.ui import _render, parse
+        tree = parse('<b>{{t}}</b><sc-for list="{{items}}" as="x"><i onClick="{{x.act}}">{{x.n}}</i></sc-for>'
+                     '<sc-if value="{{show}}">yes</sc-if><input checked="{{on}}">{{!raw}}')
+        html = _render(tree, {"t": "<script>", "items": [{"n": "a&b", "act": "pick:1"}], "show": False, "on": True, "raw": "<hr>"})
+        self.assertIn("&lt;script&gt;", html)
+        self.assertIn('data-act="pick:1"', html)
+        self.assertIn("a&amp;b", html)
+        self.assertNotIn("yes", html)
+        self.assertIn("<input checked>", html)
+        self.assertIn("<hr>", html)
+
+    def test_every_template_parses(self):
+        from views.ui import TEMPLATES, parse, template
+        for path in TEMPLATES.glob("*.html"):
+            parse(template(path.stem))
+
+
+@unittest.skipIf(AppTest is None, "Streamlit not installed")
+class AppFlowTests(TempDB):
     def ok(self, at):
         at.run()
         self.assertFalse(at.exception, [e.value for e in at.exception])
         return at
 
-    def click(self, at, label):
-        next(b for b in at.button if b.label == label).click()
+    def open(self, page, uid=None):
+        at = AppTest.from_file(APP, default_timeout=90)
+        if uid:
+            at.session_state["uid"], at.session_state["token"] = uid, new_session(uid)
+        at.session_state["_open_page"] = page
         return self.ok(at)
 
-    def title(self, at):
-        return at.title[0].value
+    def test_landing_is_the_first_page(self):
+        at = self.ok(AppTest.from_file(APP, default_timeout=90))
+        html = " ".join(m.value for m in at.markdown)
+        self.assertIn("One list of the right internships", html)
+        self.assertIn("How it works", html)
 
-    def test_onboarding_flow(self):
-        at = self.ok(AppTest.from_file(APP, default_timeout=60))
-        self.assertEqual(self.title(at), "Welcome")
-        self.click(at, "Get started")
-        self.assertEqual(self.title(at), "Set up your profile")
-
-        self.click(at, "Continue")
-        self.assertIsNone(get_profile(STUDENT), "an empty name must not be saved")
+    def test_register_creates_an_account(self):
+        at = self.open("register")
+        at.button[0].click()
+        self.ok(at)
+        self.assertTrue(at.error, "an empty form must not register")
         at.text_input[0].input("Jamie Test")
-        self.click(at, "Continue")
-        self.assertEqual(get_profile(STUDENT)["name"], "Jamie Test")
-        self.assertEqual(self.title(at), "Upload your base résumé")
-
-        self.click(at, "Use the sample résumé")
-        self.click(at, "Continue")
-        self.assertEqual(self.title(at), "Shape your recruiting week")
-
-        at.number_input[0].set_value(4)
-        at.pills[0].set_value(["Finance", "Corporate strategy"])
+        at.text_input[1].input("jamie@georgetown.edu")
+        at.text_input[2].input("short")
+        at.button[0].click()
         self.ok(at)
-        self.click(at, "Build my plan")
-        goals = get_profile(STUDENT)["goals"]
-        self.assertEqual((goals["chats"], goals["interests"]), (4, ["Finance", "Corporate strategy"]))
-        self.assertEqual(self.title(at), "Your first week, Jamie")
-
-        self.click(at, "Start my week")
-        self.assertTrue(get_profile(STUDENT)["onboarded"])
-        self.assertTrue(self.title(at).endswith("Jamie"))
-
-    def test_dashboard_actions_and_pages(self):
-        save_profile(STUDENT, {"name": "Jamie Test", "school": "Georgetown McDonough", "goal": "internship", "onboarded": True,
-                               "goals": dict(DEFAULT_GOALS, interests=["Finance"])})
-        at = self.ok(AppTest.from_file(APP, default_timeout=60))
-        self.assertTrue(self.title(at).endswith("Jamie"))
-
-        at.checkbox[0].check()
+        self.assertIsNone(verify_user("jamie@georgetown.edu", "short"))
+        at.text_input[2].input(PASSWORD)
+        at.button[0].click()
         self.ok(at)
-        self.assertFalse(at.checkbox[0].value is False)
-        self.click(at, "Save")
-        self.assertEqual(len(applications(STUDENT)), 1)
-        self.click(at, "Mark note sent")
-        self.assertIn("sent", [v["stage"] for v in contacts(STUDENT).values()])
+        uid = verify_user("jamie@georgetown.edu", PASSWORD)
+        self.assertTrue(uid)
+        profile = get_profile(student_id(uid))
+        self.assertEqual((profile["name"], profile["school"]), ("Jamie Test", "Georgetown McDonough"))
 
-        self.click(at, "See all " + str(DEFAULT_GOALS["roles"]))
-        self.assertEqual(self.title(at), "Roles for you")
-        at.segmented_control[0].set_value("All roles")
-        self.ok(at)
-        self.click(at, "Load more")
+    def test_signed_in_pages_need_an_account(self):
+        at = self.open("dashboard")
+        self.assertIn("Sign in", " ".join(m.value for m in at.markdown))
 
-    def test_every_page_renders(self):
-        save_profile(STUDENT, {"name": "Jamie Test", "onboarded": True, "goals": DEFAULT_GOALS})
-        for name, title in [("people", "People"), ("resume", "Tailor your résumé"), ("tracker", "Application tracker"),
-                            ("settings", "Settings"), ("jobs", "Roles for you"), ("onboarding", None)]:
-            at = AppTest.from_file(APP, default_timeout=60)
-            at.session_state["_open_page"] = name
-            self.ok(at)
-            if title:
-                self.assertEqual(self.title(at), title, name)
+    def test_every_page_renders_for_a_student(self):
+        from demo_data import SAMPLE_RESUME_FULL
+        from services.resume_match import skills_in
+        from services.resume_profile import parse
+        uid = create_user("alex@school.edu", PASSWORD)
+        save_profile(student_id(uid), {"name": "Alex Rivera", "onboarded": True, "goals_set": True,
+                                       "goals": dict(DEFAULT_GOALS, functions=["Finance and corp dev"], locations=["New York"]),
+                                       "resume": {"name": "r.txt", "size": 10, "kind": "TXT", "text": SAMPLE_RESUME_FULL,
+                                                  "skills": sorted(skills_in(SAMPLE_RESUME_FULL)), "parsed": parse(SAMPLE_RESUME_FULL),
+                                                  "uploaded": "Dec 4"}})
+        for page in ["dashboard", "jobs", "people", "resume", "tracker", "settings", "upload", "goals", "plan", "today", "landing"]:
+            self.open(page, uid)
+
+    def test_onboarding_gates_the_app(self):
+        uid = create_user("new@school.edu", PASSWORD)
+        save_profile(student_id(uid), {"name": "New Student"})
+        at = self.open("dashboard", uid)
+        self.assertFalse(at.exception)
+        self.assertFalse(applications(student_id(uid)))
 
 
 if __name__ == "__main__":

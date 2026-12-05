@@ -1,125 +1,123 @@
-"""Résumé: manage fictional résumés and polish one for a posting (from the original My résumés page)."""
-from hashlib import sha256
+"""Résumé polisher (journey screen 6): tailor the base résumé for one role, one accepted suggestion at a time."""
+from datetime import date
 
 import streamlit as st
 
-from demo_data import SAMPLE_RESUME
 from services.employer_names import display_employer
-from services.presentation import badges, kicker
-from services.resume_match import extract_text, skills_in
-from services.resume_polish import polish_resume
-from storage import set_task
-from views.context import ctx, go, legacy_jobs
+from services.resume_polish import BULLET
+from services.resume_profile import parse
+from services.tailor import apply, suggestions, themes
+from storage import save_profile, set_task
+from views import ui
+from views.chrome import app_header
+from views.context import ctx
+from views.shared import logo_html, polish_target
+
+HL, ASK = "#E3E9FF", "#FDEBD8"
+
+
+def state_for(c, job_id):
+    states = st.session_state.setdefault("polish_state", {})
+    if job_id not in states:
+        saved = ((c.profile or {}).get("tailored") or {}).get(job_id) or {}
+        states[job_id] = {"acc": list(saved.get("accepted", [])), "skip": []}
+    return states[job_id]
+
+
+def preview(text, cards, accepted):
+    """Résumé preview parts, with accepted changes highlighted."""
+    changed = {card["after"]: (ASK if card["kind"] == "NEEDS YOUR INPUT" else HL) for card in cards if card["id"] in accepted}
+    found = parse(text)
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    name = lines[0] if lines else ""
+    contact = lines[1] if len(lines) > 1 and ("@" in lines[1] or "·" in lines[1]) else ""
+    edu = [{"org": e["org"] or e["title"], "title": (", " + e["title"]) if e["org"] else "", "dates": e["when"]} for e in found["education"]]
+    exp = []
+    for e in found["experience"]:
+        bullets = [{"text": b, "bg": changed.get(b, "transparent")} for b in e.get("bullets", [])]
+        first_moved = any(card["kind"] == "REORDER" and card["id"] in accepted and card["after"] in e.get("bullets", [])[:1] for card in cards)
+        exp.append({"org": e["org"] or e["title"], "title": (", " + e["title"]) if e["org"] else "", "dates": e["when"].replace(" – ?", " –"),
+                    "bullets": bullets, "bg": HL if first_moved else "transparent"})
+    skills = " · ".join(found["skills"]) if (found["education"] or found["experience"]) else ""
+    skills_changed = any(card["id"] == "k0" and card["id"] in accepted for card in cards)
+    raw = []
+    if not (found["education"] or found["experience"]):
+        for line in lines[1:]:
+            plain = BULLET.match(line)
+            text_line = ("• " + plain.group(1)) if plain else line
+            raw.append({"text": text_line, "bg": changed.get(plain.group(1).strip() if plain else line, "transparent")})
+    return dict(name=name.upper(), contact=contact, edu=edu, exp=exp, skills=skills, skillsBg=HL if skills_changed else "transparent", raw=raw)
 
 
 def render():
     c = ctx()
-    student, personal, active = c.student, c.personal, c.active_resumes
-    kicker("Résumé polisher")
-    st.title("Tailor your résumé")
-    st.caption("Use fictional résumés only (PDF, DOCX or TXT, up to 2 MB). Files stay in this app session and are never sent to an AI provider. "
-               "Suggestions only reorder or reword what your résumé already says.")
+    job = polish_target(c)
+    resume = c.resume or {}
+    text = resume.get("text", "")
+    company = display_employer(job) if job else ""
+    cards = suggestions(text, job.get("description", "")) if job and text else []
+    state = state_for(c, job["id"]) if job else {"acc": [], "skip": []}
+    accepted = [cid for cid in state["acc"] if any(card["id"] == cid for card in cards)]
+    tailored = apply(text, cards, set(accepted)) if text else ""
+    saved = ((c.profile or {}).get("tailored") or {}).get(job["id"]) if job else None
 
-    left, right = st.columns([1, 1.6], gap="large")
-    with left, st.container(border=True, key="card-resumes"):
-        st.subheader("Your résumés")
-        uploads = st.file_uploader("Upload résumés", type=["pdf", "docx", "txt"], accept_multiple_files=True, key="uploads-" + student)
-        a, b = st.columns(2)
-        if a.button("Add selected files", disabled=not uploads, use_container_width=True):
-            for upload in uploads:
-                data = upload.getvalue()
-                try:
-                    text = extract_text(upload.name, data)
-                except ValueError as error:
-                    st.warning(f"{upload.name}: {error}")
-                    continue
-                except Exception:
-                    st.warning(f"{upload.name}: Could not read this file. Try a text-based PDF, DOCX or TXT.")
-                    continue
-                personal[upload.name] = {"data": data, "skills": skills_in(text)}
-                active.setdefault(student, upload.name)
-            st.rerun()
-        if b.button("Use sample résumé", use_container_width=True):
-            sample = "Fictional MBA sample.txt"
-            personal[sample] = {"data": SAMPLE_RESUME.encode("utf-8"), "skills": skills_in(SAMPLE_RESUME)}
-            active[student] = sample
-            st.session_state.pop("match-resume-" + student, None)
-            st.rerun()
-        if personal:
-            names = list(personal)
-            current = active.get(student)
-            selected = st.selectbox("Résumé used for matching", names, index=names.index(current) if current in personal else 0, key="match-resume-" + student)
-            if active.get(student) != selected:
-                active[student] = selected
-                st.rerun()
-            badges(*[(s, "") for s in sorted(personal[selected]["skills"])][:12])
-            for name, record in list(personal.items()):
-                n, dl, rm = st.columns([3, 1.2, 1.2], vertical_alignment="center")
-                n.caption(name)
-                dl.download_button("Download", record["data"], file_name=name, key="download-" + name, use_container_width=True)
-                if rm.button("Remove", key="remove-" + name, use_container_width=True):
-                    del personal[name]
-                    st.session_state.pop("resume-polish-result", None)
-                    if active.get(student) == name:
-                        active.pop(student, None)
-                    st.rerun()
-            if st.button("See matching roles", use_container_width=True):
-                go("jobs")
-        else:
-            st.caption("No résumés yet. Upload one or use the sample.")
+    sugs = []
+    for card in cards:
+        a, k = card["id"] in accepted, card["id"] in state["skip"]
+        sugs.append(dict(id=card["id"], tag=card["kind"], tagfg="#8A4A12" if card["kind"] == "NEEDS YOUR INPUT" else "#1A34C8",
+                         state="Applied" if a else ("Skipped" if k else ""), title=card["title"], why=card["body"],
+                         hasDiff=card["diff"], before=card["before"], after=card["after"],
+                         border="1.5px solid #2B4CFF" if a else "1px solid #E3E1DB", alabel="Applied ✓" if a else "Accept",
+                         abg="#2B4CFF" if a else "#0B0D12", afg="#FFFFFF", aborder="0", slabel="Undo" if a else ("Skipped" if k else "Skip")))
 
-    with right, st.container(border=True, key="card-polish"):
-        st.subheader("Polish for a job")
-        st.caption("Choose a résumé and a posting. Review each suggested edit before using the plain-text draft.")
-        documents = {("saved", name): (name, record["data"]) for name, record in personal.items()}
-        documents.update({("upload", i): (u.name, u.getvalue()) for i, u in enumerate(uploads or [])})
-        postings = {job["id"]: job for job in c.jobs if job.get("description", "").strip()}
-        postings.update({job["id"]: job for job in legacy_jobs(c) if job["id"] in c.saved and job.get("description", "").strip()})
-        job_key = "polish-job-" + student
-        if st.session_state.get(job_key) not in postings:
-            st.session_state.pop(job_key, None)
-        d, j = st.columns(2)
-        document = d.selectbox("Résumé to polish", list(documents), index=0 if documents else None,
-                               format_func=lambda key: documents[key][0] + (" · upload" if key[0] == "upload" else ""),
-                               placeholder="Upload or select a résumé", key="polish-document-" + student)
-        job_id = j.selectbox("Target job", sorted(postings, key=lambda k: (k not in c.saved, postings[k]["title"].casefold())),
-                             index=None, placeholder="Choose a posting",
-                             format_func=lambda k: f"{postings[k]['title']} · {display_employer(postings[k])}" + (" · saved" if k in c.saved else ""),
-                             key=job_key)
-        target = postings.get(job_id)
-        result_key = "resume-polish-result"
-        inputs = None
-        if document in documents and target:
-            filename, data = documents[document]
-            description = target["description"]
-            inputs = (student, filename, sha256(data).digest(), job_id, sha256(description.encode()).digest())
-            with st.expander("Target job description"):
-                st.text(description)
-        if st.button("Polish résumé", type="primary", disabled=inputs is None, use_container_width=True):
-            st.session_state.pop(result_key, None)
-            try:
-                source_text = extract_text(filename, data)
-            except ValueError as error:
-                st.warning(str(error))
-            except Exception:
-                st.warning("Could not read this file. Try a text-based PDF, DOCX or TXT.")
-            else:
-                st.session_state[result_key] = (inputs, *polish_resume(source_text, description))
-                set_task(student, c.week, "wed", True)
-        result = st.session_state.get(result_key)
-        if result and result[0] == inputs:
-            _, polished, edits = result
-            if edits:
-                st.subheader("What changed")
-                for number, edit in enumerate(edits, start=1):
-                    with st.expander(f"Edit {number}: {edit.reason}"):
-                        before, after = st.columns(2)
-                        before.markdown("**Before**")
-                        before.text(edit.before)
-                        after.markdown("**After**")
-                        after.text(edit.after)
-            else:
-                st.info("No evidence-backed wording or ordering changes were found for this posting.")
-            with st.expander("Preview polished résumé", expanded=True):
-                st.text(polished)
-            st.download_button("Download polished résumé (.txt)", polished, "polished-resume.txt", mime="text/plain", use_container_width=True)
+    parts = preview(tailored, cards, set(accepted)) if text else dict(name="", contact="", edu=[], exp=[], skills="", skillsBg="transparent", raw=[])
+    missing, missing_page, missing_link = "", "", ""
+    if not text:
+        missing, missing_page, missing_link = "Upload your base résumé to start tailoring.", "upload", "Upload résumé"
+    elif not job:
+        missing, missing_page, missing_link = "Pick a role to tailor for.", "jobs", "Open Jobs"
+    no_sugs = ""
+    if text and job and not cards:
+        no_sugs = "Your résumé already leads with what this posting asks for. Read the posting once more, then save this version."
+    theme_rows = [{"label": label, "bg": "#DCE3FF" if hit else "#F1EFEA", "fg": "#1A34C8" if hit else "#4A4E58"} for label, hit in themes(text, job.get("description", "") if job else "")]
+    is_saved = bool(saved) and sorted(saved.get("accepted", [])) == sorted(accepted)
+    html = ui.render(
+        "resume", header=app_header(c, "resume"), logo=logo_html(company, 32) if job else "?", role=job["title"] if job else "No role selected",
+        subtitle=f"From your base résumé · {len(accepted)} of {len(cards)} suggestions applied" if cards else "From your base résumé",
+        fileTitle=f"Resume - {company or 'tailored'}", saveLabel="Saved ✓" if is_saved else "Save tailored version",
+        saveBg="#14694A" if is_saved else "#0B0D12", themes=theme_rows, noThemes=bool(job) and not theme_rows, sugs=sugs, noSugs=no_sugs,
+        missing=missing, missingPage=missing_page, missingLink=missing_link, **parts)
+    ui.screen(html, key="resume", on_event=lambda e: handle(c, e, job, cards, tailored))
+
+
+def handle(c, event, job, cards, tailored):
+    act, arg = event.get("act"), event.get("arg")
+    if act == "nav":
+        ui.nav(arg)
+        return
+    if act == "change":
+        st.session_state["jobs_tab"] = "saved" if c.saved else "week"
+        ui.nav("jobs")
+        return
+    if not job:
+        return
+    state = state_for(c, job["id"])
+    if act == "accept" and arg:
+        if arg not in state["acc"]:
+            state["acc"].append(arg)
+        state["skip"] = [x for x in state["skip"] if x != arg]
+    elif act == "skip" and arg:
+        if arg in state["acc"]:
+            state["acc"].remove(arg)
+        elif arg not in state["skip"]:
+            state["skip"].append(arg)
+    elif act == "save_version":
+        accepted = [cid for cid in state["acc"] if any(card["id"] == cid for card in cards)]
+        profile = dict(c.profile or {})
+        versions = dict(profile.get("tailored") or {})
+        d = date.today()
+        versions[job["id"]] = {"title": job["title"], "company": display_employer(job), "accepted": accepted, "total": len(cards),
+                               "text": apply(c.resume.get("text", ""), cards, set(accepted)), "saved": f"{d:%b} {d.day}"}
+        profile["tailored"] = versions
+        save_profile(c.student, profile)
+        set_task(c.student, c.week, "wed", True)

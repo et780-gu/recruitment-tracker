@@ -1,0 +1,11 @@
+<header style="background: #0B0D12; color: #FFFFFF">
+<div style="max-width: 1440px; margin: 0 auto; padding: 0 28px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 36px; flex-wrap: wrap">
+<a href="#" data-act="nav" data-arg="landing" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF"><span style="width: 28px; height: 28px; border-radius: 7px; background: #2B4CFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h5"></path></svg></span><span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 16px">Internship Assistant</span></a>
+<nav aria-label="App" style="display: flex; gap: 4px; flex-wrap: wrap; font-size: 14px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><a href="#" data-act="nav" data-arg="{{t.page}}" aria-current="{{t.current}}" style="{{t.style}}">{{t.label}}</a></sc-for>
+</nav>
+</div>
+<div style="display: flex; align-items: center; gap: 14px; font-size: 13px; color: #B7BBC6">{{week}}<a href="#" data-act="nav" data-arg="settings" aria-label="Settings" title="Settings" style="{{avatar_style}}">{{initials}}</a></div>
+</div>
+</header>

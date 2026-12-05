@@ -5,9 +5,11 @@ JOBS = [
     dict(id="demo-3", company="Example Consumer Co.", title="Consumer Insights Intern", location="New York, NY", sponsorship="Not offered", evidence="Fictional posting: visa sponsorship is not available.", experience="Not stated", deadline="2027-02-01", description="Design surveys and synthesize customer insights.", url=None),
 ]
 # These are fictional people and fictional employment associations, even at real companies.
+_CLASSES = ["MBA '24", "MSF '23", "MBA '22", "MBA '23", "MSBA '25", "MBA '21"]
+_ROLES = ["Senior Associate", "Analyst", "Product Manager", "Strategy Manager", "Operations Manager", "Associate", "Senior Analyst"]
 ALUMNI = [
-    {"name": f"{first} {last}", "company": company}
-    for first, last, company in [
+    {"name": f"{first} {last}", "company": company, "cls": _CLASSES[i % len(_CLASSES)], "role": _ROLES[i % len(_ROLES)]}
+    for i, (first, last, company) in enumerate([
         ("Avery", "Cedarvale", "Johnson & Johnson"),
         ("Jordan", "Meadowridge", "Johnson & Johnson"),
         ("Morgan", "Larkhaven", "Johnson & Johnson"),
@@ -24,7 +26,7 @@ ALUMNI = [
         ("Skyler", "Foxridge", "GoFundMe"),
         ("Rowan", "Fieldmere", "Example Consumer Co."),
         ("Jamie", "Oakcross", "Example Analytics Co."),
-    ]
+    ])
 ]
 
 SAMPLE_RESUME = (
@@ -33,4 +35,24 @@ SAMPLE_RESUME = (
     "- Developed product positioning and segmentation for a fictional launch.\n"
     "- I used Excel, SQL, data analysis, and stakeholder management to present findings."
 )
+# A fuller fictional résumé for the onboarding "use the sample" path. Every detail is invented.
+SAMPLE_RESUME_FULL = """Alex Rivera (fictional sample)
+alex.rivera@school.edu · New York, NY
+
+EDUCATION
+MBA · Georgetown McDonough · May 2027
+BA, Economics · State University · 2018
+
+EXPERIENCE
+MBA Fellow · Student Venture Fund · 2025 – present
+- Screen early-stage deals and write investment memos
+Senior Analyst, Strategy and Operations · Northwind Advisors · 2021 – 2025
+- Led market-entry and pricing analysis for fintech and payments clients
+- I used Excel and SQL to build market sizing models in order to support pricing decisions
+Analyst, Corporate Finance · Contoso Bank · 2018 –
+- Built financial modeling templates and supported budgeting for two business units
+
+SKILLS
+Financial modeling, Market sizing, Due diligence, SQL, Excel, Stakeholder management, Spanish (fluent)
+"""
 STATUSES = ["Saved","Applied","Interviewing","Offer","Rejected","Drop"]
