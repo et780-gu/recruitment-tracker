@@ -10,7 +10,8 @@ from views.onboarding import next_step
 PROGRAMS = ["MBA", "MS Finance", "MS Business Analytics", "Other master's"]
 GRADS = ["May 2027", "Dec 2027", "May 2028"]
 GOALS = {"internship": "Summer internship", "fulltime": "Full-time role"}
-GOAL_NOTES = {"internship": "Summer 2027", "fulltime": "After graduation"}
+GOAL_NOTES = {"internship": "Summer 2027", "fulltime": "Coming soon"}
+OPEN_GOALS = {"internship"}  # full-time recruiting is shown but not selectable yet
 STEPS = ["Create your account", "Upload your base résumé", "Set your goals and targets", "Get your first weekly plan"]
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
@@ -47,13 +48,18 @@ CSS = """
   display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--muted); cursor: not-allowed; }
 .rg-or { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); margin: 4px 0; }
 .rg-or::before, .rg-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
-.st-key-rg-form input { height: 46px; font-size: 15px; }
-.st-key-rg-form [data-baseweb="input"], .st-key-rg-form [data-baseweb="select"] > div { border-radius: 10px; background: #fff; border-color: var(--line); }
+.st-key-rg-form [data-testid="stTextInput"] input { height: 46px; font-size: 15px; }
+.st-key-rg-form [data-baseweb="input"] { border-radius: 10px; background: #fff; border-color: var(--line); }
+.st-key-rg-form [data-testid="stSelectbox"] [role="group"] { height: 48px; min-height: 48px; box-sizing: border-box; display: flex; align-items: center;
+  border-radius: 10px; background: #fff; border-color: var(--line); }
+.st-key-rg-form [data-testid="stSelectbox"] input { height: 100%; padding-top: 0; padding-bottom: 0; margin: 0; font-size: 15px; line-height: normal; }
 .st-key-rg-form label p { font-size: 13px !important; font-weight: 500; color: var(--ink); }
 .st-key-rg-form [data-testid="stElementContainer"]:has([data-testid="stRadio"]), .st-key-rg-form [data-testid="stRadio"] { width: 100% !important; }
 .st-key-rg-form [data-testid="stRadioGroup"] { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; width: 100%; }
 .st-key-rg-form [data-testid="stRadioGroup"] > div { margin: 0; padding: 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; }
 .st-key-rg-form [data-testid="stRadioGroup"] > div[data-selected="true"] { border: 1.5px solid var(--signal); background: var(--signal-wash); }
+.st-key-rg-form [data-testid="stRadioGroup"] > div:nth-child(2) { background: var(--stone); border-color: var(--line); opacity: .6; pointer-events: none; cursor: not-allowed; }
+.st-key-rg-form [data-testid="stElementContainer"]:has([data-testid="stRadio"]) { cursor: default; }
 .st-key-rg-form [data-testid="stRadioOption"] p { font-weight: 600 !important; font-size: 14px !important; }
 .st-key-rg-form [data-testid="stRadioCaption"] p { font-size: 13px !important; color: var(--secondary) !important; }
 .st-key-rg-form [data-testid="stElementContainer"]:has([data-testid="stFormSubmitButton"]), .st-key-rg-form [data-testid="stFormSubmitButton"] { width: 100% !important; }
@@ -123,6 +129,7 @@ def render():
                 program = a.selectbox("Program", PROGRAMS)
                 grad = b.selectbox("Graduation", GRADS)
                 goal = st.radio("Recruiting for", list(GOALS), format_func=GOALS.get, captions=[GOAL_NOTES[g] for g in GOALS])
+                goal = goal if goal in OPEN_GOALS else "internship"
                 password = st.text_input("Password", type="password")
                 st.markdown('<div class="rg-hint">At least 12 characters</div>', unsafe_allow_html=True)
                 if st.form_submit_button("Create account", type="primary"):
