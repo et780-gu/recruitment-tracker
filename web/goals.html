@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape your recruiting week · Internship Assistant</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+  .q { font-size: 14px; font-weight: 600; margin-bottom: 10px; }
+  .q-hint { font-size: 12px; color: var(--muted); margin: -6px 0 10px; font-weight: 400; }
+  .summary dl { margin: 20px 0 0; display: flex; flex-direction: column; gap: 14px; font-size: 14px; }
+  .summary dt { color: var(--on-dark-faint); font-size: 12px; }
+  .summary dd { margin: 4px 0 0; }
+  .summary__stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 16px; }
+  .summary__stats div { border: 1px solid rgba(255,255,255,.12); border-radius: 12px; padding: 16px; }
+  .summary__stats b { display: block; font-family: var(--font-display); font-size: 34px; font-weight: 600; }
+  .summary__stats span { font-size: 13px; color: var(--on-dark-muted); }
+  @media (min-width: 1000px) { .summary { position: sticky; top: 24px; } }
+</style>
+</head>
+<body>
+<div id="app-header"></div>
+<main id="main" class="page page--narrow">
+  <div class="kicker">Step 3 of 4</div>
+  <h1 style="margin: 8px 0;">Shape your recruiting week</h1>
+  <p class="muted" style="font-size: 16px; max-width: 640px; margin-bottom: 32px;">A few questions so your plan fits your goals and your time. You can change any answer later in Settings.</p>
+
+  <div class="split">
+    <div class="main" style="gap: 16px;">
+      <section class="card card--pad" aria-labelledby="rhythm">
+        <h2 id="rhythm" class="section-title">Your weekly rhythm</h2>
+        <p class="section-sub">We'll never plan more than you choose here.</p>
+        <div class="grid-2" style="gap: 24px;">
+          <div>
+            <div class="q" id="chats-label">Coffee chats per week</div>
+            <div class="stepper-input" role="group" aria-labelledby="chats-label">
+              <button type="button" id="chats-dec" aria-label="Fewer coffee chats">−</button>
+              <output id="chats" aria-live="polite">3</output>
+              <button type="button" id="chats-inc" aria-label="More coffee chats">+</button>
+            </div>
+          </div>
+          <div>
+            <div class="q" id="jobs-label">Roles to show per week</div>
+            <div class="row" role="radiogroup" aria-labelledby="jobs-label" data-single="jobs"></div>
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <div class="q" id="hours-label">Time you can give recruiting each week</div>
+            <div class="row" role="radiogroup" aria-labelledby="hours-label" data-single="hours"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card card--pad" aria-labelledby="targets">
+        <h2 id="targets" class="section-title">What you're targeting</h2>
+        <p class="section-sub">Pick up to three of each. We'll still show strong matches outside them.</p>
+        <div class="q" id="ind-label">Industries</div>
+        <div class="row" role="group" aria-labelledby="ind-label" data-multi="industries" data-max="3" style="margin-bottom: 22px;"></div>
+        <div class="q" id="role-label">Role functions</div>
+        <div class="row" role="group" aria-labelledby="role-label" data-multi="roles" data-max="3"></div>
+      </section>
+
+      <section class="card card--pad" aria-labelledby="where">
+        <h2 id="where" class="section-title" style="margin-bottom: 20px;">Where and how</h2>
+        <div class="q" id="loc-label">Locations</div>
+        <div class="row" role="group" aria-labelledby="loc-label" data-multi="locations" data-max="6" style="margin-bottom: 22px;"></div>
+        <div class="grid-2" style="gap: 24px;">
+          <div>
+            <div class="q" id="sp-label">Will you need visa sponsorship?</div>
+            <p class="q-hint">Used only to sort roles. Never shared.</p>
+            <div class="row" role="radiogroup" aria-labelledby="sp-label" data-single="sponsor"></div>
+          </div>
+          <div>
+            <div class="q" id="who-label">Who should we suggest first?</div>
+            <p class="q-hint">For coffee chat outreach</p>
+            <div class="row" role="radiogroup" aria-labelledby="who-label" data-single="who"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="side">
+      <div class="card card--dark card--pad summary" aria-live="polite">
+        <div class="label">Your week, so far</div>
+        <div class="summary__stats"><div><b id="s-chats"></b><span>coffee chats</span></div><div><b id="s-jobs"></b><span>roles to review</span></div></div>
+        <dl>
+          <div><dt>Industries</dt><dd id="s-ind"></dd></div>
+          <div><dt>Roles</dt><dd id="s-roles"></dd></div>
+          <div><dt>Locations</dt><dd id="s-loc"></dd></div>
+          <div><dt>Time each week</dt><dd id="s-hours"></dd></div>
+          <div><dt>Matching roles in today's inventory</dt><dd id="s-match"></dd></div>
+        </dl>
+        <p id="s-note" class="small" style="margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); color: var(--on-dark-muted); line-height: 1.55;"></p>
+      </div>
+    </aside>
+  </div>
+
+  <div class="flow-actions">
+    <a class="link-back" href="upload.html">← Back</a>
+    <a class="btn btn--primary btn--lg" id="continue" href="plan.html">Build my plan</a>
+  </div>
+</main>
+<script src="assets/js/jobs-data.js"></script>
+<script src="assets/js/demo-data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/goals.js"></script>
+</body>
+</html>

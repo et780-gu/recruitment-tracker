@@ -1,0 +1,40 @@
+/* Design tokens. Every colour, radius and font in the app comes from here. */
+:root {
+  --ink: #0B0D12;
+  --paper: #F4F3EF;
+  --stone: #E9E7E1;
+  --white: #FFFFFF;
+  --line: #D6D4CD;
+  --tile-border: #E3E1DB;
+  --row-line: #F1EFEA;
+  --muted: #5B5F6A;
+  --body: #3A3E48;
+  --secondary: #4A4E58;
+  --signal: #2B4CFF;
+  --signal-strong: #1A34C8;
+  --signal-tint: #DCE3FF;
+  --signal-wash: #F3F5FF;
+  --signal-border: #C9D3FF;
+  --signal-on-dark: #8FA2FF;
+  --on-dark-muted: #B7BBC6;
+  --on-dark-faint: #8B90A0;
+  --neutral-badge: #F1EFEA;
+  --amber-tint: #FBEBDD;
+  --amber-text: #8A4A12;
+  --green-tint: #DDF3E9;
+  --green-text: #14694A;
+  --danger: #A83A24;
+
+  --font-display: 'Inter Tight', Inter, system-ui, sans-serif;
+  --font-body: Inter, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-card: 14px;
+  --radius-panel: 18px;
+  --radius-pill: 999px;
+
+  --shadow-selected: 0 6px 20px rgba(43, 76, 255, 0.12);
+  --page-max: 1440px;
+}

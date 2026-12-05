@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs · Internship Assistant</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+  @media (min-width: 1000px) { .detail { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; } }
+  .search { position: relative; flex: 1 1 260px; max-width: 360px; }
+  .search input { width: 100%; min-height: 44px; border-radius: var(--radius-md); border: 1px solid var(--line); background: var(--white); padding: 0 14px 0 38px; font-size: 14px; }
+  .search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); }
+  .sentinel { padding: 18px; text-align: center; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div id="app-header"></div>
+<main id="main" class="page">
+  <div class="page-head" style="margin-bottom: 16px;">
+    <div>
+      <div class="kicker" id="kicker"></div>
+      <h1 style="margin-top: 6px;">Roles for you</h1>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Job lists" id="tabs">
+      <button type="button" role="tab" data-tab="week" aria-selected="true">This week</button>
+      <button type="button" role="tab" data-tab="saved" aria-selected="false">Saved</button>
+      <button type="button" role="tab" data-tab="all" aria-selected="false">All roles</button>
+    </div>
+  </div>
+
+  <div class="row" style="margin-bottom: 24px; gap: 12px;">
+    <label class="search"><span class="sr-only">Search roles</span>
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#5B5F6A" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l3.5 3.5"/></svg>
+      <input type="search" id="q" placeholder="Search roles or employers">
+    </label>
+    <div class="row small" id="goal-chips"></div>
+  </div>
+
+  <div class="split">
+    <div class="main" style="gap: 10px;" id="list-wrap">
+      <div id="list" style="display: flex; flex-direction: column; gap: 10px;" aria-live="polite"></div>
+      <div class="sentinel" id="sentinel"></div>
+    </div>
+    <aside class="side">
+      <section class="card detail" id="detail" aria-label="Selected role"></section>
+    </aside>
+  </div>
+</main>
+<script src="assets/js/jobs-data.js"></script>
+<script src="assets/js/demo-data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/jobs.js"></script>
+</body>
+</html>
