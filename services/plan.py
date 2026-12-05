@@ -16,6 +16,8 @@ DEFAULT_GOALS = {
     "roles": 10,
     "hours": "5–8",
     "interests": [],
+    "industries": [],
+    "functions": [],
     "locations": [],
     "sponsorship": "Prefer not to say",
     "contact_first": "Alumni from my school",
@@ -32,6 +34,38 @@ LOCATIONS = {
     "Chicago": r"chicago",
     "Remote": r"remote",
 }
+
+# Personalize screen: role functions map onto the existing career families used for matching.
+FUNCTIONS = {
+    "Strategy and BizOps": ["Corporate strategy", "General management", "Consulting"],
+    "Investing and VC": ["Investment management", "Entrepreneurship"],
+    "Product management": ["Product management", "Product marketing"],
+    "Finance and corp dev": ["Finance", "Investment banking"],
+    "Operations": ["Operations", "Supply chain", "Revenue operations"],
+    "Marketing": ["Marketing", "Product marketing"],
+    "Data and analytics": ["Analytics", "Technology"],
+}
+INDUSTRIES = {
+    "Fintech": r"fintech|payments?\b|financial technology|brokerage|crypto|digital bank",
+    "Venture capital": r"venture capital|\bvc\b|venture fund|early-stage investing",
+    "Energy and cleantech": r"energy|clean ?tech|solar|renewable|climate|battery|grid\b|decarboni",
+    "Consumer tech": r"consumer|e-?commerce|marketplace|direct-to-consumer",
+    "Consulting": r"consult",
+    "Investment banking": r"investment bank|m&a\b|capital markets",
+    "Healthcare": r"health|medical|pharma|biotech|clinical|life sciences",
+    "Industrial and manufacturing": r"manufactur|industrial|automotive|aerospace|factory",
+}
+
+
+def interests_for(functions):
+    """Career families behind the chosen role functions, in a stable order."""
+    return list(dict.fromkeys(f for name in functions for f in FUNCTIONS.get(name, [])))
+
+
+def industry_match(job, industries):
+    text = " ".join(str(job.get(k) or "") for k in ("title", "company", "description"))
+    return [name for name in industries if re.search(INDUSTRIES[name], text, re.I)]
+
 
 STAGES = ["suggested", "sent", "replied", "booked", "met"]
 STAGE_NAMES = {"suggested": "Suggested", "sent": "Note sent", "replied": "Replied", "booked": "Chat booked", "met": "Met"}
@@ -125,6 +159,10 @@ def score(job, entry, goals, resume_skills=None):
             share = len(matched) / len(posting)
             points += 2 if share >= 0.5 else 1 if matched else 0
             reasons.append((bool(matched), f"Your résumé shows {len(matched)} of {len(posting)} skills the posting names"))
+    industries = industry_match(job, goals.get("industries", []))
+    if industries:
+        points += 1
+        reasons.append((True, "In your industries: " + ", ".join(industries)))
     place = location_match(job, entry["places"], goals)
     if place:
         points += 1
