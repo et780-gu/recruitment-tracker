@@ -11,7 +11,7 @@ from services.resume_match import extract_text, skills_in
 from storage import save_profile
 from views.context import ctx, go, suggested_people, weekly_roles
 
-STEPS = ["Profile", "Résumé", "Goals", "Plan"]
+STEPS = ["Account", "Résumé", "Goals", "Plan"]
 PROGRAMS = ["MBA", "MS Finance", "MS Business Analytics", "Other master's"]
 GRADS = ["May 2027", "Dec 2027", "May 2028"]
 
@@ -73,27 +73,10 @@ def render():
     kicker(f"Step {step + 1} of 4 · {c.student}")
     stepper(step)
 
-    if step == 0:
-        st.title("Set up your profile")
-        st.caption("Demo app: use fictional details only. Nothing here is a real account.")
-        with st.form("profile"):
-            name = st.text_input("Full name (fictional)", value=profile.get("name", ""), placeholder="e.g. Alex Rivera")
-            a, b = st.columns(2)
-            program = a.selectbox("Program", PROGRAMS, index=PROGRAMS.index(profile.get("program", "MBA")))
-            grad = b.selectbox("Graduation", GRADS, index=GRADS.index(profile.get("grad", "May 2027")))
-            goal = st.radio("Recruiting for", ["Summer 2027 internship", "Full-time role"], horizontal=True,
-                            index=0 if profile.get("goal", "internship") == "internship" else 1)
-            if st.form_submit_button("Continue", type="primary"):
-                if not name.strip():
-                    st.error("Enter a fictional name to continue.")
-                else:
-                    profile.update(name=name.strip(), program=program, grad=grad, school=profile.get("school", "Georgetown McDonough"),
-                                   goal="internship" if goal.startswith("Summer") else "fulltime")
-                    save_profile(c.student, profile)
-                    st.session_state.onboard_step = 1
-                    st.rerun()
+    if step == 0:  # step 1 is the full-page Register screen
+        go("register")
 
-    elif step == 1:
+    if step == 1:
         st.title("Upload your base résumé")
         st.caption("Use a fictional résumé (PDF, DOCX or TXT, up to 2 MB), or the sample. Files stay in this session and are never sent to an AI provider.")
         left, right = st.columns([1, 1.4], gap="large")
