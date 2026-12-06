@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 from datetime import datetime, timezone, timedelta
 from services.mba_search import relevant_listing
+from services.employer_names import display_employer
+import re
 
 PATH=Path(__file__).resolve().parent.parent / "data" / "public_jobs.json"
 
@@ -18,7 +20,33 @@ def load():
         checked=datetime.fromisoformat(job["checked"])
         job=dict(job,active=bool(job.get("active")) and timedelta(0)<=now-checked<=timedelta(days=7))
         rows.append(job)
-    return rows,data.get("updated_at")
+    return without_duplicate_leads(rows),data.get("updated_at")
+
+
+def _title_key(job, employer):
+    title = re.sub(r"\s*@.*$", "", str(job.get("title") or ""))           # "Role @ Employer | Board"
+    name = re.escape(employer)
+    title = re.sub(r"^\s*" + name + r"\s*[-–—|:]\s*", "", title, flags=re.I)   # "Employer - Role"
+    title = re.sub(r"\s*(?:[|–—-]|\bjobs at|\bat)\s+" + name + r"\b.*$", "", title, flags=re.I)  # "Role | Employer", "Role at Employer ..."
+    title = re.sub(r"\s*[|–—]\s*" + name + r"\s*$", "", title, flags=re.I)
+    return employer.casefold(), re.sub(r"[^a-z0-9]+", " ", title.casefold()).strip()
+
+
+def without_duplicate_leads(rows):
+    """Drop web-search leads that repeat a listing we already read from the employer's own feed."""
+    feeds = [j for j in rows if not str(j.get("id", "")).startswith("web:")]
+    urls = {str(j.get("url") or "").rstrip("/").lower() for j in feeds}
+    keys = {_title_key(j, display_employer(j)) for j in feeds}
+    kept = []
+    for job in rows:
+        if str(job.get("id", "")).startswith("web:"):
+            employer = display_employer(job)
+            if str(job.get("url") or "").rstrip("/").lower() in urls:
+                continue
+            if employer != "Not stated" and _title_key(job, employer) in keys:
+                continue
+        kept.append(job)
+    return kept
 
 def publish(jobs, *, refreshed_boards=()):
     PATH.parent.mkdir(parents=True,exist_ok=True)

@@ -39,6 +39,23 @@ def report(jobs, target=TARGET):
     }
 
 
+COMPANIES = PATH.with_name("companies.json")
+
+
+def companies(jobs):
+    """Employers with active listings, by display name, most listings first (the alumni collector's work list)."""
+    from collections import Counter
+    from services.employer_names import display_employer
+    counts = Counter(display_employer(job) for job in jobs if job.get("active", True))
+    counts.pop("Not stated", None)
+    return [{"company": name, "open_listings": n} for name, n in counts.most_common()]
+
+
+def write_companies(rows):
+    COMPANIES.write_text(json.dumps({"note": "Employers with active listings, most first. Used by the alumni collector.",
+                                     "companies": rows}, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
 def write(rep):
     PATH.parent.mkdir(parents=True, exist_ok=True)
     PATH.write_text(json.dumps(rep, indent=2) + "\n", encoding="utf-8")
