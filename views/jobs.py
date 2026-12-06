@@ -5,6 +5,7 @@ from datetime import date
 
 import streamlit as st
 
+from services.description import clean_title, location_hint, paragraphs
 from services.employer_names import display_employer
 from services.job_filters import UNKNOWN
 from services.plan import STAGES
@@ -35,32 +36,14 @@ def facts(c, job):
     return [{"label": "Sponsorship", "value": sponsorship}, {"label": "Experience", "value": experience}, {"label": "Due date", "value": deadline}]
 
 
-def about(job, limit=6000):
-    """The posting's own description as short plain paragraphs (markdown and page clutter removed)."""
-    text = html.unescape(str(job.get("description") or "")[:limit * 2]).replace("\xa0", " ")
-    text = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", text)                 # images
-    text = re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", text)             # links -> their text
-    text = re.sub(r"(?m)^\s{0,3}#{1,6}\s*", "", text)                  # headings
-    text = re.sub(r"[*_]{2,}|`", "", text)
-    paras = []
-    for block in re.split(r"\n\s*\n", text):
-        line = re.sub(r"\s+", " ", block).strip(" -*•\t")
-        if len(line) < 3 or line.startswith(UNKNOWN):
-            continue
-        while len(line) > 700:
-            cut = line.rfind(". ", 0, 600)
-            cut = cut + 1 if cut > 200 else 600
-            paras.append(line[:cut].strip())
-            line = line[cut:].strip()
-        paras.append(line)
-    out, total = [], 0
-    for line in paras:
-        if total + len(line) > limit:
-            out.append(line[: max(limit - total, 0)].rsplit(" ", 1)[0] + " …")
-            break
-        out.append(line)
-        total += len(line)
-    return out
+def place(job):
+    stated = job.get("location")
+    return stated if stated and stated != UNKNOWN else (location_hint(job.get("description")) or UNKNOWN)
+
+
+def about(job):
+    """The posting's own description as short plain paragraphs, page clutter removed."""
+    return paragraphs(job.get("description"), job.get("title", ""))
 
 
 def split_at(paras, preview=650):
@@ -97,7 +80,7 @@ def render():
         company = display_employer(job)
         bg, fg = FIT[label]
         on = job["id"] == selected
-        cards.append(dict(id=job["id"], logo=logo_html(company), title=job["title"], company=employer(job), loc=job.get("location") or UNKNOWN,
+        cards.append(dict(id=job["id"], logo=logo_html(company), title=clean_title(job["title"], company), company=employer(job), loc=place(job),
                           fit=label, fitbg=bg, fitfg=fg, why=why_line(reasons), sponsor="Sponsorship: " + (job.get("sponsorship") or UNKNOWN),
                           deadline="Deadline: " + (job.get("deadline") or UNKNOWN), alumni=alumni_label(c, company),
                           saved=("Saved · " + c.saved[job["id"]]) if job["id"] in c.saved else "",
@@ -118,7 +101,7 @@ def render():
         evidence = "; ".join(dict.fromkeys(visas.values())) if visas else ("" if stated.startswith(UNKNOWN) else stated)
         is_saved = job["id"] in c.saved
         paras = about(job)
-        sel = dict(id=job["id"], logo=logo_html(company, 32), company=employer(job), loc=job.get("location") or UNKNOWN, title=job["title"],
+        sel = dict(id=job["id"], logo=logo_html(company, 32), company=employer(job), loc=place(job), title=clean_title(job["title"], company),
                    url=job.get("url") or "", facts=facts(c, job), evidence=("Posting wording: " + evidence) if evidence else "",
                    reasons=[{"text": text, "icon": "✓" if ok else "!", "bg": "#DCE3FF" if ok else "#FBEBDD", "fg": "#1A34C8" if ok else "#8A4A12"}
                             for ok, text in reasons] or [{"text": "Set your goals to see why a role fits.", "icon": "!", "bg": "#FBEBDD", "fg": "#8A4A12"}],

@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 
 import streamlit as st
 
+from services.description import clean_title
 from services.employer_names import display_employer
 from services.plan import MESSAGE_KIND, NEXT_ACTION, STAGES, message, weekly_plan
 from services.tailor import suggestions
@@ -82,7 +83,7 @@ def render():
         company = display_employer(job)
         bg, fg = FIT_COLORS[label]
         saved = job["id"] in c.saved
-        jobs.append(dict(id=job["id"], logo=logo_html(company), title=job["title"],
+        jobs.append(dict(id=job["id"], logo=logo_html(company), title=clean_title(job["title"], company),
                          company="Employer not listed" if company == "Not stated" else company,
                          loc=job.get("location") or "Not stated", fit=label, fitbg=bg, fitfg=fg,
                          sponsor="Sponsorship: " + (job.get("sponsorship") or "Not stated"), alumni=alumni_label(c, company),
