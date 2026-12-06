@@ -30,10 +30,11 @@ def person_view(c, person, roles):
     focus, goal = student_focus(c)
     open_roles = sum(display_employer(job).casefold() == person["company"].casefold() for job, _, _ in roles)
     why = (f"{person['company']} has {open_roles} of your roles this week, and {person['name'].split()[0]} can tell you how the team hires."
-           if open_roles else f"A fictional alum at {person['company']} in a role close to your targets.")
+           if open_roles else (f"{person.get('relation') or 'A contact'} at {person['company']}, in a role close to your targets." if person.get("real")
+                               else f"A fictional alum at {person['company']} in a role close to your targets."))
     msg = message(stage, person["name"], person["company"], (c.profile or {}).get("name", ""), school, focus, goal)
     return {"name": person["name"], "first": person["name"].split()[0], "why": why, "kind": MESSAGE_KIND[stage].upper(),
-            "msg": msg, "count": len(msg), "linkedin": linkedin_search(person["company"], school),
+            "msg": msg, "count": len(msg), "linkedin": person.get("url") or linkedin_search(person["company"], school),
             "next": NEXT_ACTION.get(stage, "")}
 
 
@@ -82,7 +83,7 @@ def render():
         bg, fg = FIT_COLORS[label]
         saved = job["id"] in c.saved
         jobs.append(dict(id=job["id"], logo=logo_html(company), title=job["title"],
-                         company="Employer: check posting" if company == "Not stated" else company,
+                         company="Employer not listed" if company == "Not stated" else company,
                          loc=job.get("location") or "Not stated", fit=label, fitbg=bg, fitfg=fg,
                          sponsor="Sponsorship: " + (job.get("sponsorship") or "Not stated"), alumni=alumni_label(c, company),
                          saveLabel="Saved ✓" if saved else "Save", savebg="#DDF3E9" if saved else "#F1EFEA",
@@ -111,7 +112,7 @@ def render():
               "updated": "Updated " + resume["uploaded"] if resume.get("uploaded") else "Not uploaded yet",
               "versions": f"{tailored} saved" if tailored else "None yet"}
 
-    html = ui.render("dashboard", header=app_header(c, "dashboard"),
+    html = ui.render("dashboard", header=app_header(c, "dashboard"), alumniNote=c.alumni_note,
                      kicker=f"{today:%A}, {today:%b} {today.day} · week {week_no} of your plan".upper(),
                      greeting=f"{greeting}, {first_name(c)}", goals=goals, tasks=task_rows, taskCount=len(task_rows),
                      doneCount=sum(t["id"] in done for t in tasks), roleCount=len(roles), jobs=jobs, people=people_rows,

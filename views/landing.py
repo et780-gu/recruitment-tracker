@@ -61,7 +61,8 @@ def page_html(c):
         start = {"page": "register", "label": "Get started"}
     return ui.render("landing", start=start, signedOut=not c.uid, week=WEEK, goals=GOALS, employerRow=row + row,
                      listings=len(c.jobs), employers=len(named), refreshed=refreshed(c.published_at), pills=PILLS,
-                     planRows=PLAN, reasons=REASONS, stages=STAGES, trust=TRUST)
+                     planRows=PLAN, reasons=REASONS, stages=STAGES, trust=TRUST,
+                     footnote="Public job postings; alumni details for signed-in users only." if c.alumni_real else "Public job postings; fictional alumni.")
 
 
 def render():

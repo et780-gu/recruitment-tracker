@@ -45,7 +45,7 @@ def render():
                "Interviewing": "Prepare with an alum on People", "Offer": "Review the offer and deadline", "Closed": "Closed"}[tab]
         bg, fg = COLORS[tab]
         rows.append(dict(id=job_id, logo=logo_html(company, 22), title=job["title"],
-                         company=f'{"Employer: check posting" if company == "Not stated" else company} · {job.get("location") or UNKNOWN}',
+                         company=f'{"Employer not listed" if company == "Not stated" else company} · {job.get("location") or UNKNOWN}',
                          url=job.get("url") or "", tab=tab, stbg=bg, stfg=fg,
                          options=[{"value": o, "label": LABEL.get(o, o), "selected": o == status} for o in STATUS_OPTIONS],
                          resume=(f'Tailored · {len(version["accepted"])} of {version["total"]} edits' if version else ("Base résumé" if c.resume else "—")),

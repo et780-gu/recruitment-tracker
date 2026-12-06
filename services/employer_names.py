@@ -37,6 +37,14 @@ KNOWN_NAMES = set(DOMAINS.values()) | set(TENANTS.values()) | {
     "Guardian","NewYork-Presbyterian","NewYork-Presbyterian Hospital","Kemps","Sandisk","PwC",
 }
 
+ATS_HOSTS = {"job-boards.greenhouse.io", "boards.greenhouse.io", "jobs.lever.co", "jobs.ashbyhq.com"}
+
+
+def pretty_slug(slug):
+    """duetti -> Duetti, clean-energy-co -> Clean Energy Co (board slugs are lower case)."""
+    return re.sub(r"[-_]+", " ", slug).strip().title()
+
+
 def display_employer(job):
     raw = str(job.get("company") or "").strip()
     host = (urlsplit(job.get("url") or "").hostname or "").lower()
@@ -44,17 +52,25 @@ def display_employer(job):
         return DOMAINS[host]
     if raw.lower() in TENANTS:
         return TENANTS[raw.lower()]
-    if host in {"job-boards.greenhouse.io","boards.greenhouse.io","jobs.lever.co"}:
+    ats = host in ATS_HOSTS
+    if ats:
         tenant = urlsplit(job["url"]).path.strip("/").split("/")[0].lower()
         if tenant in TENANTS:
             return TENANTS[tenant]
     # Direct-feed records already have employer names rather than source domains.
     if raw and raw.lower() not in {"not stated","verify employer on source"} and "." not in raw and raw.lower() != host and re.fullmatch(r"[\w &’'(),/-]+",raw):
-        return raw
+        return pretty_slug(raw) if raw == raw.lower() else raw
+    # A public ATS board URL names its employer: jobs.lever.co/<employer>/...
+    if ats and tenant and re.fullmatch(r"[a-z0-9][a-z0-9_-]{1,60}", tenant):
+        return pretty_slug(tenant)
     title = str(job.get("title") or "")
     # Third-party hosts are not employers. Only accept explicit names in posting titles.
     for name in sorted(KNOWN_NAMES, key=len, reverse=True):
         n = re.escape(name)
         if re.search(r"(?:\bat\s+|\bwith\s+|@\s*|[|–—]\s+| - )"+n+r"(?=\s*(?:[|–—-]|$|Careers\b))|^"+n+r"\s+(?:[-–—]|2027\b|MBA\b)|\b"+n+r"\s+Careers\b",title,re.I):
             return name
+    # Job-board titles such as "Role @ Employer | Board name".
+    named = re.search(r"@\s*([A-Z0-9][\w&.,’' -]{1,48}?)\s*(?:[|–—]|$)", title)
+    if named and named[1].strip().lower() not in {"not stated"}:
+        return named[1].strip()
     return "Not stated"

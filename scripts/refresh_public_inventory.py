@@ -35,6 +35,7 @@ def main():
     published, _ = load()
     rep = coverage.report(published)
     coverage.write(rep)
+    coverage.write_companies(coverage.companies(published))
     summary = coverage.markdown(rep)
     print(summary)
     if os.getenv("GITHUB_STEP_SUMMARY"):

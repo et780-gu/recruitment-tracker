@@ -105,7 +105,7 @@ def render():
         elif c.uid:
             fit = "Résumé fit: upload a résumé"
         cards.append(dict(id=job["id"], logo=logo_html(company), title=job["title"], src=(job.get("source") or "").upper(),
-                          company="Employer: check posting" if company == "Not stated" else company, loc=job.get("location") or UNKNOWN,
+                          company="Employer not listed" if company == "Not stated" else company, loc=job.get("location") or UNKNOWN,
                           hasEvidence=bool(chip), evidence=chip, sponsor="Sponsorship: " + (job.get("sponsorship") or UNKNOWN),
                           deadline="Deadline: " + (due.isoformat() if due else (job.get("deadline") or UNKNOWN)),
                           fit=fit, fitBorder=fit_style[0], fitBg=fit_style[1], fitFg=fit_style[2],
@@ -142,13 +142,13 @@ def render():
         else:
             no_match, match_page, match_link = "Sign in to see how your résumé matches this role.", "signin", "Sign in"
         alumni = [{"ini": "".join(x[0] for x in p["name"].split()[:2]), "name": p["name"], "cls": p.get("cls", "Alum"), "role": p.get("role", "")}
-                  for p in c.alumni_by_employer.get(company.casefold(), ())]
+                  for p in c.alumni_by_employer.get(company.casefold(), ()) if c.uid or not p.get("real")]
         is_saved = job["id"] in c.saved
-        sel = dict(id=job["id"], logo=logo_html(company, 32), company="Employer: check posting" if company == "Not stated" else company,
+        sel = dict(id=job["id"], logo=logo_html(company, 32), company="Employer not listed" if company == "Not stated" else company,
                    title=job["title"], loc=job.get("location") or UNKNOWN, url=job.get("url") or "", facts=facts, quote=quote,
                    saveLabel=("Saved ✓" if is_saved else "Save role"), saveBg="#14694A" if is_saved else "#0B0D12",
                    matchNote="Your résumé" if c.active_skills is not None else "", match=match, alts=alts, noMatch=no_match,
-                   matchPage=match_page, matchLink=match_link, alumni=alumni, noAlumni=not alumni,
+                   matchPage=match_page, matchLink=match_link, alumni=alumni, noAlumni=not alumni, peopleNote=c.alumni_note if c.uid or not c.alumni_real else "Sign in to see alumni",
                    companyUpper=("THIS EMPLOYER" if company == "Not stated" else company.upper()))
 
     now = datetime.now(TZ)

@@ -33,7 +33,7 @@ jobs:
         run: |
           git config user.name "internship-inventory[bot]"
           git config user.email "internship-inventory[bot]@users.noreply.github.com"
-          git add -- data/public_jobs.json data/coverage.json data/job_boards.json
+          git add -- data/public_jobs.json data/coverage.json data/job_boards.json data/companies.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Refresh public internship inventory"
           git pull --rebase origin foundation
