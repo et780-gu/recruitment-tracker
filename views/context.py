@@ -9,7 +9,8 @@ from types import SimpleNamespace
 
 import streamlit as st
 
-from demo_data import ALUMNI, JOBS as DEMO_JOBS
+from demo_data import JOBS as DEMO_JOBS
+from services import alumni as alumni_source
 from services.discovery import snapshot
 from services.employer_names import display_employer
 from services.plan import DEFAULT_GOALS, interests_for, rank, week_key
@@ -71,6 +72,16 @@ def goals_of(profile):
     return goals
 
 
+@st.cache_data(ttl=900, show_spinner=False)
+def _alumni():
+    """Real alumni from the private sheet when its secrets are set; re-read every 15 minutes."""
+    try:
+        secrets = {k: st.secrets[k] for k in ("alumni_sheet", "gcp_service_account") if k in st.secrets}
+    except Exception:  # no secrets file at all (local runs, tests)
+        secrets = {}
+    return alumni_source.load(secrets)
+
+
 def build():
     """Collect everything a page needs for this run and store it in session state."""
     uid = current_user()
@@ -94,15 +105,17 @@ def build():
         cache[student] = (key, rank(jobs, metadata, goals, active_skills))
     ranked = cache[student][1]
 
+    alumni, alumni_kind = _alumni()
     alumni_by_employer = {}
-    for person in ALUMNI:
+    for person in alumni:
         alumni_by_employer.setdefault(person["company"].casefold(), []).append(person)
 
     ctx = SimpleNamespace(
         uid=uid, student=student, email=user_email(uid) if uid else None, version=version, published=published,
         published_at=published_at, jobs=jobs, metadata=metadata, profile=profile, goals=goals, resume=resume,
         active_skills=active_skills, ranked=ranked, saved=applications(student) if student else {},
-        contacts=contacts(student) if student else {}, alumni_by_employer=alumni_by_employer, week=week_key(),
+        contacts=contacts(student) if student else {}, alumni=alumni, alumni_real=alumni_kind == "sheet",
+        alumni_note="From LinkedIn, read-only" if alumni_kind == "sheet" else "Fictional records", alumni_by_employer=alumni_by_employer, week=week_key(),
     )
     st.session_state["ctx"] = ctx
     return ctx
@@ -120,7 +133,10 @@ def go(name, **params):
 
 def weekly_roles(c=None):
     c = c or ctx()
-    return c.ranked[: c.goals["roles"]]
+    # Listings that name their employer come first; unnamed web leads stay in All roles.
+    named = [row for row in c.ranked if display_employer(row[0]) != "Not stated"]
+    unnamed = [row for row in c.ranked if display_employer(row[0]) == "Not stated"]
+    return (named + unnamed)[: c.goals["roles"]]
 
 
 def legacy_jobs(c=None):
@@ -138,7 +154,7 @@ def legacy_jobs(c=None):
 
 
 def suggested_people(c=None, limit=None):
-    """Fictional alumni at employers of this week's roles first, then everyone else."""
+    """Alumni at employers of this week's roles first, then everyone else."""
     c = c or ctx()
     employers = [display_employer(job).casefold() for job, _, _ in weekly_roles(c)]
     people, seen = [], set()
@@ -147,7 +163,7 @@ def suggested_people(c=None, limit=None):
             if person["name"] not in seen:
                 seen.add(person["name"])
                 people.append(person)
-    for person in ALUMNI:
+    for person in c.alumni:
         if person["name"] not in seen:
             seen.add(person["name"])
             people.append(person)

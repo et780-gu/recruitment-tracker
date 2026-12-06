@@ -79,4 +79,4 @@ def tailored_count(c):
 
 def employer(job):
     company = display_employer(job)
-    return "Employer: check posting" if company == "Not stated" else company
+    return "Employer not listed" if company == "Not stated" else company

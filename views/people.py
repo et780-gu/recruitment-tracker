@@ -48,8 +48,7 @@ def render():
     roles = weekly_roles(c)
     wanted = st.session_state.get("people_sel")
     if wanted and wanted not in [p["name"] for p in people]:  # opened from Jobs or Today's list
-        from demo_data import ALUMNI
-        people += [p for p in ALUMNI if p["name"] == wanted]
+        people += [p for p in c.alumni if p["name"] == wanted]
 
     selected = st.session_state.get("people_sel")
     if selected not in [p["name"] for p in people]:
@@ -76,7 +75,8 @@ def render():
         focus, goal = student_focus(c)
         matching = sum(display_employer(job).casefold() == person["company"].casefold() for job, _, _ in roles)
         why = (f"{person['company']} has {matching} of your roles this week, so {person['name'].split()[0]} can tell you how the team hires."
-               if matching else f"A fictional alum in a role close to your targets at {person['company']}.")
+               if matching else (f"{person.get('relation') or 'A contact'} at {person['company']}, in a role close to your targets." if person.get("real")
+                                 else f"A fictional alum in a role close to your targets at {person['company']}."))
         msg = message(stage, person["name"], person["company"], (c.profile or {}).get("name", ""), school, focus, goal)
         hist = history_of(c, selected) or [{"d": stamp(), "t": HISTORY["suggested"]}]
         sel = dict(name=selected, first=selected.split()[0], ini="".join(x[0] for x in selected.split()[:2]), title=person.get("role", "Alum"),
@@ -84,12 +84,13 @@ def render():
                    roles=f"{matching} matching role{'s' if matching != 1 else ''}" if matching else "No matching roles yet", why=why,
                    kind=MESSAGE_KIND[stage].upper(), counter=f"{len(msg)} / 300" if stage in ("suggested", "sent") else "",
                    msg=msg, primary=PRIMARY[stage], secondary=SECONDARY.get(stage, ""),
-                   linkedin=linkedin_search(person["company"], school) if stage == "suggested" else "",
+                   linkedin=(person.get("url") or linkedin_search(person["company"], school)) if stage == "suggested" else "",
                    history=hist, notes=c.contacts.get(selected, {}).get("notes", ""), back=stage != "suggested")
 
     booked = sum(info["stage"] in ("booked", "met") for info in c.contacts.values())
     goal_chats = max(c.goals["chats"], 1)
-    html = ui.render("people", header=app_header(c, "people"), cols=cols, sel=sel, chats=f"{booked} / {c.goals['chats']}",
+    kicker = "PEOPLE AT YOUR TARGET EMPLOYERS · FROM LINKEDIN" if c.alumni_real else "ALUMNI FROM YOUR SCHOOL · FICTIONAL RECORDS"
+    html = ui.render("people", header=app_header(c, "people"), kicker=kicker, cols=cols, sel=sel, chats=f"{booked} / {c.goals['chats']}",
                      chatsPct=f"{min(100, round(100 * booked / goal_chats))}%")
     ui.screen(html, key="people", on_event=lambda e: handle(c, e))
 
