@@ -3,6 +3,7 @@ from datetime import date, timedelta
 
 import streamlit as st
 
+from services.description import clean_title
 from services.employer_names import display_employer
 from services.job_filters import UNKNOWN
 from storage import remove_application, save_profile, save_status
@@ -44,7 +45,7 @@ def render():
         nxt = {"Saved": f"Apply by {friday(c.week)} (your plan)", "Applied": "Check the posting for updates in two weeks",
                "Interviewing": "Prepare with an alum on People", "Offer": "Review the offer and deadline", "Closed": "Closed"}[tab]
         bg, fg = COLORS[tab]
-        rows.append(dict(id=job_id, logo=logo_html(company, 22), title=job["title"],
+        rows.append(dict(id=job_id, logo=logo_html(company, 22), title=clean_title(job["title"], company),
                          company=f'{"Employer not listed" if company == "Not stated" else company} · {job.get("location") or UNKNOWN}',
                          url=job.get("url") or "", tab=tab, stbg=bg, stfg=fg,
                          options=[{"value": o, "label": LABEL.get(o, o), "selected": o == status} for o in STATUS_OPTIONS],

@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 
 import streamlit as st
 
+from services.description import clean_title
 from services.employer_names import display_employer
 from services.job_filters import UNKNOWN
 from services.mba_search import masters_eligibility, mba_evidence, summer_internship_evidence
@@ -104,7 +105,7 @@ def render():
                 fit = "Résumé fit: no skills listed"
         elif c.uid:
             fit = "Résumé fit: upload a résumé"
-        cards.append(dict(id=job["id"], logo=logo_html(company), title=job["title"], src=(job.get("source") or "").upper(),
+        cards.append(dict(id=job["id"], logo=logo_html(company), title=clean_title(job["title"], company), src=(job.get("source") or "").upper(),
                           company="Employer not listed" if company == "Not stated" else company, loc=job.get("location") or UNKNOWN,
                           hasEvidence=bool(chip), evidence=chip, sponsor="Sponsorship: " + (job.get("sponsorship") or UNKNOWN),
                           deadline="Deadline: " + (due.isoformat() if due else (job.get("deadline") or UNKNOWN)),
@@ -145,7 +146,7 @@ def render():
                   for p in c.alumni_by_employer.get(company.casefold(), ()) if c.uid or not p.get("real")]
         is_saved = job["id"] in c.saved
         sel = dict(id=job["id"], logo=logo_html(company, 32), company="Employer not listed" if company == "Not stated" else company,
-                   title=job["title"], loc=job.get("location") or UNKNOWN, url=job.get("url") or "", facts=facts, quote=quote,
+                   title=clean_title(job["title"], company), loc=job.get("location") or UNKNOWN, url=job.get("url") or "", facts=facts, quote=quote,
                    saveLabel=("Saved ✓" if is_saved else "Save role"), saveBg="#14694A" if is_saved else "#0B0D12",
                    matchNote="Your résumé" if c.active_skills is not None else "", match=match, alts=alts, noMatch=no_match,
                    matchPage=match_page, matchLink=match_link, alumni=alumni, noAlumni=not alumni, peopleNote=c.alumni_note if c.uid or not c.alumni_real else "Sign in to see alumni",
