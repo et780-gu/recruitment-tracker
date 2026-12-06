@@ -1,0 +1,325 @@
+{
+  "note": "Employers with active listings, most first. Used by the alumni collector.",
+  "companies": [
+    {
+      "company": "Anduril",
+      "open_listings": 30
+    },
+    {
+      "company": "Robinhood",
+      "open_listings": 22
+    },
+    {
+      "company": "Fanatics Collectibles",
+      "open_listings": 20
+    },
+    {
+      "company": "Lyft",
+      "open_listings": 13
+    },
+    {
+      "company": "GoFundMe",
+      "open_listings": 12
+    },
+    {
+      "company": "Intuit",
+      "open_listings": 11
+    },
+    {
+      "company": "Formlabs",
+      "open_listings": 11
+    },
+    {
+      "company": "Mars",
+      "open_listings": 10
+    },
+    {
+      "company": "Amazon",
+      "open_listings": 10
+    },
+    {
+      "company": "Zoox",
+      "open_listings": 9
+    },
+    {
+      "company": "NVIDIA",
+      "open_listings": 9
+    },
+    {
+      "company": "Capital One",
+      "open_listings": 9
+    },
+    {
+      "company": "Duetti",
+      "open_listings": 9
+    },
+    {
+      "company": "Pinterest",
+      "open_listings": 8
+    },
+    {
+      "company": "Salesforce",
+      "open_listings": 8
+    },
+    {
+      "company": "Johnson & Johnson",
+      "open_listings": 7
+    },
+    {
+      "company": "Humana",
+      "open_listings": 7
+    },
+    {
+      "company": "DoorDash",
+      "open_listings": 7
+    },
+    {
+      "company": "FedEx",
+      "open_listings": 6
+    },
+    {
+      "company": "General Motors",
+      "open_listings": 5
+    },
+    {
+      "company": "UPS",
+      "open_listings": 5
+    },
+    {
+      "company": "PepsiCo",
+      "open_listings": 4
+    },
+    {
+      "company": "Amgen",
+      "open_listings": 4
+    },
+    {
+      "company": "Keurig Dr Pepper",
+      "open_listings": 4
+    },
+    {
+      "company": "WSFS Bank",
+      "open_listings": 4
+    },
+    {
+      "company": "ServiceNow",
+      "open_listings": 4
+    },
+    {
+      "company": "Vanguard",
+      "open_listings": 4
+    },
+    {
+      "company": "Divergent",
+      "open_listings": 4
+    },
+    {
+      "company": "Google",
+      "open_listings": 3
+    },
+    {
+      "company": "Stripe",
+      "open_listings": 3
+    },
+    {
+      "company": "Generalmatter",
+      "open_listings": 3
+    },
+    {
+      "company": "Land O'Lakes",
+      "open_listings": 2
+    },
+    {
+      "company": "Walmart",
+      "open_listings": 2
+    },
+    {
+      "company": "McKesson",
+      "open_listings": 2
+    },
+    {
+      "company": "Waymo",
+      "open_listings": 2
+    },
+    {
+      "company": "Medtronic",
+      "open_listings": 2
+    },
+    {
+      "company": "Medline Industries",
+      "open_listings": 2
+    },
+    {
+      "company": "Cargill",
+      "open_listings": 2
+    },
+    {
+      "company": "Whirlpool",
+      "open_listings": 2
+    },
+    {
+      "company": "Momentum",
+      "open_listings": 2
+    },
+    {
+      "company": "Figma",
+      "open_listings": 2
+    },
+    {
+      "company": "Affirm",
+      "open_listings": 2
+    },
+    {
+      "company": "Adobe",
+      "open_listings": 2
+    },
+    {
+      "company": "Macy's",
+      "open_listings": 2
+    },
+    {
+      "company": "Rubrik",
+      "open_listings": 2
+    },
+    {
+      "company": "Goldman Sachs",
+      "open_listings": 2
+    },
+    {
+      "company": "Southern California Edison",
+      "open_listings": 2
+    },
+    {
+      "company": "Bitmovin",
+      "open_listings": 2
+    },
+    {
+      "company": "Target",
+      "open_listings": 1
+    },
+    {
+      "company": "Kenvue",
+      "open_listings": 1
+    },
+    {
+      "company": "Boston Scientific",
+      "open_listings": 1
+    },
+    {
+      "company": "Colgate-Palmolive",
+      "open_listings": 1
+    },
+    {
+      "company": "Danone",
+      "open_listings": 1
+    },
+    {
+      "company": "Airbnb",
+      "open_listings": 1
+    },
+    {
+      "company": "Palantir",
+      "open_listings": 1
+    },
+    {
+      "company": "Oscar Health",
+      "open_listings": 1
+    },
+    {
+      "company": "Accenture",
+      "open_listings": 1
+    },
+    {
+      "company": "OC&C Strategy Consultants USA Inc.",
+      "open_listings": 1
+    },
+    {
+      "company": "AlixPartners",
+      "open_listings": 1
+    },
+    {
+      "company": "Bain & Company",
+      "open_listings": 1
+    },
+    {
+      "company": "Koch",
+      "open_listings": 1
+    },
+    {
+      "company": "NewYork-Presbyterian",
+      "open_listings": 1
+    },
+    {
+      "company": "Kemps",
+      "open_listings": 1
+    },
+    {
+      "company": "NewYork-Presbyterian Hospital",
+      "open_listings": 1
+    },
+    {
+      "company": "Sandisk",
+      "open_listings": 1
+    },
+    {
+      "company": "Piper Sandler",
+      "open_listings": 1
+    },
+    {
+      "company": "HarperCollins",
+      "open_listings": 1
+    },
+    {
+      "company": "The Marzetti Company",
+      "open_listings": 1
+    },
+    {
+      "company": "Vertiv",
+      "open_listings": 1
+    },
+    {
+      "company": "Hewlett Packard Enterprise",
+      "open_listings": 1
+    },
+    {
+      "company": "The Campbell's Company",
+      "open_listings": 1
+    },
+    {
+      "company": "Danaher",
+      "open_listings": 1
+    },
+    {
+      "company": "Kraft Heinz",
+      "open_listings": 1
+    },
+    {
+      "company": "GSK",
+      "open_listings": 1
+    },
+    {
+      "company": "Precision Medicine Group",
+      "open_listings": 1
+    },
+    {
+      "company": "Bristol Myers Squibb",
+      "open_listings": 1
+    },
+    {
+      "company": "PwC",
+      "open_listings": 1
+    },
+    {
+      "company": "Dow",
+      "open_listings": 1
+    },
+    {
+      "company": "D. E. Shaw Group",
+      "open_listings": 1
+    },
+    {
+      "company": "Huntington National Bank",
+      "open_listings": 1
+    }
+  ]
+}
