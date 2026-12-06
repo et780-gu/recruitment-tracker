@@ -11,22 +11,26 @@
     },
     {
       "company": "Fanatics Collectibles",
-      "open_listings": 20
+      "open_listings": 17
+    },
+    {
+      "company": "Intuit",
+      "open_listings": 13
     },
     {
       "company": "Lyft",
       "open_listings": 13
     },
     {
-      "company": "GoFundMe",
+      "company": "Capital One",
       "open_listings": 12
     },
     {
-      "company": "Intuit",
+      "company": "Amazon",
       "open_listings": 11
     },
     {
-      "company": "Formlabs",
+      "company": "NVIDIA",
       "open_listings": 11
     },
     {
@@ -34,19 +38,11 @@
       "open_listings": 10
     },
     {
-      "company": "Amazon",
+      "company": "GoFundMe",
       "open_listings": 10
     },
     {
       "company": "Zoox",
-      "open_listings": 9
-    },
-    {
-      "company": "NVIDIA",
-      "open_listings": 9
-    },
-    {
-      "company": "Capital One",
       "open_listings": 9
     },
     {
@@ -55,6 +51,10 @@
     },
     {
       "company": "Pinterest",
+      "open_listings": 8
+    },
+    {
+      "company": "Formlabs",
       "open_listings": 8
     },
     {
@@ -74,6 +74,14 @@
       "open_listings": 7
     },
     {
+      "company": "Amgen",
+      "open_listings": 6
+    },
+    {
+      "company": "Google",
+      "open_listings": 6
+    },
+    {
       "company": "FedEx",
       "open_listings": 6
     },
@@ -82,31 +90,27 @@
       "open_listings": 5
     },
     {
+      "company": "PepsiCo",
+      "open_listings": 5
+    },
+    {
       "company": "UPS",
       "open_listings": 5
     },
     {
-      "company": "PepsiCo",
-      "open_listings": 4
-    },
-    {
-      "company": "Amgen",
-      "open_listings": 4
-    },
-    {
       "company": "Keurig Dr Pepper",
-      "open_listings": 4
-    },
-    {
-      "company": "WSFS Bank",
-      "open_listings": 4
+      "open_listings": 5
     },
     {
       "company": "ServiceNow",
-      "open_listings": 4
+      "open_listings": 5
     },
     {
       "company": "Vanguard",
+      "open_listings": 5
+    },
+    {
+      "company": "WSFS Bank",
       "open_listings": 4
     },
     {
@@ -114,7 +118,11 @@
       "open_listings": 4
     },
     {
-      "company": "Google",
+      "company": "Walmart",
+      "open_listings": 3
+    },
+    {
+      "company": "Waymo",
       "open_listings": 3
     },
     {
@@ -130,15 +138,7 @@
       "open_listings": 2
     },
     {
-      "company": "Walmart",
-      "open_listings": 2
-    },
-    {
       "company": "McKesson",
-      "open_listings": 2
-    },
-    {
-      "company": "Waymo",
       "open_listings": 2
     },
     {
@@ -158,7 +158,7 @@
       "open_listings": 2
     },
     {
-      "company": "Momentum",
+      "company": "Airbnb",
       "open_listings": 2
     },
     {
@@ -178,6 +178,10 @@
       "open_listings": 2
     },
     {
+      "company": "Piper Sandler",
+      "open_listings": 2
+    },
+    {
       "company": "Rubrik",
       "open_listings": 2
     },
@@ -191,6 +195,18 @@
     },
     {
       "company": "Bitmovin",
+      "open_listings": 2
+    },
+    {
+      "company": "Pimcareers",
+      "open_listings": 2
+    },
+    {
+      "company": "C3Ascend",
+      "open_listings": 2
+    },
+    {
+      "company": "Formlabsinternships",
       "open_listings": 2
     },
     {
@@ -214,7 +230,7 @@
       "open_listings": 1
     },
     {
-      "company": "Airbnb",
+      "company": "Momentum",
       "open_listings": 1
     },
     {
@@ -227,10 +243,6 @@
     },
     {
       "company": "Accenture",
-      "open_listings": 1
-    },
-    {
-      "company": "OC&C Strategy Consultants USA Inc.",
       "open_listings": 1
     },
     {
@@ -259,10 +271,6 @@
     },
     {
       "company": "Sandisk",
-      "open_listings": 1
-    },
-    {
-      "company": "Piper Sandler",
       "open_listings": 1
     },
     {
@@ -319,6 +327,14 @@
     },
     {
       "company": "Huntington National Bank",
+      "open_listings": 1
+    },
+    {
+      "company": "Precisionmedicinegroup",
+      "open_listings": 1
+    },
+    {
+      "company": "Precisionaq",
       "open_listings": 1
     }
   ]
