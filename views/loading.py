@@ -12,6 +12,8 @@ from html import escape
 
 import streamlit as st
 
+from views.brand import wave
+
 STAGES = ("Listings", "Your profile", "Ranking", "Alumni", "Your page")
 TIPS = (
     "Tip: save a role to the tracker and its status follows you to every page.",
@@ -24,10 +26,14 @@ SEGMENTS = 24
 DELAY = 0.35  # seconds of work before the overlay shows, so quick runs never flash
 
 
+PIXELS = ("#05163D", "#13306E", "#1A40A0", "#2251FF", "#0B1F4B", "#2251FF", "#1A40A0", "#13306E")  # the deck's wave colours
+
+
 def _html(start, pct, stage, label, detail, wait, tip):
     filled = round(SEGMENTS * pct / 100)
     blocks = "".join(
-        f'<i class="ia-seg {"on" if i < filled else ("next" if i == filled else "")}"></i>' for i in range(SEGMENTS))
+        f'<i class="ia-seg {"on" if i < filled else ("next" if i == filled else "")}"'
+        f'{f" style=background:{PIXELS[i % len(PIXELS)]}" if i < filled else ""}></i>' for i in range(SEGMENTS))
     rows = "".join(
         f'<li class="{"done" if i < stage else ("now" if i == stage else "")}">'
         f'<b>{"✓" if i < stage else ("▸" if i == stage else "·")}</b>{escape(name)}</li>'
@@ -36,39 +42,37 @@ def _html(start, pct, stage, label, detail, wait, tip):
     return f"""
 <style>
 [data-testid="stHeader"]{{display:none!important}}
-.ia-ld{{position:fixed;top:-120px;right:0;bottom:0;left:0;padding-top:120px;z-index:1000002;display:flex;align-items:center;justify-content:center;
-  background:rgba(11,13,18,.94);backdrop-filter:blur(6px);color:#fff;font-family:Inter,system-ui,sans-serif;
-  animation:ia-ld-in .25s ease {wait:.2f}s both}}
+.ia-ld{{position:fixed;top:-120px;right:0;bottom:0;left:0;padding-top:120px;z-index:1000002;background:#FFFFFF;color:#0B0D12;
+  font-family:Inter,system-ui,sans-serif;overflow:hidden;animation:ia-ld-in .25s ease {wait:.2f}s both}}
 @keyframes ia-ld-in{{from{{opacity:0}}to{{opacity:1}}}}
-.ia-ld-card{{width:min(520px,calc(100vw - 40px))}}
-.ia-ld-top{{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}}
-.ia-ld-brand{{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px}}
-.ia-ld-brand span{{width:26px;height:26px;border-radius:7px;background:#2B4CFF;display:flex;align-items:center;justify-content:center}}
-.ia-ld-pct{{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:28px;font-weight:600;letter-spacing:.02em;color:#8FA2FF}}
-.ia-ld-bar{{display:grid;grid-template-columns:repeat({SEGMENTS},1fr);gap:4px;padding:6px;border:1px solid rgba(255,255,255,.16);border-radius:10px;background:rgba(255,255,255,.03)}}
-.ia-seg{{height:18px;border-radius:3px;background:rgba(255,255,255,.07)}}
-.ia-seg.on{{background:linear-gradient(180deg,#8FA2FF,#2B4CFF);box-shadow:0 0 10px rgba(91,118,255,.55)}}
-.ia-seg.next{{animation:ia-ld-charge .8s ease-in-out infinite alternate}}
-@keyframes ia-ld-charge{{from{{background:rgba(143,162,255,.15)}}to{{background:rgba(143,162,255,.55)}}}}
-.ia-ld-label{{margin-top:18px;font-size:17px;font-weight:600;line-height:1.35}}
-.ia-ld-label::after{{content:"";animation:ia-ld-dots 1.2s steps(4) infinite}}
-@keyframes ia-ld-dots{{0%{{content:""}}25%{{content:"."}}50%{{content:".."}}75%{{content:"..."}}}}
-.ia-ld-detail{{margin-top:4px;font-size:13px;line-height:1.4;color:#B7BBC6}}
-.ia-ld-stages{{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 16px;
-  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:#6B7080}}
-.ia-ld .ia-ld-stages li{{margin:0;padding:0;font-size:12px;line-height:1.5;color:#7A7F8E}}
+.ia-ld-wave{{position:absolute;left:-60px;right:-60px;bottom:-2vh;height:52vh;background:url({wave("hero")}) no-repeat center bottom/100% auto;
+  animation:ia-ld-drift 7s ease-in-out infinite alternate;pointer-events:none}}
+@keyframes ia-ld-drift{{from{{transform:translateX(-40px)}}to{{transform:translateX(40px)}}}}
+.ia-ld-card{{position:relative;max-width:1100px;margin:0 auto;padding:9vh 48px 0;box-sizing:border-box}}
+.ia-ld-kicker{{font-size:12px;font-weight:700;letter-spacing:.16em;color:#2251FF;text-transform:uppercase}}
+.ia-ld-label{{margin-top:18px;font-family:'Source Serif 4',Georgia,'Times New Roman',serif;font-size:clamp(30px,4.2vw,52px);font-weight:500;line-height:1.1;color:#0B1F4B;max-width:820px}}
+.ia-ld-detail{{margin-top:12px;font-size:17px;line-height:1.45;color:#4A4E58}}
+.ia-ld-row{{display:flex;align-items:center;gap:20px;margin-top:34px;max-width:720px}}
+.ia-ld-bar{{flex:1;display:grid;grid-template-columns:repeat({SEGMENTS},1fr);gap:3px}}
+.ia-seg{{aspect-ratio:1;border-radius:2px;background:#E6EBF8}}
+.ia-seg.next{{animation:ia-ld-charge .7s steps(2) infinite}}
+@keyframes ia-ld-charge{{from{{background:#E6EBF8}}to{{background:#BECDF5}}}}
+.ia-ld-pct{{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:26px;font-weight:600;color:#2251FF;min-width:72px;text-align:right}}
+.ia-ld-stages{{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px 18px;
+  font-family:'JetBrains Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase}}
+.ia-ld .ia-ld-stages li{{margin:0;padding:0;font-size:12px;line-height:1.5;color:#9AA0AE}}
 .ia-ld-stages li b{{display:inline-block;width:14px;font-weight:600}}
-.ia-ld .ia-ld-stages li.done{{color:#7FD1A8}} .ia-ld .ia-ld-stages li.now{{color:#FFFFFF}}
-.ia-ld-tip{{margin-top:26px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);font-size:13px;line-height:1.45;color:#8B90A0}}
+.ia-ld .ia-ld-stages li.done{{color:#1A40A0}} .ia-ld .ia-ld-stages li.now{{color:#0B0D12}}
+.ia-ld-tip{{margin-top:22px;font-size:14px;line-height:1.45;color:#5B5F6A;max-width:620px}}
+@media (max-width:640px){{ .ia-ld-card{{padding:7vh 22px 0}} .ia-ld-wave{{height:34vh;background-size:180% auto;left:-30px;right:-30px}}
+  .ia-ld-row{{gap:12px}} .ia-ld-pct{{font-size:20px;min-width:52px}} }}
 </style>
 <div class="ia-ld" role="status" aria-live="polite" aria-label="Loading: {escape(label)}, {pct} percent">
+ <div class="ia-ld-wave" aria-hidden="true"></div>
  <div class="ia-ld-card">
-  <div class="ia-ld-top">
-   <div class="ia-ld-brand"><span><svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8"><path d="M2 4h12M2 8h8M2 12h5"/></svg></span>Internship Assistant</div>
-   <div class="ia-ld-pct">{pct}%</div>
-  </div>
-  <div class="ia-ld-bar">{blocks}</div>
+  <div class="ia-ld-kicker">Internship Assistant &nbsp;|&nbsp; Getting your week ready</div>
   <div class="ia-ld-label">{escape(label)}</div>{detail_html}
+  <div class="ia-ld-row"><div class="ia-ld-bar">{blocks}</div><div class="ia-ld-pct">{pct}%</div></div>
   <ul class="ia-ld-stages">{rows}</ul>
   <div class="ia-ld-tip">{escape(tip)}</div>
  </div>

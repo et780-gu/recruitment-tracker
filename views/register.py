@@ -6,6 +6,7 @@ import streamlit as st
 from storage import create_user, get_profile, new_session, save_profile, student_id, verify_user
 from views.context import ctx, go, sign_in
 from views.onboarding import next_step
+from views.brand import wave
 
 PROGRAMS = ["MBA", "MS Finance", "MS Business Analytics", "Other master's"]
 GRADS = ["May 2027", "Dec 2027", "May 2028"]
@@ -105,12 +106,20 @@ def finish(uid):
     return token
 
 
+def wave_css():
+    """The presentation wave along the bottom of the dark left panel."""
+    return (f"<style>.st-key-rg-left {{ background-image: url({wave('hero')}), linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),"
+            " linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px) !important;"
+            " background-size: 100% auto, 64px 64px, 64px 64px !important; background-position: 0 68%, 0 0, 0 0 !important;"
+            " background-repeat: no-repeat, repeat, repeat !important; }}</style>")
+
+
 def render():
     c = ctx()
     pages = st.session_state["pages"]
     if c.uid:  # already signed in: carry on where they left off
         go("dashboard" if (c.profile or {}).get("onboarded") else next_step(c.profile))
-    st.markdown(CSS, unsafe_allow_html=True)
+    st.markdown(CSS + wave_css(), unsafe_allow_html=True)
 
     with st.container(key="rg"):
         left, right = st.columns([1, 1.08], gap=None)
@@ -159,7 +168,7 @@ def render_signin():
     pages = st.session_state["pages"]
     if c.uid:
         go("dashboard" if (c.profile or {}).get("onboarded") else next_step(c.profile))
-    st.markdown(CSS, unsafe_allow_html=True)
+    st.markdown(CSS + wave_css(), unsafe_allow_html=True)
     with st.container(key="rg"):
         left, right = st.columns([1, 1.08], gap=None)
         with left, st.container(key="rg-left"):

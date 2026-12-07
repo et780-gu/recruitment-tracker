@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 from services.employer_names import display_employer
 from services.presentation import _logo_data
 from views import ui
+from views.brand import wave
 from views.context import ctx
 from views.shared import logo_html
 
@@ -61,7 +62,7 @@ def page_html(c):
         start = {"page": "register", "label": "Get started"}
     return ui.render("landing", start=start, signedOut=not c.uid, week=WEEK, goals=GOALS, employerRow=row + row,
                      listings=len(c.jobs), employers=len(named), refreshed=refreshed(c.published_at), pills=PILLS,
-                     planRows=PLAN, reasons=REASONS, stages=STAGES, trust=TRUST,
+                     planRows=PLAN, reasons=REASONS, stages=STAGES, trust=TRUST, waveHero=wave("hero"),
                      footnote="Public job postings; alumni details for signed-in users only." if c.alumni_real else "Public job postings; fictional alumni.")
 
 
