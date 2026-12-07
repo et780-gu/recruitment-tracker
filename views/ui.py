@@ -323,7 +323,8 @@ _screen = st.components.v2.component("internship_assistant_screen", js=JS, css=B
 
 PAGE_CSS = """
 <style>
-[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"] { display: none !important; }
+[data-testid="stHeader"], [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"] { display: none !important; }
+[data-stale="true"] { opacity: 1 !important; transition: none !important; }
 .block-container { max-width: none !important; padding: 0 !important; }
 [data-testid="stElementContainer"]:has(> div > [data-testid="stMarkdownContainer"] > style) { display: none; }
 .block-container [data-testid="stVerticalBlock"] { gap: 0 !important; }
