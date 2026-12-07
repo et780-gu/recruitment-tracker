@@ -9,7 +9,7 @@ a{color:inherit}a:hover{color:#2B4CFF}
 .up{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
 .up2{animation:up .8s .15s cubic-bezier(.2,.7,.2,1) both}
 @media (prefers-reduced-motion:reduce){.mq,.up,.up2{animation:none}}
-@media (max-width:640px){.nav-text{display:none}header>div{padding:0 20px!important;gap:12px!important;flex-wrap:nowrap!important}}
+@media (max-width:640px){.nav-text{display:none}header>div{padding:0 16px!important;min-height:56px!important;gap:12px!important;flex-wrap:nowrap!important}header a:first-child{gap:8px!important}header a:first-child>span:first-child{width:26px!important;height:26px!important}header nav{gap:12px!important;flex-wrap:nowrap!important}.wordmark{font-size:14px!important}.wordmark,.nav-signin,.nav-start{white-space:nowrap}.nav-signin{display:inline!important;font-size:14px;color:#FFFFFF!important}.nav-start{padding:8px 12px!important;font-size:14px}}@media (max-width:360px){.wordmark{display:none}}
 </style>
 <div style="font-family: Inter, system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 100vh">
 
@@ -17,13 +17,13 @@ a{color:inherit}a:hover{color:#2B4CFF}
 <div style="max-width: 1280px; margin: 0 auto; padding: 0 32px; min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
 <a href="#top" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #FFFFFF">
 <span style="width: 30px; height: 30px; border-radius: 8px; background: #2B4CFF; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h5"></path></svg></span>
-<span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: -0.01em">Internship Assistant</span>
+<span class="wordmark" style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 17px; letter-spacing: -0.01em">Internship Assistant</span>
 </a>
 <nav aria-label="Primary" style="display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-size: 14px; color: #C9CCD4">
 <a class="nav-text" href="#how" style="text-decoration: none">How it works</a>
 <a class="nav-text" href="#" data-act="nav" data-arg="today" style="text-decoration: none">Today's list</a>
-<sc-if value="{{signedOut}}"><a class="nav-text" href="#" data-act="nav" data-arg="signin" style="text-decoration: none">Sign in</a></sc-if>
-<a href="#" data-act="nav" data-arg="{{start.page}}" style="text-decoration: none; color: #0B0D12; background: #FFFFFF; padding: 11px 18px; border-radius: 999px; font-weight: 600">{{start.label}}</a>
+<sc-if value="{{signedOut}}"><a class="nav-signin" href="#" data-act="nav" data-arg="signin" style="text-decoration: none">Sign in</a></sc-if>
+<a class="nav-start" href="#" data-act="nav" data-arg="{{start.page}}" style="text-decoration: none; color: #0B0D12; background: #FFFFFF; padding: 11px 18px; border-radius: 999px; font-weight: 600">{{start.label}}</a>
 </nav>
 </div>
 </header>
