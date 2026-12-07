@@ -31,7 +31,11 @@ DOMAINS = {
     "corporate.dow.com": "Dow", "www.deshaw.com": "D. E. Shaw Group",
     "www.edisoncareers.com": "Southern California Edison",
 }
-TENANTS = {"momentumcompany3":"Momentum","gofundme":"GoFundMe","zoox":"Zoox","fanaticscollectibles":"Fanatics Collectibles"}
+TENANTS = {"momentumcompany3":"Momentum","gofundme":"GoFundMe","zoox":"Zoox","fanaticscollectibles":"Fanatics Collectibles",
+           "pimcareers":"PIMCO","formlabsinternships":"Formlabs","precisionmedicinegroup":"Precision Medicine Group",
+           "precisionaq":"Precision AQ","generalmatter":"General Matter","c3ascend":"C3 Ascend"}
+# One name per employer, so its logo, alumni and counts line up.
+ALIASES = {"NewYork-Presbyterian Hospital": "NewYork-Presbyterian"}
 KNOWN_NAMES = set(DOMAINS.values()) | set(TENANTS.values()) | {
     "Google","Macy's","Vertiv","Capital One","Medline Industries","OC&C Strategy Consultants USA Inc.",
     "Guardian","NewYork-Presbyterian","NewYork-Presbyterian Hospital","Kemps","Sandisk","PwC",
@@ -46,6 +50,11 @@ def pretty_slug(slug):
 
 
 def display_employer(job):
+    name = _display_employer(job)
+    return ALIASES.get(name, name)
+
+
+def _display_employer(job):
     raw = str(job.get("company") or "").strip()
     host = (urlsplit(job.get("url") or "").hostname or "").lower()
     if host in DOMAINS:
