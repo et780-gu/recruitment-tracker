@@ -16,6 +16,11 @@ class LoadingScreenTests(unittest.TestCase):
             self.assertIn(name, html)
         self.assertEqual(html.count('class="done"'), 2)
 
+    def test_later_steps_continue_the_fade(self):
+        from views.loading import _html
+        html = _html(40, 72, 3, "Finding alumni", "", -1.5, "Tip")
+        self.assertIn("animation:ia-ld-in .25s ease -1.50s both", html)  # already visible: no restart from transparent
+
 
 if __name__ == "__main__":
     unittest.main()
