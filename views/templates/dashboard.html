@@ -44,7 +44,7 @@ a{color:#2B4CFF}a:hover{color:#1A34C8}
 <span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; border: 1px solid #E3E1DB; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 18px; overflow: hidden; background: #FFFFFF">{{!j.logo}}</span>
 <span style="flex: 1 1 260px; min-width: 0"><span style="display: block; font-weight: 600; font-size: 15px">{{j.title}}</span><span style="display: block; font-size: 13px; color: #4A4E58; margin-top: 2px">{{j.company}} · {{j.loc}}</span>
 <span style="display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap"><span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: {{j.fitbg}}; color: {{j.fitfg}}; font-weight: 500">{{j.fit}}</span><span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #F1EFEA; color: #4A4E58">{{j.sponsor}}</span><sc-if value="{{j.alumni}}"><span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #F1EFEA; color: #4A4E58">{{j.alumni}}</span></sc-if></span></span>
-<span style="display: flex; gap: 8px"><a href="#" data-act="tailor" data-arg="{{j.id}}" style="font-size: 13px; text-decoration: none; padding: 9px 12px; border-radius: 9px; border: 1px solid #D6D4CD; color: #0B0D12">Tailor résumé</a><a href="#" data-act="save" data-arg="{{j.id}}" style="font-size: 13px; text-decoration: none; padding: 9px 12px; border-radius: 9px; background: {{j.savebg}}; color: {{j.savefg}}">{{j.saveLabel}}</a></span>
+<span style="display: flex; gap: 8px"><a href="#" data-act="tailor" data-arg="{{j.id}}" style="font-size: 13px; text-decoration: none; padding: 9px 12px; border-radius: 9px; border: 1px solid #D6D4CD; color: #0B0D12">Tailor resume</a><a href="#" data-act="save" data-arg="{{j.id}}" style="font-size: 13px; text-decoration: none; padding: 9px 12px; border-radius: 9px; background: {{j.savebg}}; color: {{j.savefg}}">{{j.saveLabel}}</a></span>
 </div>
 </sc-for>
 </section>
@@ -77,11 +77,11 @@ a{color:#2B4CFF}a:hover{color:#1A34C8}
 </div>
 </section>
 
-<section aria-label="Résumé polisher" style="background: #0B0D12; color: #FFFFFF; border-radius: 18px; padding: 22px">
-<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">Résumé polisher</h2><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8FA2FF">{{polish.due}}</span></div>
+<section aria-label="Resume polisher" style="background: #0B0D12; color: #FFFFFF; border-radius: 18px; padding: 22px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">Resume polisher</h2><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #8FA2FF">{{polish.due}}</span></div>
 <p style="margin: 10px 0 16px; font-size: 14px; line-height: 1.55; color: #B7BBC6">{{polish.lead}} <b style="color: #FFFFFF">{{polish.role}}</b>.</p>
 <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px; margin-bottom: 18px">
-<div style="display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.06)"><span>Base résumé</span><span style="color: #B7BBC6">{{polish.updated}}</span></div>
+<div style="display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.06)"><span>Base resume</span><span style="color: #B7BBC6">{{polish.updated}}</span></div>
 <div style="display: flex; justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,0.06)"><span>Tailored versions</span><span style="color: #B7BBC6">{{polish.versions}}</span></div>
 </div>
 <a href="#" data-act="polish" data-arg="{{polish.job}}" style="display: flex; justify-content: center; align-items: center; height: 46px; border-radius: 10px; background: #2B4CFF; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 14px">Open the polisher</a>
