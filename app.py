@@ -9,6 +9,7 @@ import streamlit as st
 from services.presentation import apply_style
 from views import (dashboard, discover, jobs, landing, onboarding, people, register, resume, settings, tracker)
 from views.context import SIGNED_IN, build, go
+from views.loading import Loader
 
 st.set_page_config(page_title="Internship Assistant", page_icon="🎓", layout="wide")
 apply_style()
@@ -39,9 +40,12 @@ if "_nav" in st.session_state:  # a click handler asked for another page
 if st.session_state.get("_open_page") in PAGES:  # deep link used by tests
     go(st.session_state.pop("_open_page"))
 
-c = build()
+loader = Loader()  # appears only if this run takes more than a moment
+c = build(progress=loader.step)
 if name in SIGNED_IN and not c.uid:
     go("signin")
 if name in SIGNED_IN - {"upload", "goals", "plan", "settings"} and not (c.profile or {}).get("onboarded"):
     go(onboarding.next_step(c.profile))
+loader.step(90, 4, "Drawing your page")
 current.run()
+loader.done()
