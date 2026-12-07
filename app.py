@@ -4,7 +4,28 @@ Screens live in views/. The landing page is first, then Register. Today's list (
 Everything else belongs to a signed-in student: onboarding (resume, goals, plan), then Dashboard, Jobs,
 People, Resume, Tracker and Settings.
 """
+import os
+import sys
+from pathlib import Path
+
 import streamlit as st
+
+# Streamlit re-reads this file on every run but keeps imported modules in memory. After a merge, a
+# hosted app could run the new app.py against old copies of views/ and services/ (a TypeError on
+# every page). When any project file has changed since the modules were loaded, drop them so the
+# imports below load the current code together.
+_ROOT = Path(__file__).resolve().parent
+_stamp = max(f.stat().st_mtime for d in ("views", "services") for f in (_ROOT / d).rglob("*") if f.is_file())
+_stamp = max(_stamp, *(f.stat().st_mtime for f in _ROOT.glob("*.py")))
+# Also on the first run of a server process; skipped under Streamlit's test runner, where tests hold
+# references to these modules on purpose.
+if getattr(st, "_ia_code_stamp", None) != _stamp and "streamlit.testing.v1" not in sys.modules:
+    for _name, _module in list(sys.modules.items()):
+        # __path__ covers packages without an __init__.py (views/ and services/ are namespace packages).
+        _places = [getattr(_module, "__file__", None) or ""] + list(getattr(_module, "__path__", None) or [])
+        if any(_p and os.path.realpath(_p).startswith(str(_ROOT) + os.sep) for _p in _places) and _name != "__main__":
+            del sys.modules[_name]
+st._ia_code_stamp = _stamp
 
 from services.presentation import apply_style
 from views import (dashboard, discover, jobs, landing, onboarding, people, register, resume, settings, tracker)
