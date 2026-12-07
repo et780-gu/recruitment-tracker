@@ -1,6 +1,6 @@
-"""Suggestion cards for the résumé polisher, built on services.resume_polish.
+"""Suggestion cards for the resume polisher, built on services.resume_polish.
 
-Every suggestion only reorders or rewords text already in the résumé. The one exception is a
+Every suggestion only reorders or rewords text already in the resume. The one exception is a
 placeholder for a number, which the student must fill in before it means anything.
 """
 import re
@@ -69,7 +69,7 @@ def apply(resume_text, cards, accepted):
 
 
 def themes(resume_text, job_description):
-    """Skills the posting names, those already in the résumé first."""
+    """Skills the posting names, those already in the resume first."""
     posting, matched = compare_skills(skills_in(resume_text or ""), job_description or "")
     ordered = sorted(matched) + sorted(posting - matched)
     return [(term[0].upper() + term[1:] if len(term) > 3 else term.upper(), term in matched) for term in ordered][:8]

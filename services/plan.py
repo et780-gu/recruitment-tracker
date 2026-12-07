@@ -2,7 +2,7 @@
 
 Pure functions with no Streamlit dependency, so they can be unit tested.
 Ranking reuses the existing evidence: career categories (services.mba_search),
-résumé skill overlap (services.resume_match) and stated work authorization
+resume skill overlap (services.resume_match) and stated work authorization
 (services.job_filters). Nothing here invents posting facts.
 """
 from datetime import date, timedelta
@@ -89,7 +89,7 @@ def week_key(today=None):
 
 
 def time_needed(goals):
-    """Rough minutes per week: 45 per chat, 6 per role reviewed, 45 for one tailored résumé."""
+    """Rough minutes per week: 45 per chat, 6 per role reviewed, 45 for one tailored resume."""
     return goals["chats"] * 45 + goals["roles"] * 6 + 45
 
 
@@ -105,7 +105,7 @@ def weekly_plan(goals, top_role=None, contact_names=()):
     return [
         {"id": "mon", "day": "Mon", "title": f"Send {chats} LinkedIn note{'s' if chats != 1 else ''}", "detail": names, "minutes": 5 * max(chats, 1), "page": "people"},
         {"id": "tue", "day": "Tue", "title": f"Review {first} new roles", "detail": "Save the ones worth applying to", "minutes": 30, "page": "jobs"},
-        {"id": "wed", "day": "Wed", "title": "Tailor your résumé", "detail": top_role or "Pick a saved role", "minutes": 45, "page": "resume"},
+        {"id": "wed", "day": "Wed", "title": "Tailor your resume", "detail": top_role or "Pick a saved role", "minutes": 45, "page": "resume"},
         {"id": "thu", "day": "Thu", "title": "Book chats with anyone who replied", "detail": "A follow-up note is ready for anyone who hasn't", "minutes": 10, "page": "people"},
         {"id": "fri", "day": "Fri", "title": f"Review {goals['roles'] - first} more roles and apply to your top 2", "detail": "Track each application as you go", "minutes": 60, "page": "tracker"},
     ]
@@ -158,7 +158,7 @@ def score(job, entry, goals, resume_skills=None):
         if posting:
             share = len(matched) / len(posting)
             points += 2 if share >= 0.5 else 1 if matched else 0
-            reasons.append((bool(matched), f"Your résumé shows {len(matched)} of {len(posting)} skills the posting names"))
+            reasons.append((bool(matched), f"Your resume shows {len(matched)} of {len(posting)} skills the posting names"))
     industries = industry_match(job, goals.get("industries", []))
     if industries:
         points += 1
