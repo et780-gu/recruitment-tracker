@@ -1,4 +1,4 @@
-"""Onboarding (journey screens 2 to 4): base résumé, goals, first weekly plan."""
+"""Onboarding (journey screens 2 to 4): base resume, goals, first weekly plan."""
 import base64
 from datetime import date, timedelta
 from pathlib import PurePath
@@ -118,7 +118,7 @@ def handle_upload(c, event):
         if c.resume:
             ui.nav("goals")
         else:
-            st.session_state["upload_error"] = "Upload your résumé, or use the sample, to continue."
+            st.session_state["upload_error"] = "Upload your resume, or use the sample, to continue."
     elif act == "save_exit":
         ui.nav("landing")
     elif act == "nav":

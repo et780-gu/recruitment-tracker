@@ -1,6 +1,6 @@
-"""Read a base résumé into education, experience and skills so the student can check what was found.
+"""Read a base resume into education, experience and skills so the student can check what was found.
 
-Rule-based and conservative: it only copies text that is already in the résumé. Anything it cannot read
+Rule-based and conservative: it only copies text that is already in the resume. Anything it cannot read
 cleanly, such as a missing end date, is flagged for the student to fix rather than guessed.
 """
 import re
@@ -15,7 +15,7 @@ HEADINGS = {
 MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*\.?"
 POINT = rf"(?:{MONTH}\s+)?(?:19|20)\d{{2}}"
 WHEN = re.compile(rf"(?P<when>{POINT}(?:\s*[–—-]\s*(?P<end>{POINT}|present|now|current|\?)?)?)\s*$", re.I)
-BULLET = re.compile(r"^\s*[-*•▪◦‣]\s+(.+)$")
+BULLET = re.compile(r"^\s*[-*•▪◦‣●○■□➢►▸➤✓§\uf0b7\uf0a7\uf076\uf0d8\uf0fc]\s*(.+)$")
 SPLIT = re.compile(r"\s+[·|•]\s+|\s+[–—-]\s+(?=[A-Z])|,\s+(?=[A-Z])")
 
 

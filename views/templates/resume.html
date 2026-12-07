@@ -19,23 +19,26 @@ a{color:#2B4CFF}a:hover{color:#1A34C8}
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<section id="preview" aria-label="Résumé preview" style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 6px; box-shadow: 0 12px 40px rgba(11,13,18,0.08); padding: 48px 56px; box-sizing: border-box; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; line-height: 1.5">
-<div style="text-align: center; border-bottom: 1px solid #0B0D12; padding-bottom: 14px">
-<div style="font-size: 26px; font-weight: 600; letter-spacing: 0.02em">{{name}}</div>
-<sc-if value="{{contact}}"><div style="font-size: 13px; color: #3A3E48; margin-top: 4px">{{contact}}</div></sc-if>
+<section id="preview" class="paper" aria-label="Resume preview" style="flex: 3 1 560px; min-width: 0; max-width: 816px; min-height: 1056px; background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 4px; box-shadow: 0 12px 40px rgba(11,13,18,0.08); padding: 56px 60px; box-sizing: border-box; font-family: 'Source Serif 4', Georgia, serif; font-size: 13.5px; line-height: 1.45; color: #0B0D12">
+<style>
+.paper .p-head{font-family:Inter,sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;margin:18px 0 6px;padding-bottom:3px;border-bottom:1px solid #D6D4CD}
+.paper .p-entry{display:flex;justify-content:space-between;gap:12px;margin-top:8px;padding:1px 4px;border-radius:4px}
+.paper .p-entry span:last-child{white-space:nowrap;color:#3A3E48}
+.paper .p-bullet{display:flex;gap:8px;margin-top:2px;padding:1px 4px;border-radius:4px}
+.paper .p-text{margin-top:3px;padding:1px 4px;border-radius:4px}
+@media (max-width: 760px){ .paper{padding:28px 22px!important;min-height:0!important;font-size:13px!important} }
+@media print{ .paper{border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;max-width:none!important} .paper div{background:transparent!important} }
+</style>
+<div style="text-align: center; padding-bottom: 10px">
+<div style="font-size: 24px; font-weight: 600; letter-spacing: 0.03em">{{name}}</div>
+<sc-if value="{{contact}}"><div style="font-size: 12.5px; color: #3A3E48; margin-top: 4px">{{contact}}</div></sc-if>
 </div>
-<sc-if value="{{edu}}"><div style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; margin: 22px 0 8px">EDUCATION</div></sc-if>
-<sc-for list="{{edu}}" as="e" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 12px"><span><b>{{e.org}}</b>{{e.title}}</span><span style="white-space: nowrap">{{e.dates}}</span></div></sc-for>
-<sc-if value="{{exp}}"><div style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; margin: 22px 0 8px">EXPERIENCE</div></sc-if>
-<sc-for list="{{exp}}" as="e" hint-placeholder-count="3">
-<div style="margin-bottom: 14px; padding: 6px 8px; margin-left: -8px; margin-right: -8px; border-radius: 6px; background: {{e.bg}}">
-<div style="display: flex; justify-content: space-between; gap: 12px"><span><b>{{e.org}}</b>{{e.title}}</span><span style="white-space: nowrap">{{e.dates}}</span></div>
-<sc-for list="{{e.bullets}}" as="b" hint-placeholder-count="1"><div style="display: flex; gap: 8px; margin-top: 3px; padding: 2px 4px; border-radius: 4px; background: {{b.bg}}"><span>•</span><span>{{b.text}}</span></div></sc-for>
-</div>
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+<sc-if value="{{r.isHeading}}"><div class="p-head">{{r.text}}</div></sc-if>
+<sc-if value="{{r.isEntry}}"><div class="p-entry" style="background: {{r.bg}}"><span><b>{{r.text}}</b></span><span>{{r.right}}</span></div></sc-if>
+<sc-if value="{{r.isBullet}}"><div class="p-bullet" style="background: {{r.bg}}"><span>•</span><span>{{r.text}}</span></div></sc-if>
+<sc-if value="{{r.isText}}"><div class="p-text" style="background: {{r.bg}}">{{r.text}}</div></sc-if>
 </sc-for>
-<sc-if value="{{skills}}"><div style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; margin: 22px 0 8px">SKILLS</div>
-<div style="padding: 2px 4px; border-radius: 4px; background: {{skillsBg}}">{{skills}}</div></sc-if>
-<sc-for list="{{raw}}" as="r" hint-placeholder-count="3"><div style="display: flex; gap: 8px; margin-top: 3px; padding: 2px 4px; border-radius: 4px; background: {{r.bg}}">{{r.text}}</div></sc-for>
 <sc-if value="{{missing}}"><div style="font-family: Inter, sans-serif; text-align: center; padding: 40px 0; color: #4A4E58">{{missing}} <a href="#" data-act="nav" data-arg="{{missingPage}}">{{missingLink}}</a></div></sc-if>
 </section>
 
@@ -49,7 +52,7 @@ a{color:#2B4CFF}a:hover{color:#1A34C8}
 </div>
 <div style="display: flex; gap: 10px; padding: 14px 16px; border-radius: 14px; background: #F3F5FF; border: 1px solid #C9D3FF; font-size: 13px; line-height: 1.5; color: #1A34C8">
 <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#1A34C8" stroke-width="1.6" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><circle cx="9" cy="9" r="7"></circle><path d="M9 8v5M9 5.5v.5"></path></svg>
-<span>Suggestions only reword or reorder what is already in your résumé. Anything new, like a number, needs your input before it goes in.</span>
+<span>Suggestions only reword or reorder what is already in your resume. Anything new, like a number, needs your input before it goes in.</span>
 </div>
 <sc-if value="{{noSugs}}"><div style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 16px; padding: 18px 20px; font-size: 14px; line-height: 1.55; color: #4A4E58">{{noSugs}}</div></sc-if>
 <sc-for list="{{sugs}}" as="s" hint-placeholder-count="4">

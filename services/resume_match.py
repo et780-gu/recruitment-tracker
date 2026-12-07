@@ -1,4 +1,4 @@
-"""Extract sample résumé text and measure explicit skill overlap."""
+"""Extract sample resume text and measure explicit skill overlap."""
 from io import BytesIO
 from pathlib import PurePath
 import re
@@ -55,6 +55,6 @@ def skills_in(text):
 
 
 def compare_skills(resume_skills, description):
-    """Return detected posting skills and their intersection with the résumé."""
+    """Return detected posting skills and their intersection with the resume."""
     posting_skills = skills_in(description)
     return posting_skills, resume_skills & posting_skills

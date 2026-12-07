@@ -5,6 +5,7 @@ from zoneinfo import ZoneInfo
 
 import streamlit as st
 
+from services.description import clean_title
 from services.employer_names import display_employer
 from services.plan import MESSAGE_KIND, NEXT_ACTION, STAGES, message, weekly_plan
 from services.tailor import suggestions
@@ -61,7 +62,7 @@ def render():
     pct = lambda a, b: f"{min(100, round(100 * a / b)) if b else 0}%"
     goals = [{"label": "Coffee chats booked", "value": f"{booked} / {c.goals['chats']}", "pct": pct(booked, c.goals["chats"])},
              {"label": "Roles reviewed", "value": f"{reviewed} / {c.goals['roles']}", "pct": pct(reviewed, c.goals["roles"])},
-             {"label": "Résumés tailored", "value": f"{min(tailored, 1)} / 1", "pct": pct(min(tailored, 1), 1)}]
+             {"label": "Resumes tailored", "value": f"{min(tailored, 1)} / 1", "pct": pct(min(tailored, 1), 1)}]
 
     task_rows = []
     for i, t in enumerate(tasks):
@@ -82,7 +83,7 @@ def render():
         company = display_employer(job)
         bg, fg = FIT_COLORS[label]
         saved = job["id"] in c.saved
-        jobs.append(dict(id=job["id"], logo=logo_html(company), title=job["title"],
+        jobs.append(dict(id=job["id"], logo=logo_html(company), title=clean_title(job["title"], company),
                          company="Employer not listed" if company == "Not stated" else company,
                          loc=job.get("location") or "Not stated", fit=label, fitbg=bg, fitfg=fg,
                          sponsor="Sponsorship: " + (job.get("sponsorship") or "Not stated"), alumni=alumni_label(c, company),
@@ -106,8 +107,8 @@ def render():
     cards = suggestions(resume.get("text", ""), target.get("description", "")) if target and resume else []
     wed_done = "wed" in done
     polish = {"due": "DONE" if wed_done else ("DUE TODAY" if today.weekday() == 2 else "DUE WEDNESDAY"),
-              "lead": (f"{len(cards)} suggestion{'s are' if len(cards) != 1 else ' is'} ready to tailor your base résumé for" if resume
-                       else "Upload your base résumé to get suggestions for"),
+              "lead": (f"{len(cards)} suggestion{'s are' if len(cards) != 1 else ' is'} ready to tailor your base resume for" if resume
+                       else "Upload your base resume to get suggestions for"),
               "role": target["title"] if target else "your top role", "job": target["id"] if target else "",
               "updated": "Updated " + resume["uploaded"] if resume.get("uploaded") else "Not uploaded yet",
               "versions": f"{tailored} saved" if tailored else "None yet"}

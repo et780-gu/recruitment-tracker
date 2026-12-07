@@ -82,8 +82,11 @@ def _alumni():
     return alumni_source.load(secrets)
 
 
-def build():
-    """Collect everything a page needs for this run and store it in session state."""
+def build(progress=None):
+    """Collect everything a page needs for this run and store it in session state.
+    progress(pct, stage, label, detail) is called as each stage starts (see views/loading.py)."""
+    progress = progress or (lambda *a, **k: None)
+    progress(6, 0, "Opening today's listings")
     uid = current_user()
     student = student_id(uid) if uid else None
     version = inventory_version()
@@ -93,18 +96,23 @@ def build():
         logger.exception("Unable to load published inventory")
         published, published_at, jobs, metadata = [], None, [], {}
 
+    progress(28, 1, "Reading your profile" if student else "Getting the list ready",
+             f"{len(jobs)} open listings loaded")
     profile = (get_profile(student) if student else None) or {}
     goals = goals_of(profile)
     resume = profile.get("resume") or {}
     active_skills = set(resume.get("skills") or []) if resume else None
 
-    # Ranking depends on goals and the résumé; cache it per student for this session.
+    # Ranking depends on goals and the resume; cache it per student for this session.
     key = json.dumps([version, student, goals, sorted(active_skills) if active_skills is not None else None], sort_keys=True)
     cache = st.session_state.setdefault("_ranked", {})
     if cache.get(student, (None,))[0] != key:
+        progress(40, 2, "Ranking roles against your goals" if student else "Sorting roles",
+                 f"Scoring {len(jobs)} listings" + (" on your resume and targets" if student else ""))
         cache[student] = (key, rank(jobs, metadata, goals, active_skills))
     ranked = cache[student][1]
 
+    progress(72, 3, "Finding alumni at these employers")
     alumni, alumni_kind = _alumni()
     alumni_by_employer = {}
     for person in alumni:

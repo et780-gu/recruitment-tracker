@@ -1,8 +1,9 @@
-"""Application tracker (journey screen 9): every saved role, its status, résumé version and next step."""
+"""Application tracker (journey screen 9): every saved role, its status, resume version and next step."""
 from datetime import date, timedelta
 
 import streamlit as st
 
+from services.description import clean_title
 from services.employer_names import display_employer
 from services.job_filters import UNKNOWN
 from storage import remove_application, save_profile, save_status
@@ -44,11 +45,11 @@ def render():
         nxt = {"Saved": f"Apply by {friday(c.week)} (your plan)", "Applied": "Check the posting for updates in two weeks",
                "Interviewing": "Prepare with an alum on People", "Offer": "Review the offer and deadline", "Closed": "Closed"}[tab]
         bg, fg = COLORS[tab]
-        rows.append(dict(id=job_id, logo=logo_html(company, 22), title=job["title"],
+        rows.append(dict(id=job_id, logo=logo_html(company, 22), title=clean_title(job["title"], company),
                          company=f'{"Employer not listed" if company == "Not stated" else company} · {job.get("location") or UNKNOWN}',
                          url=job.get("url") or "", tab=tab, stbg=bg, stfg=fg,
                          options=[{"value": o, "label": LABEL.get(o, o), "selected": o == status} for o in STATUS_OPTIONS],
-                         resume=(f'Tailored · {len(version["accepted"])} of {version["total"]} edits' if version else ("Base résumé" if c.resume else "—")),
+                         resume=(f'Tailored · {len(version["accepted"])} of {version["total"]} edits' if version else ("Base resume" if c.resume else "—")),
                          applied=applied, next=nxt, deadline=due, dlbg="#F1EFEA" if due == UNKNOWN else "#DCE3FF",
                          dlfg="#4A4E58" if due == UNKNOWN else "#1A34C8"))
     labels = ["All", "Saved", "Applied", "Interviewing", "Offer", "Closed"]
@@ -70,11 +71,11 @@ def render():
     target = polish_target(c)
     version = tailored.get(target["id"]) if target else None
     if target and version:
-        plan_note, cta = f"Apply to your top 2 saved roles by Friday. Your tailored résumé for {display_employer(target)} has {len(version['accepted'])} of {version['total']} edits.", "Open the polisher"
+        plan_note, cta = f"Apply to your top 2 saved roles by Friday. Your tailored resume for {display_employer(target)} has {len(version['accepted'])} of {version['total']} edits.", "Open the polisher"
     elif target:
-        plan_note, cta = f"Apply to your top 2 saved roles by Friday. Tailor your résumé for {target['title']} first.", "Start tailoring"
+        plan_note, cta = f"Apply to your top 2 saved roles by Friday. Tailor your resume for {target['title']} first.", "Start tailoring"
     else:
-        plan_note, cta = "Save two roles you want to apply to this week, then tailor your résumé for the first one.", "Start tailoring"
+        plan_note, cta = "Save two roles you want to apply to this week, then tailor your resume for the first one.", "Start tailoring"
     html = ui.render("tracker", header=app_header(c, "tracker"), tabs=tabs, rows=shown, empty=empty, reminder=reminder,
                      planNote=plan_note, planCta=cta)
     ui.screen(html, key="tracker", on_event=lambda e: handle(c, e))

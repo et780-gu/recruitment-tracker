@@ -1,10 +1,10 @@
-"""Tailor résumé wording and emphasis using only existing résumé evidence."""
+"""Tailor resume wording and emphasis using only existing resume evidence."""
 from dataclasses import dataclass
 import re
 
 from services.resume_match import compare_skills, skills_in
 
-BULLET = re.compile(r"^\s*(?:[-*•▪◦‣]\s+)(.+)$")
+BULLET = re.compile(r"^\s*(?:[-*•▪◦‣●○■□➢►▸➤✓§\uf0b7\uf0a7\uf076\uf0d8\uf0fc]\s*)(.+)$")
 FIRST_PERSON_ACTION = re.compile(
     r"^I (analyzed|built|conducted|created|developed|designed|led|managed|prepared|"
     r"presented|researched|supported|used|worked)\b", re.I,
@@ -47,7 +47,7 @@ def polish_resume(resume_text, job_description):
                 edits.append(Edit(
                     "\n".join(original), "\n".join(ranked),
                     "Moved bullets that already demonstrate posting skills higher within this "
-                    f"list: {', '.join(terms)}. The bullets stay in the same résumé section.",
+                    f"list: {', '.join(terms)}. The bullets stay in the same resume section.",
                 ))
                 lines[start:index] = ranked
 

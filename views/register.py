@@ -12,7 +12,7 @@ GRADS = ["May 2027", "Dec 2027", "May 2028"]
 GOALS = {"internship": "Summer internship", "fulltime": "Full-time role"}
 GOAL_NOTES = {"internship": "Summer 2027", "fulltime": "Coming soon"}
 OPEN_GOALS = {"internship"}  # full-time recruiting is shown but not selectable yet
-STEPS = ["Create your account", "Upload your base résumé", "Set your goals and targets", "Get your first weekly plan"]
+STEPS = ["Create your account", "Upload your base resume", "Set your goals and targets", "Get your first weekly plan"]
 EMAIL = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 CSS = """
@@ -92,7 +92,7 @@ def school_from(email):
 
 
 def left_panel(step_on=0, title="Recruiting, planned around your week.",
-               lead="Tell us your goals once. Each week you get a short list of people to contact, roles worth applying to and résumé edits for each one."):
+               lead="Tell us your goals once. Each week you get a short list of people to contact, roles worth applying to and resume edits for each one."):
     steps = "".join(f'<li class="{"on" if i == step_on else ""}"><i>{i + 1}</i>{s}</li>' for i, s in enumerate(STEPS))
     st.markdown(f'<div class="rg-brand"><span>{MARK}</span>Internship Assistant</div>', unsafe_allow_html=True)
     st.markdown(f'<div class="rg-copy"><h1>{title}</h1><p class="rg-lead">{lead}</p></div>', unsafe_allow_html=True)

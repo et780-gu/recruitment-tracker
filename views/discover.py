@@ -1,4 +1,4 @@
-"""Today's list (the v1 app screen): every published internship with filters, evidence, résumé match and alumni.
+"""Today's list (the v1 app screen): every published internship with filters, evidence, resume match and alumni.
 
 Public: anyone can browse. Saving a role or contacting an alum asks the visitor to sign in.
 """
@@ -8,6 +8,7 @@ from zoneinfo import ZoneInfo
 
 import streamlit as st
 
+from services.description import clean_title
 from services.employer_names import display_employer
 from services.job_filters import UNKNOWN
 from services.mba_search import masters_eligibility, mba_evidence, summer_internship_evidence
@@ -94,17 +95,17 @@ def render():
         company = display_employer(job)
         on = job["id"] == selected
         chip = evidence_chip(job)
-        fit, fit_style = "Résumé fit: sign in", ("1px dashed #CFCCC4", "transparent", "#5B5F6A")
+        fit, fit_style = "Resume fit: sign in", ("1px dashed #CFCCC4", "transparent", "#5B5F6A")
         if c.active_skills is not None:
             posting, matched = compare_skills(c.active_skills, job.get("description", ""))
             if posting:
-                fit = f"Résumé fit: {len(matched)} of {len(posting)} skills"
+                fit = f"Resume fit: {len(matched)} of {len(posting)} skills"
                 fit_style = ("0", "#DCE3FF", "#1A34C8") if matched else ("1px dashed #CFCCC4", "transparent", "#5B5F6A")
             else:
-                fit = "Résumé fit: no skills listed"
+                fit = "Resume fit: no skills listed"
         elif c.uid:
-            fit = "Résumé fit: upload a résumé"
-        cards.append(dict(id=job["id"], logo=logo_html(company), title=job["title"], src=(job.get("source") or "").upper(),
+            fit = "Resume fit: upload a resume"
+        cards.append(dict(id=job["id"], logo=logo_html(company), title=clean_title(job["title"], company), src=(job.get("source") or "").upper(),
                           company="Employer not listed" if company == "Not stated" else company, loc=job.get("location") or UNKNOWN,
                           hasEvidence=bool(chip), evidence=chip, sponsor="Sponsorship: " + (job.get("sponsorship") or UNKNOWN),
                           deadline="Deadline: " + (due.isoformat() if due else (job.get("deadline") or UNKNOWN)),
@@ -130,24 +131,24 @@ def render():
         match, alts, no_match, match_page, match_link = None, [], "", "", ""
         if c.active_skills is not None:
             posting, matched = compare_skills(c.active_skills, job.get("description", ""))
-            text = (f"Your résumé shows {len(matched)} of the {len(posting)} skills this posting names: {', '.join(sorted(matched))}."
-                    if matched else ("The posting names skills your résumé doesn’t show yet: " + ", ".join(sorted(posting)) + "." if posting
+            text = (f"Your resume shows {len(matched)} of the {len(posting)} skills this posting names: {', '.join(sorted(matched))}."
+                    if matched else ("The posting names skills your resume doesn’t show yet: " + ", ".join(sorted(posting)) + "." if posting
                                      else "The posting names none of the skills we track, so read it in full."))
             tailored = (c.profile or {}).get("tailored") or {}
             mine = tailored.get(job["id"])
-            match = {"name": f"Tailored for this role" if mine else "Base résumé", "tag": "RECOMMENDED" if matched else "CHECK", "text": text}
-            alts = ["Base résumé"] if mine else [f'Tailored · {v["company"]}' for k, v in list(tailored.items())[:1]]
+            match = {"name": f"Tailored for this role" if mine else "Base resume", "tag": "RECOMMENDED" if matched else "CHECK", "text": text}
+            alts = ["Base resume"] if mine else [f'Tailored · {v["company"]}' for k, v in list(tailored.items())[:1]]
         elif c.uid:
-            no_match, match_page, match_link = "Upload your résumé to see how it matches this role.", "upload", "Upload résumé"
+            no_match, match_page, match_link = "Upload your resume to see how it matches this role.", "upload", "Upload resume"
         else:
-            no_match, match_page, match_link = "Sign in to see how your résumé matches this role.", "signin", "Sign in"
+            no_match, match_page, match_link = "Sign in to see how your resume matches this role.", "signin", "Sign in"
         alumni = [{"ini": "".join(x[0] for x in p["name"].split()[:2]), "name": p["name"], "cls": p.get("cls", "Alum"), "role": p.get("role", "")}
                   for p in c.alumni_by_employer.get(company.casefold(), ()) if c.uid or not p.get("real")]
         is_saved = job["id"] in c.saved
         sel = dict(id=job["id"], logo=logo_html(company, 32), company="Employer not listed" if company == "Not stated" else company,
-                   title=job["title"], loc=job.get("location") or UNKNOWN, url=job.get("url") or "", facts=facts, quote=quote,
+                   title=clean_title(job["title"], company), loc=job.get("location") or UNKNOWN, url=job.get("url") or "", facts=facts, quote=quote,
                    saveLabel=("Saved ✓" if is_saved else "Save role"), saveBg="#14694A" if is_saved else "#0B0D12",
-                   matchNote="Your résumé" if c.active_skills is not None else "", match=match, alts=alts, noMatch=no_match,
+                   matchNote="Your resume" if c.active_skills is not None else "", match=match, alts=alts, noMatch=no_match,
                    matchPage=match_page, matchLink=match_link, alumni=alumni, noAlumni=not alumni, peopleNote=c.alumni_note if c.uid or not c.alumni_real else "Sign in to see alumni",
                    companyUpper=("THIS EMPLOYER" if company == "Not stated" else company.upper()))
 
@@ -162,7 +163,7 @@ def render():
     tabs = [{"label": "Today", "act": "view", "arg": "all", "style": OFF if f["saved_only"] else ON, "current": None if f["saved_only"] else "page"},
             {"label": f"Saved · {saved_count}", "act": "view", "arg": "saved", "style": ON if f["saved_only"] else OFF, "current": "page" if f["saved_only"] else None},
             {"label": "Applications", "act": "nav", "arg": "tracker", "style": OFF, "current": None},
-            {"label": "My résumés", "act": "nav", "arg": "resume", "style": OFF, "current": None},
+            {"label": "My resumes", "act": "nav", "arg": "resume", "style": OFF, "current": None},
             {"label": "Alumni", "act": "nav", "arg": "people", "style": OFF, "current": None}]
     user = ({"page": "dashboard", "initial": first_name(c)[:1].upper(), "label": (c.profile or {}).get("name") or "Your dashboard"}
             if c.uid else {"page": "signin", "initial": "→", "label": "Sign in"})
