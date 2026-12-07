@@ -74,8 +74,17 @@ CSS = """
 .st-key-rg-signin [data-testid="stPageLink"] a { padding: 0; min-height: 0; background: none !important; }
 .st-key-rg-signin [data-testid="stPageLink"] a p { color: var(--signal) !important; font-size: 12px !important; font-weight: 500; }
 @media (max-width: 860px) {
-  .st-key-rg-left, .st-key-rg-right { min-height: 0; }
-  .st-key-rg-left { gap: 28px !important; }
+  .st-key-rg [data-testid="stHorizontalBlock"]:has(.st-key-rg-left) { flex-direction: column; }
+  .st-key-rg [data-testid="stHorizontalBlock"]:has(.st-key-rg-left) > [data-testid="stColumn"] { flex: 1 1 auto; width: 100%; min-width: 0; }
+  .st-key-rg-left, .st-key-rg-right { min-height: 0; padding: 28px clamp(16px, 4vw, 34px); }
+  .st-key-rg-left { gap: 18px !important; }
+  .rg-copy h1 { font-size: clamp(28px, 6vw, 44px) !important; }
+  .rg-copy .rg-lead { font-size: 15px; margin-top: 12px !important; }
+  .rg-steps { display: none; }
+  .st-key-rg-form [data-testid="stTextInput"] input, .st-key-rg-form [data-testid="stSelectbox"] input { font-size: 16px; }
+}
+@media (max-width: 375px) {
+  .st-key-rg-form [data-testid="stRadioGroup"] { grid-template-columns: minmax(0, 1fr); }
 }
 </style>
 """

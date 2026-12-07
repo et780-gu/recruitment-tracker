@@ -1,131 +1,150 @@
-<style>
+<style>{{!stylesheet}}</style>
+<div class="td-page" data-today>
+  {{!header}}
 
-a{color:#2B4CFF}a:hover{color:#1A34C8}
-@keyframes sh{0%{opacity:.5}50%{opacity:1}100%{opacity:.5}}
-.sk{animation:sh 1.2s ease-in-out infinite}
-.feed::-webkit-scrollbar{width:8px}.feed::-webkit-scrollbar-thumb{background:#CFCCC4;border-radius:8px}
-</style>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 100vh">
+  <main class="td-main">
+    <div class="td-intro">
+      <div>
+        <p class="td-kicker">{{kicker}}</p>
+        <h1>{{heading}}</h1>
+        <p class="td-update" title="{{sources}}">{{refreshed}}</p>
+      </div>
+      <div class="td-tools" role="search" aria-label="Internships">
+        <label class="td-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <input type="search" name="q" value="{{query}}" data-enter-act="search" aria-label="Search internships" placeholder="Role, company, or skill" enterkeyhint="search">
+        </label>
+        <button class="td-button td-button-primary" type="button" data-act="search">Search</button>
+      </div>
+    </div>
 
-{{!header}}
+    <div class="td-layout" data-has-role="{{hasRole}}">
+      <aside class="td-filters" aria-label="Filters">
+        <button class="td-filter-toggle" type="button" data-today-filters aria-controls="today-filters" aria-expanded="false">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
+          <span>Filters</span>
+          <sc-if value="{{filterCount}}"><span class="td-filter-count">{{filterCount}}</span></sc-if>
+          <svg class="td-filter-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg>
+        </button>
+        <div class="td-filter-panel" id="today-filters">
+          <div class="td-filter-head">
+            <h2>Filters</h2>
+            <sc-if value="{{filterCount}}"><button type="button" class="td-text-button" data-act="reset">Clear filters</button></sc-if>
+          </div>
+          <fieldset>
+            <legend>Sponsorship</legend>
+            <div class="td-sponsor">
+              <sc-for list="{{sponsorOpts}}" as="o">
+                <button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}">{{o.label}}<span>{{o.count}}</span></button>
+              </sc-for>
+            </div>
+            <p class="td-filter-note">“Offered” requires explicit employer wording.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Experience</legend>
+            <div class="td-exp">
+              <sc-for list="{{expOpts}}" as="o"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}">{{o.label}}</button></sc-for>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Career area</legend>
+            <div class="td-checks">
+              <sc-for list="{{areas}}" as="o"><label onChange="{{o.act}}"><input type="checkbox" checked="{{o.on}}">{{o.label}}</label></sc-for>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Posting evidence</legend>
+            <div class="td-checks">
+              <label data-change="confirmed"><input type="checkbox" checked="{{confirmed}}">Confirmed deadlines only</label>
+              <label data-change="explicit"><input type="checkbox" checked="{{explicit}}">Explicit MBA or master’s evidence</label>
+            </div>
+          </fieldset>
+          <p class="td-filter-note td-sources">{{sources}}</p>
+          <button class="td-button td-button-primary td-filter-done" type="button" data-today-filter-done>Show results</button>
+        </div>
+      </aside>
 
-<div style="max-width: 1440px; margin: 0 auto; padding: 28px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; box-sizing: border-box">
+      <section class="td-feed" aria-label="Internship results">
+        <p class="td-sort"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 7h14M5 12h10M5 17h6"/></svg> Nearest confirmed deadline first</p>
+        <div class="td-cards">
+          <sc-for list="{{visible}}" as="j">
+            <button class="td-card" type="button" onClick="{{j.pick}}" data-today-pick="{{j.id}}" aria-current="{{j.current}}">
+              <span class="td-logo" aria-hidden="true">{{!j.logo}}</span>
+              <span class="td-card-body">
+                <span class="td-card-title">{{j.title}}</span>
+                <span class="td-card-meta">{{j.company}} · {{j.loc}}</span>
+                <span class="td-chips">
+                  <sc-if value="{{j.hasEvidence}}"><span class="td-chip td-chip-evidence">{{j.evidence}}</span></sc-if>
+                  <span class="td-chip">{{j.sponsor}}</span>
+                  <span class="td-chip">{{j.deadline}}</span>
+                  <span class="td-chip" style="border: {{j.fitBorder}}; background: {{j.fitBg}}; color: {{j.fitFg}}">{{j.fit}}</span>
+                  <sc-if value="{{j.saved}}"><span class="td-chip td-chip-saved">{{j.saved}}</span></sc-if>
+                </span>
+                <span class="td-source">{{j.src}}</span>
+              </span>
+              <svg class="td-card-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+            </button>
+          </sc-for>
 
-<aside aria-label="Filters" style="flex: 1 1 240px; max-width: 264px; display: flex; flex-direction: column; gap: 22px">
-<div>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #5B5F6A; margin-bottom: 10px">SPONSORSHIP</div>
-<div style="display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{sponsorOpts}}" as="o" hint-placeholder-count="3">
-<button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="text-align: left; min-height: 44px; padding: 0 14px; border-radius: 10px; font: inherit; font-size: 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border: {{o.border}}; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}<span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; opacity: 0.8">{{o.count}}</span></button>
-</sc-for>
-</div>
-<p style="margin: 10px 0 0; font-size: 12px; line-height: 1.5; color: #5B5F6A">"Offered" needs explicit employer wording.</p>
-</div>
-<div>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #5B5F6A; margin-bottom: 10px">EXPERIENCE</div>
-<div style="display: flex; gap: 6px; flex-wrap: wrap">
-<sc-for list="{{expOpts}}" as="o" hint-placeholder-count="3"><button type="button" onClick="{{o.pick}}" aria-pressed="{{o.pressed}}" style="padding: 8px 12px; border-radius: 999px; font: inherit; font-size: 13px; cursor: pointer; {{o.style}}">{{o.label}}</button></sc-for>
-</div>
-</div>
-<div>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #5B5F6A; margin-bottom: 10px">CAREER AREA</div>
-<div style="display: flex; flex-direction: column; gap: 2px; font-size: 14px">
-<sc-for list="{{areas}}" as="o" hint-placeholder-count="5"><label onChange="{{o.act}}" style="display: flex; align-items: center; gap: 10px; min-height: 36px"><input type="checkbox" checked="{{o.on}}" style="width: 16px; height: 16px; accent-color: #2B4CFF">{{o.label}}</label></sc-for>
-</div>
-</div>
-<div style="display: flex; flex-direction: column; gap: 2px; font-size: 14px; border-top: 1px solid #D6D4CD; padding-top: 16px">
-<label data-change="confirmed" style="display: flex; align-items: center; gap: 10px; min-height: 36px"><input type="checkbox" checked="{{confirmed}}" style="width: 16px; height: 16px; accent-color: #2B4CFF">Confirmed deadlines only</label>
-<label data-change="explicit" style="display: flex; align-items: center; gap: 10px; min-height: 36px"><input type="checkbox" checked="{{explicit}}" style="width: 16px; height: 16px; accent-color: #2B4CFF">Explicit MBA or master's evidence</label>
-</div>
-<div style="border: 1px solid #D6D4CD; border-radius: 12px; padding: 14px; font-size: 12px; line-height: 1.55; color: #4A4E58; background: #FFFFFF">
-<div style="display: flex; align-items: center; gap: 8px; font-weight: 600; color: #0B0D12; margin-bottom: 4px"><span style="width: 8px; height: 8px; border-radius: 99px; background: #1F9D6B"></span>{{refreshed}}</div>
-{{sources}}
-</div>
-</aside>
+          <sc-if value="{{more}}">
+            <div class="td-feed-footer" data-more="more"><button type="button" class="td-button" data-act="more">Load more internships</button></div>
+          </sc-if>
+          <sc-if value="{{isEmpty}}">
+            <div class="td-empty"><h2>{{emptyTitle}}</h2><p>{{emptyBody}}</p></div>
+          </sc-if>
+          <sc-if value="{{atEnd}}">
+            <p class="td-feed-footer">You’ve reached the end of the list.</p>
+          </sc-if>
+        </div>
+      </section>
 
-<main style="flex: 999 1 520px; min-width: 0">
-<div style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; margin-bottom: 16px">
-<div>
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5B5F6A">{{kicker}}</div>
-<h1 style="margin: 6px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 34px; letter-spacing: -0.025em">{{heading}}</h1>
-</div>
-<div style="font-size: 13px; color: #4A4E58">Sorted by <strong style="color: #0B0D12">nearest confirmed deadline</strong></div>
-</div>
-
-<div class="feed" style="height: 940px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 6px">
-<sc-for list="{{visible}}" as="j" hint-placeholder-count="6">
-<button type="button" onClick="{{j.pick}}" style="text-align: left; font: inherit; color: inherit; cursor: pointer; background: #FFFFFF; border-radius: 14px; padding: 18px 20px; display: flex; gap: 16px; align-items: flex-start; border: {{j.border}}; box-shadow: {{j.shadow}}">
-<span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; background: #FFFFFF; border: 1px solid #E3E1DB; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 18px; color: #0B0D12; overflow: hidden">{{!j.logo}}</span>
-<span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<span style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
-<span style="font-weight: 600; font-size: 16px; line-height: 1.35">{{j.title}}</span>
-<span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5B5F6A; white-space: nowrap">{{j.src}}</span>
-</span>
-<span style="font-size: 13px; color: #4A4E58">{{j.company}} · {{j.loc}}</span>
-<span style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px">
-<sc-if value="{{j.hasEvidence}}" hint-placeholder-val="{{true}}"><span style="font-size: 12px; padding: 5px 9px; border-radius: 6px; background: #DCE3FF; color: #1A34C8; font-weight: 500">{{j.evidence}}</span></sc-if>
-<span style="font-size: 12px; padding: 5px 9px; border-radius: 6px; background: #F1EFEA; color: #4A4E58">{{j.sponsor}}</span>
-<span style="font-size: 12px; padding: 5px 9px; border-radius: 6px; background: #F1EFEA; color: #4A4E58">{{j.deadline}}</span>
-<span style="font-size: 12px; padding: 5px 9px; border-radius: 6px; border: {{j.fitBorder}}; background: {{j.fitBg}}; color: {{j.fitFg}}">{{j.fit}}</span>
-<sc-if value="{{j.saved}}"><span style="font-size: 12px; padding: 5px 9px; border-radius: 6px; background: #DDF3E9; color: #14694A">{{j.saved}}</span></sc-if>
-</span>
-</span>
-</button>
-</sc-for>
-<sc-if value="{{more}}">
-<div class="sk" data-more="more" style="background: #FFFFFF; border-radius: 14px; padding: 18px 20px; display: flex; gap: 16px; border: 1px solid #E3E1DB"><span style="width: 44px; height: 44px; border-radius: 10px; background: #ECEAE4"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 10px"><span style="height: 14px; width: 60%; background: #ECEAE4; border-radius: 4px"></span><span style="height: 12px; width: 35%; background: #ECEAE4; border-radius: 4px"></span></span></div>
-<div class="sk" style="background: #FFFFFF; border-radius: 14px; padding: 18px 20px; display: flex; gap: 16px; border: 1px solid #E3E1DB"><span style="width: 44px; height: 44px; border-radius: 10px; background: #ECEAE4"></span><span style="flex: 1; display: flex; flex-direction: column; gap: 10px"><span style="height: 14px; width: 50%; background: #ECEAE4; border-radius: 4px"></span><span style="height: 12px; width: 30%; background: #ECEAE4; border-radius: 4px"></span></span></div>
-</sc-if>
-<sc-if value="{{isEmpty}}" hint-placeholder-val="{{false}}">
-<div style="border: 1px dashed #CFCCC4; border-radius: 14px; padding: 48px 32px; text-align: center; color: #4A4E58">
-<div style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px; color: #0B0D12">{{emptyTitle}}</div>
-<p style="margin: 10px auto 0; max-width: 440px; font-size: 14px; line-height: 1.6">{{emptyBody}}</p>
-</div>
-</sc-if>
-<sc-if value="{{atEnd}}" hint-placeholder-val="{{false}}">
-<div style="text-align: center; padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5F6A">END OF TODAY'S LIST · {{shownCount}} LISTINGS</div>
-</sc-if>
-</div>
-</main>
-
-<sc-if value="{{sel}}">
-<aside aria-label="Selected role" style="flex: 1 1 360px; max-width: 420px; background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; overflow: hidden">
-<div style="padding: 24px 24px 20px; border-bottom: 1px solid #ECEAE4">
-<div style="display: flex; gap: 14px; align-items: center">
-<span style="width: 56px; height: 56px; flex-shrink: 0; border-radius: 12px; border: 1px solid #E3E1DB; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 22px; overflow: hidden">{{!sel.logo}}</span>
-<div style="min-width: 0"><div style="font-size: 13px; color: #4A4E58">{{sel.company}}</div><div style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px; line-height: 1.25; letter-spacing: -0.01em">{{sel.title}}</div></div>
-</div>
-<div style="font-size: 13px; color: #4A4E58; margin-top: 12px">{{sel.loc}}</div>
-<div style="display: flex; gap: 8px; margin-top: 18px">
-<a href="#" data-act="save" data-arg="{{sel.id}}" style="flex: 1; text-align: center; text-decoration: none; background: {{sel.saveBg}}; color: #FFFFFF; padding: 12px; border-radius: 10px; font-weight: 600; font-size: 14px">{{sel.saveLabel}}</a>
-<sc-if value="{{sel.url}}"><a href="{{sel.url}}" target="_blank" rel="noopener" style="flex: 1; text-align: center; text-decoration: none; border: 1px solid #D6D4CD; color: #0B0D12; padding: 12px; border-radius: 10px; font-weight: 500; font-size: 14px">Original posting ↗</a></sc-if>
-</div>
-</div>
-<div style="padding: 20px 24px; border-bottom: 1px solid #ECEAE4">
-<div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #5B5F6A; margin-bottom: 12px">WHAT THE POSTING SAYS</div>
-<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-<sc-for list="{{sel.facts}}" as="f" hint-placeholder-count="4"><div style="background: #F7F6F2; border-radius: 10px; padding: 12px"><div style="font-size: 12px; color: #5B5F6A">{{f.label}}</div><div style="font-weight: 600; font-size: 14px; margin-top: 4px">{{f.value}}</div></div></sc-for>
-</div>
-<div style="margin-top: 12px; font-size: 13px; line-height: 1.55; color: #3A3E48; border-left: 2px solid #2B4CFF; padding-left: 12px">{{sel.quote}}</div>
-</div>
-<div style="padding: 20px 24px; border-bottom: 1px solid #ECEAE4">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #5B5F6A">RÉSUMÉ MATCH</span><span style="font-size: 11px; color: #5B5F6A">{{sel.matchNote}}</span></div>
-<sc-if value="{{sel.match}}"><div style="border: 1px solid #C9D3FF; background: #F3F5FF; border-radius: 12px; padding: 14px">
-<div style="display: flex; justify-content: space-between; gap: 10px"><span style="font-weight: 600; font-size: 14px">{{sel.match.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #1A34C8">{{sel.match.tag}}</span></div>
-<p style="margin: 8px 0 0; font-size: 13px; line-height: 1.55; color: #3A3E48">{{sel.match.text}}</p>
-</div>
-<sc-for list="{{sel.alts}}" as="a" hint-placeholder-count="1"><div style="display: flex; justify-content: space-between; padding: 12px 14px 0; font-size: 13px; color: #4A4E58"><span>{{a}}</span><span>Alternative</span></div></sc-for></sc-if>
-<sc-if value="{{sel.noMatch}}"><div style="border: 1px dashed #CFCCC4; border-radius: 12px; padding: 14px; font-size: 13px; line-height: 1.55; color: #4A4E58">{{sel.noMatch}} <a href="#" data-act="nav" data-arg="{{sel.matchPage}}" style="text-decoration: none">{{sel.matchLink}}</a></div></sc-if>
-</div>
-<div style="padding: 20px 24px">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px"><span style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #5B5F6A">ALUMNI AT {{sel.companyUpper}}</span><span style="font-size: 11px; color: #5B5F6A">{{sel.peopleNote}}</span></div>
-<div style="display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{sel.alumni}}" as="p" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 12px"><span style="width: 36px; height: 36px; border-radius: 99px; background: #ECEAE4; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">{{p.ini}}</span><span style="flex: 1; font-size: 13px"><strong>{{p.name}}</strong>, {{p.cls}}<br><span style="color: #5B5F6A">{{p.role}}</span></span><a href="#" data-act="contact" data-arg="{{p.name}}" style="font-size: 13px; text-decoration: none">Contact</a></div></sc-for>
-<sc-if value="{{sel.noAlumni}}"><div style="font-size: 13px; color: #5B5F6A">No alumni records at this employer yet.</div></sc-if>
-</div>
-</div>
-</aside>
-</sc-if>
-
-</div>
+      <sc-if value="{{sel}}">
+        <div class="td-detail-slot">
+          <aside class="td-detail" aria-labelledby="td-role-title" data-today-role="{{sel.id}}">
+            <div class="td-detail-part td-detail-head">
+              <div class="td-detail-role">
+                <span class="td-logo td-logo-detail" aria-hidden="true">{{!sel.logo}}</span>
+                <div><p>{{sel.company}}</p><h2 id="td-role-title">{{sel.title}}</h2></div>
+              </div>
+              <p class="td-detail-location">{{sel.loc}}</p>
+              <div class="td-detail-actions">
+                <a class="td-button td-button-primary" href="#" data-act="save" data-arg="{{sel.id}}" style="--td-action: {{sel.saveBg}}">{{sel.saveLabel}}</a>
+                <sc-if value="{{sel.url}}"><a class="td-button" href="{{sel.url}}" target="_blank" rel="noopener">Original posting ↗</a></sc-if>
+              </div>
+            </div>
+            <div class="td-detail-part">
+              <h3>What the posting says</h3>
+              <dl class="td-facts">
+                <sc-for list="{{sel.facts}}" as="f"><div><dt>{{f.label}}</dt><dd>{{f.value}}</dd></div></sc-for>
+              </dl>
+              <p class="td-quote">{{sel.quote}}</p>
+            </div>
+            <div class="td-detail-part">
+              <div class="td-detail-caption"><h3>Résumé match</h3><span>{{sel.matchNote}}</span></div>
+              <sc-if value="{{sel.match}}"><div class="td-match">
+                <div><strong>{{sel.match.name}}</strong><span>{{sel.match.tag}}</span></div>
+                <p>{{sel.match.text}}</p>
+              </div>
+              <sc-for list="{{sel.alts}}" as="a"><p class="td-match-alt"><span>{{a}}</span><span>Alternative</span></p></sc-for></sc-if>
+              <sc-if value="{{sel.noMatch}}"><p class="td-muted-box">{{sel.noMatch}} <a href="#" data-act="nav" data-arg="{{sel.matchPage}}">{{sel.matchLink}}</a></p></sc-if>
+            </div>
+            <div class="td-detail-part">
+              <div class="td-detail-caption"><h3>Alumni at {{sel.companyUpper}}</h3><span>{{sel.peopleNote}}</span></div>
+              <sc-for list="{{sel.alumni}}" as="p"><div class="td-alum">
+                <span class="td-alum-avatar" aria-hidden="true">{{p.ini}}</span>
+                <span><strong>{{p.name}}</strong>, {{p.cls}}<br><span class="td-muted">{{p.role}}</span></span>
+                <a href="#" data-act="contact" data-arg="{{p.name}}">Contact</a>
+              </div></sc-for>
+              <sc-if value="{{sel.noAlumni}}"><p class="td-muted">No alumni records at this employer yet.</p></sc-if>
+            </div>
+          </aside>
+        </div>
+        <dialog class="td-dialog" aria-labelledby="td-role-title">
+          <form class="td-dialog-bar" method="dialog">
+            <button class="td-button" type="submit" autofocus><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m11 6-6 6 6 6M5 12h14"/></svg> Back to results</button>
+          </form>
+        </dialog>
+      </sc-if>
+    </div>
+  </main>
 </div>

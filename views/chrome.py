@@ -3,12 +3,6 @@ from views import ui
 from views.context import initials, week_label
 
 TABS = [("dashboard", "Dashboard"), ("jobs", "Jobs"), ("people", "People"), ("resume", "Résumé"), ("tracker", "Tracker")]
-ACTIVE = "text-decoration: none; color: #FFFFFF; background: rgba(255,255,255,0.1); padding: 9px 14px; border-radius: 8px; font-weight: 500"
-IDLE = "text-decoration: none; color: #B7BBC6; padding: 9px 14px; border-radius: 8px"
-AVATAR = ("width: 34px; height: 34px; border-radius: 99px; background: #8FA2FF; color: #0B0D12; display: flex; align-items: center; "
-          "justify-content: center; font-weight: 700; text-decoration: none")
-AVATAR_ON = ("width: 34px; height: 34px; border-radius: 99px; background: #FFFFFF; color: #0B0D12; display: flex; align-items: center; "
-             "justify-content: center; font-weight: 700; text-decoration: none; box-shadow: 0 0 0 2px #8FA2FF")
 STEPS = ["Account", "Résumé", "Goals", "Plan"]
 _SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{}</svg>'
 ICONS = {
@@ -21,11 +15,11 @@ ICONS = {
 
 
 def app_header(c, active):
-    tabs = [{"page": page, "label": label, "style": ACTIVE if page == active else IDLE, "current": "page" if page == active else None,
+    tabs = [{"page": page, "label": label, "current": "page" if page == active else None,
              "icon": ICONS[page]}
             for page, label in TABS]
     return ui.render("_app_header", tabs=tabs, week=week_label(c), initials=initials(c),
-                     avatar_style=AVATAR_ON if active == "settings" else AVATAR)
+                     settingsCurrent="page" if active == "settings" else None)
 
 
 def onboard_header(step):
