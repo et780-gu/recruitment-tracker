@@ -77,3 +77,23 @@ class CompaniesListTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EmployerAliasAndLogoTests(unittest.TestCase):
+    def test_board_tenants_get_proper_names(self):
+        for tenant, name in (("pimcareers", "PIMCO"), ("formlabsinternships", "Formlabs"), ("generalmatter", "General Matter"),
+                             ("precisionaq", "Precision AQ")):
+            job = {"company": tenant.title(), "title": "Intern", "url": f"https://job-boards.greenhouse.io/{tenant}/jobs/1"}
+            self.assertEqual(display_employer(job), name)
+        nyp = {"company": "jobs.accaglobal.com", "title": "Summer 2027 Finance Intern @ NewYork-Presbyterian Hospital | ACCA", "url": "https://jobs.accaglobal.com/job/1"}
+        self.assertEqual(display_employer(nyp), "NewYork-Presbyterian")
+
+    def test_logo_files_are_small_pngs(self):
+        from pathlib import Path
+        folder = Path(__file__).resolve().parent.parent / "assets" / "logos"
+        files = list(folder.glob("*.png"))
+        self.assertGreaterEqual(len(files), 75)
+        for f in files:
+            data = f.read_bytes()
+            self.assertTrue(data.startswith(b"\x89PNG"), f.name)
+            self.assertLess(len(data), 20000, f.name)
