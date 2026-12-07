@@ -108,6 +108,11 @@ def template(name):
     return (TEMPLATES / f"{name}.html").read_text(encoding="utf-8")
 
 
+@lru_cache(maxsize=16)
+def stylesheet(name):
+    return (TEMPLATES / f"{name}.css").read_text(encoding="utf-8")
+
+
 def render(template_name, /, **vals):
     return _render(parse(template(template_name)), vals)
 
@@ -139,12 +144,97 @@ export default function (component) {
   }
   st.send = setTriggerValue;
   if (st.html !== data.html) {
+    const today = snapshotToday(st.root);
+    const boardScroll = st.root.querySelector('[data-retain-scroll]')?.scrollLeft;
+    st.todayDialog?.abort();
     st.html = data.html;
     st.root.innerHTML = data.html;
     st.busy = false;
+    restoreToday(st, today);
+    const board = st.root.querySelector('[data-retain-scroll]');
+    if (board && boardScroll !== undefined) board.scrollLeft = boardScroll;
+    if (st.reveal) {
+      revealSelection(st.root.querySelector(st.reveal));
+      st.reveal = null;
+    }
     refresh(st);
     watchMore(st);
   }
+}
+
+const compactToday = () => window.matchMedia('(width < 760px)');
+
+function snapshotToday(root) {
+  if (!root.querySelector('[data-today]')) return null;
+  const search = root.querySelector('input[name="q"]');
+  const focus = root.getRootNode().activeElement;
+  const active = root.contains(focus) ? focus : null;
+  const action = active?.closest('[data-act], [data-change]');
+  const dialog = root.querySelector('.td-dialog[open]');
+  return {
+    filters: root.querySelector('[data-today-filters]').getAttribute('aria-expanded'),
+    navScroll: root.querySelector('.td-nav').scrollLeft,
+    search: { value: search.value, initial: search.defaultValue, focused: active === search },
+    action: action && { act: action.dataset.act, change: action.dataset.change, arg: action.dataset.arg },
+    dialogScroll: dialog?.scrollTop || 0,
+    roleScroll: root.querySelector('.td-detail-slot')?.scrollTop || 0,
+    role: root.querySelector('[data-today-role]')?.dataset.todayRole
+  };
+}
+
+function restoreToday(st, previous) {
+  const root = st.root;
+  if (!root.querySelector('[data-today]')) { st.todayRole = null; return; }
+  const role = root.querySelector('[data-today-role]')?.dataset.todayRole;
+  if (st.todayRole === role) showTodayRole(st, previous?.dialogScroll || 0);
+  if (previous) {
+    root.querySelector('[data-today-filters]').setAttribute('aria-expanded', previous.filters);
+    root.querySelector('.td-nav').scrollLeft = previous.navScroll;
+    const search = root.querySelector('input[name="q"]');
+    if (search.defaultValue === previous.search.initial) search.value = previous.search.value;
+    if (previous.search.focused) search.focus({ preventScroll: true });
+    const action = previous.action;
+    if (action) {
+      const match = [...root.querySelectorAll('[data-act], [data-change]')].find(({ dataset }) =>
+        dataset.act === action.act && dataset.change === action.change && dataset.arg === action.arg);
+      const target = match?.querySelector('input') || match;
+      if (target) target.focus({ preventScroll: true });
+      else if (action.act === 'reset') {
+        const toggle = root.querySelector('[data-today-filters]');
+        (toggle.offsetWidth ? toggle : root.querySelector('.td-sponsor button'))?.focus({ preventScroll: true });
+      }
+    }
+    const slot = root.querySelector('.td-detail-slot');
+    if (slot && previous.role === role) slot.scrollTop = previous.roleScroll;
+  }
+}
+
+function showTodayRole(st, scrollTop = 0) {
+  const media = compactToday();
+  const dialog = st.root.querySelector('.td-dialog');
+  const detail = st.root.querySelector('[data-today-role]');
+  if (!media.matches || !dialog || !detail || dialog.open || detail.dataset.todayRole !== st.todayRole) return false;
+  const slot = detail.parentElement;
+  const controller = st.todayDialog = new AbortController();
+  const options = { signal: controller.signal };
+  dialog.append(detail);
+  dialog.addEventListener('close', () => {
+    controller.abort();
+    slot.append(detail);
+    const card = [...st.root.querySelectorAll('[data-today-pick]')].find(el => el.dataset.todayPick === st.todayRole);
+    st.todayRole = null;
+    card?.focus({ preventScroll: true });
+  }, options);
+  media.addEventListener('change', () => dialog.close(), options);
+  dialog.showModal();
+  dialog.scrollTop = scrollTop;
+  return true;
+}
+
+function revealSelection(target) {
+  if (!target) return;
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'start', behavior: 'instant' });
 }
 
 function collect(root) {
@@ -172,6 +262,22 @@ function send(st, act, arg, extra) {
 
 function click(e, st) {
   const root = st.root;
+  const filters = e.target.closest('[data-today-filters]');
+  if (filters) {
+    filters.setAttribute('aria-expanded', filters.getAttribute('aria-expanded') !== 'true');
+    return;
+  }
+  if (e.target.closest('[data-today-filter-done]')) {
+    const toggle = root.querySelector('[data-today-filters]');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.focus();
+    return;
+  }
+  const todayCard = e.target.closest('[data-today-pick]');
+  if (todayCard && compactToday().matches) {
+    st.todayRole = todayCard.dataset.todayPick;
+    if (showTodayRole(st)) return;
+  }
   const copy = e.target.closest('[data-copy]');
   if (copy) {
     e.preventDefault();
@@ -242,8 +348,20 @@ function click(e, st) {
     if (act.tagName === 'A' || act.tagName === 'BUTTON') e.preventDefault();
     if (act.hasAttribute('disabled')) return;
     if (act.type === 'file') return;
+    if (act.closest('[data-more]')) {
+      if (st.busy) return;
+      st.busy = true;
+    }
     const fileFor = act.getAttribute('data-file-for');
     if (fileFor) { root.querySelector(fileFor)?.click(); return; }
+    if (act.dataset.reveal && window.innerWidth < Number(act.dataset.revealBelow)) {
+      const target = root.querySelector(act.dataset.reveal);
+      if (target?.dataset.selected === act.getAttribute('data-act')) {
+        revealSelection(target);
+        return;
+      }
+      st.reveal = act.dataset.reveal;
+    }
     send(st, act.getAttribute('data-act'), act.getAttribute('data-arg'));
   }
 }
@@ -319,7 +437,8 @@ BASE_CSS = """
 .ia-root :focus-visible { outline: 2px solid #2B4CFF; outline-offset: 2px; }
 """
 
-_screen = st.components.v2.component("internship_assistant_screen", js=JS, css=BASE_CSS, isolate_styles=True)
+_screen = st.components.v2.component("internship_assistant_screen", js=JS,
+                                     css=BASE_CSS + stylesheet("responsive"), isolate_styles=True)
 
 PAGE_CSS = """
 <style>

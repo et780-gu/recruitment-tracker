@@ -18,8 +18,6 @@ from views.context import ctx, first_name
 from views.shared import logo_html
 
 TZ = ZoneInfo("America/New_York")
-ON = "text-decoration: none; color: #FFFFFF; background: rgba(255,255,255,0.1); padding: 9px 14px; border-radius: 8px; font-weight: 500"
-OFF = "text-decoration: none; color: #B7BBC6; padding: 9px 14px; border-radius: 8px"
 AREAS = {"Finance": {"Finance", "Investment banking", "Investment management"}, "Strategy and consulting": {"Corporate strategy", "Consulting", "General management"},
          "Marketing": {"Marketing", "Product marketing"}, "Operations": {"Operations", "Supply chain", "Revenue operations"},
          "Product management": {"Product management"}, "Data and analytics": {"Analytics"}, "Engineering": {"Technology"}}
@@ -110,8 +108,7 @@ def render():
                           deadline="Deadline: " + (due.isoformat() if due else (job.get("deadline") or UNKNOWN)),
                           fit=fit, fitBorder=fit_style[0], fitBg=fit_style[1], fitFg=fit_style[2],
                           saved=("Saved · " + c.saved[job["id"]]) if job["id"] in c.saved else "",
-                          border="1.5px solid #2B4CFF" if on else "1px solid #E3E1DB",
-                          shadow="0 6px 20px rgba(43,76,255,0.12)" if on else "none", pick=f"pick:{job['id']}"))
+                          current="true" if on else None, pick=f"pick:{job['id']}"))
 
     sel = None
     if selected:
@@ -146,7 +143,7 @@ def render():
         is_saved = job["id"] in c.saved
         sel = dict(id=job["id"], logo=logo_html(company, 32), company="Employer not listed" if company == "Not stated" else company,
                    title=job["title"], loc=job.get("location") or UNKNOWN, url=job.get("url") or "", facts=facts, quote=quote,
-                   saveLabel=("Saved ✓" if is_saved else "Save role"), saveBg="#14694A" if is_saved else "#0B0D12",
+                   saveLabel=("Saved ✓" if is_saved else "Save role"), saveBg="#14694A" if is_saved else "#2946DA",
                    matchNote="Your résumé" if c.active_skills is not None else "", match=match, alts=alts, noMatch=no_match,
                    matchPage=match_page, matchLink=match_link, alumni=alumni, noAlumni=not alumni, peopleNote=c.alumni_note if c.uid or not c.alumni_real else "Sign in to see alumni",
                    companyUpper=("THIS EMPLOYER" if company == "Not stated" else company.upper()))
@@ -159,22 +156,21 @@ def render():
         refreshed_text = "Refresh time not stated"
     sources = len({(job.get("source") or "Unknown") for job in c.jobs})
     saved_count = len(c.saved)
-    tabs = [{"label": "Today", "act": "view", "arg": "all", "style": OFF if f["saved_only"] else ON, "current": None if f["saved_only"] else "page"},
-            {"label": f"Saved · {saved_count}", "act": "view", "arg": "saved", "style": ON if f["saved_only"] else OFF, "current": "page" if f["saved_only"] else None},
-            {"label": "Applications", "act": "nav", "arg": "tracker", "style": OFF, "current": None},
-            {"label": "My résumés", "act": "nav", "arg": "resume", "style": OFF, "current": None},
-            {"label": "Alumni", "act": "nav", "arg": "people", "style": OFF, "current": None}]
+    tabs = [{"label": "Today", "act": "view", "arg": "all", "current": None if f["saved_only"] else "page"},
+            {"label": f"Saved · {saved_count}", "act": "view", "arg": "saved", "current": "page" if f["saved_only"] else None},
+            {"label": "Applications", "act": "nav", "arg": "tracker"},
+            {"label": "My résumés", "act": "nav", "arg": "resume"},
+            {"label": "Alumni", "act": "nav", "arg": "people"}]
     user = ({"page": "dashboard", "initial": first_name(c)[:1].upper(), "label": (c.profile or {}).get("name") or "Your dashboard"}
             if c.uid else {"page": "signin", "initial": "→", "label": "Sign in"})
-    header = ui.render("_today_header", tabs=tabs, query=f["q"], user=user)
+    header = ui.render("_today_header", tabs=tabs, user=user)
 
-    opt = lambda key, label, count: {"label": label, "count": count, "pressed": "true" if f["sponsor"] == key else "false",
-                                     "bg": "#0B0D12" if f["sponsor"] == key else "#FFFFFF", "fg": "#FFFFFF" if f["sponsor"] == key else "#0B0D12",
-                                     "border": "1px solid #0B0D12" if f["sponsor"] == key else "1px solid #D6D4CD", "pick": f"sponsor:{key}"}
-    exp_opts = [{"label": label, "pick": f"exp:{key}", "pressed": "true" if f["exp"] == key else "false",
-                 "style": "background: #0B0D12; color: #FFFFFF; border: 1px solid #0B0D12" if f["exp"] == key else "background: transparent; color: #0B0D12; border: 1px solid #D6D4CD"}
+    sponsor_opts = [{"label": label, "count": counts[key], "pick": f"sponsor:{key}",
+                     "pressed": str(f["sponsor"] == key).lower()} for key, label in SPONSOR]
+    exp_opts = [{"label": label, "pick": f"exp:{key}", "pressed": str(f["exp"] == key).lower()}
                 for key, label in EXPERIENCE]
     areas = [{"label": name, "on": name in f["areas"], "act": f"area:{name}"} for name in AREAS]
+    filter_count = len(f["areas"]) + sum((f["sponsor"] != "any", f["exp"] != "any", f["confirmed"], f["explicit"]))
     empty_title, empty_body = "", ""
     if not picked:
         if f["sponsor"] == "offered":
@@ -185,13 +181,15 @@ def render():
         else:
             empty_title, empty_body = "No roles match these filters", "Try fewer filters or a different search."
     html = ui.render(
-        "today", header=header, sponsorOpts=[opt(k, l, counts[k]) for k, l in SPONSOR], expOpts=exp_opts, areas=areas,
+        "today", header=header, stylesheet=ui.stylesheet("today"), query=f["q"],
+        sponsorOpts=sponsor_opts, expOpts=exp_opts, areas=areas, filterCount=filter_count,
         confirmed=f["confirmed"], explicit=f["explicit"], refreshed=refreshed_text,
         sources=f"{len(c.jobs)} listings from {sources} source types. Failed sources keep their last good results.",
         kicker=f"{now:%a}, {now:%b} {now.day} · today's list".upper(),
-        heading=f"{len(picked)} internship{'s' if len(picked) != 1 else ''}" + (" saved" if f["saved_only"] else " for you"),
+        heading=(f"{len(picked)} saved role{'s' if len(picked) != 1 else ''}" if f["saved_only"]
+                 else f"{len(picked)} internship{'s' if len(picked) != 1 else ''}"),
         visible=cards, more=len(picked) > len(visible), isEmpty=not picked, emptyTitle=empty_title, emptyBody=empty_body,
-        atEnd=bool(picked) and len(visible) >= len(picked), shownCount=len(picked), sel=sel)
+        atEnd=bool(picked) and len(visible) >= len(picked), sel=sel, hasRole=str(sel is not None).lower())
     ui.screen(html, key="today", on_event=lambda e: handle(c, e))
 
 
@@ -202,6 +200,8 @@ def handle(c, event):
         ui.nav(arg)
     elif act == "view":
         f.update(saved_only=arg == "saved", shown=PAGE, sel=None)
+    elif act == "reset":
+        f.update(sponsor="any", exp="any", areas=[], confirmed=False, explicit=False, shown=PAGE, sel=None)
     elif act.startswith("sponsor:"):
         f.update(sponsor=act.split(":", 1)[1], shown=PAGE, sel=None)
     elif act.startswith("exp:"):
