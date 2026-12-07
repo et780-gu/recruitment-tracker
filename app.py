@@ -40,8 +40,9 @@ if "_nav" in st.session_state:  # a click handler asked for another page
 if st.session_state.get("_open_page") in PAGES:  # deep link used by tests
     go(st.session_state.pop("_open_page"))
 
-loader = Loader()  # appears only if this run takes more than a moment
-c = build(progress=loader.step)
+# Drawn only for real work (first visit, new listings, re-ranking), never for ordinary clicks or scrolling.
+loader = Loader(active="ctx" not in st.session_state)
+c = build(progress=loader)
 if name in SIGNED_IN and not c.uid:
     go("signin")
 if name in SIGNED_IN - {"upload", "goals", "plan", "settings"} and not (c.profile or {}).get("onboarded"):

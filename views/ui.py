@@ -17,6 +17,8 @@ import re
 
 import streamlit as st
 
+from views.brand import wave
+
 TEMPLATES = Path(__file__).resolve().parent / "templates"
 TOKEN = re.compile(r'<sc-for\s+list="\{\{([^}]*)\}\}"\s+as="(\w+)"[^>]*>|</sc-for>|<sc-if\s+value="\{\{([^}]*)\}\}"[^>]*>|</sc-if>')
 EVENT_ATTR = re.compile(r'\s(onClick|onChange|onScroll)="\{\{([^}]*)\}\}"')
@@ -318,6 +320,11 @@ BASE_CSS = """
 .ia-root input, .ia-root select, .ia-root textarea { font: inherit; color: inherit; box-sizing: border-box; }
 .ia-root :focus-visible { outline: 2px solid #2B4CFF; outline-offset: 2px; }
 """
+# Faint presentation wave behind app pages (the class is on each page's outer div).
+BASE_CSS += (".ia-root .ia-wave { background-image: url(" + wave("curve") + ") !important; background-repeat: no-repeat !important;"
+             " background-position: center bottom !important; background-size: 100% auto !important; background-attachment: fixed !important; }"
+             "@media (max-width: 760px) { .ia-root .ia-wave { background-size: 180% auto !important; background-position: 30% bottom !important; } }")
+
 
 _screen = st.components.v2.component("internship_assistant_screen", js=JS, css=BASE_CSS, isolate_styles=True)
 
