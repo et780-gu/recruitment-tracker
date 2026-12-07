@@ -26,6 +26,7 @@ CSS = """
 .stApp [data-baseweb="select"], .stApp [data-baseweb="tag"], .stApp label { font-family: var(--body-font); }
 .stApp, [data-testid="stHeader"] { background: var(--paper); color: var(--ink); }
 [data-testid="stHeader"] { height: 0; }
+[data-testid="stStatusWidget"] { display: none !important; }
 [data-testid="stDecoration"] { display: none; }
 .block-container { max-width: 1360px; padding: 3.2rem 2rem 4rem; }
 .stApp h1, .stApp h2, .stApp h3, .stApp h4 { font-family: var(--display); color: var(--ink); letter-spacing: -.025em; line-height: 1.15; }
