@@ -2,19 +2,19 @@
 
 a{color:#2B4CFF}a:hover{color:#1A34C8}
 </style>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 1240px">
+<div class="ia-page">
 
 {{!header}}
 
-<main style="max-width: 1440px; margin: 0 auto; padding: 32px 28px 56px; box-sizing: border-box">
+<main class="ia-shell" style="--ia-shell-width: 1440px">
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 24px">
 <div>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5B5F6A">{{kicker}}</div>
 <h1 style="margin: 6px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -0.025em">{{greeting}}</h1>
 </div>
-<div style="display: flex; gap: 12px; flex-wrap: wrap">
+<div class="ia-dashboard-goals">
 <sc-for list="{{goals}}" as="g" hint-placeholder-count="3">
-<div style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 14px; padding: 14px 16px; min-width: 170px">
+<div style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 14px; padding: 14px 16px">
 <div style="display: flex; justify-content: space-between; font-size: 13px; color: #4A4E58"><span>{{g.label}}</span><b style="color: #0B0D12">{{g.value}}</b></div>
 <div style="height: 6px; border-radius: 6px; background: #ECEAE4; margin-top: 10px; overflow: hidden"><div style="height: 6px; border-radius: 6px; background: #2B4CFF; width: {{g.pct}}"></div></div>
 </div>

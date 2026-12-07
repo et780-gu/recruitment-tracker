@@ -1,36 +1,16 @@
-<style>
-@media (max-width: 760px){
-  .td-top{padding:8px 16px 10px!important;min-height:0!important;gap:10px 12px!important}
-  .td-left,.td-right{display:contents!important}
-  .td-brand{order:1}
-  .td-brand>span:last-child{font-size:15px!important}
-  .td-user{order:2;margin-left:auto;height:34px!important}
-  .td-nav{order:3;flex-basis:100%;flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:0 12px}
-  .td-nav a{white-space:nowrap;padding:8px 12px!important}
-  .td-search{order:4;flex-basis:100%!important}
-  .td-search input{width:100%!important;height:40px!important;font-size:15px!important}
-}
-</style>
-<header style="background: #0B0D12; color: #FFFFFF">
-<div class="td-top" style="max-width: 1440px; margin: 0 auto; padding: 0 28px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap">
-<div class="td-left" style="display: flex; align-items: center; gap: 36px; flex-wrap: wrap">
-<a class="td-brand" href="#" data-act="nav" data-arg="landing" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF">
-<span style="width: 28px; height: 28px; border-radius: 7px; background: #2B4CFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h5"></path></svg></span>
-<span style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 16px">Internship Assistant</span>
-</a>
-<nav class="td-nav" aria-label="App" style="display: flex; gap: 4px; flex-wrap: wrap; font-size: 14px">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><a href="#" data-act="{{t.act}}" data-arg="{{t.arg}}" aria-current="{{t.current}}" style="{{t.style}}">{{t.label}}</a></sc-for>
-</nav>
-</div>
-<div class="td-right" style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 0">
-<label class="td-search" style="position: relative; display: flex; align-items: center; flex: 1 1 200px">
-<span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Search roles</span>
-<svg style="position: absolute; left: 12px" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#8B90A0" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="5"></circle><path d="M11 11l3.5 3.5"></path></svg>
-<input type="search" name="q" value="{{query}}" data-enter-act="search" placeholder="Search roles, companies, skills" style="width: 260px; max-width: 100%; height: 38px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.06); color: #FFFFFF; padding: 0 12px 0 34px; font: inherit; font-size: 13px">
-</label>
-<button class="td-user" type="button" data-act="nav" data-arg="{{user.page}}" style="display: flex; align-items: center; gap: 10px; height: 38px; padding: 0 12px 0 6px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14); background: transparent; color: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer">
-<span style="width: 28px; height: 28px; border-radius: 999px; background: #8FA2FF; color: #0B0D12; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px">{{user.initial}}</span>{{user.label}}
-</button>
-</div>
-</div>
+<header class="td-header">
+  <div class="td-header-inner">
+    <a class="td-brand" href="#" data-act="nav" data-arg="landing">
+      <span class="td-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h5"></path></svg></span>
+      <span>Internship Assistant</span>
+    </a>
+    <nav class="td-nav" aria-label="Recruiting">
+      <sc-for list="{{tabs}}" as="t">
+        <a href="#" data-act="{{t.act}}" data-arg="{{t.arg}}" aria-current="{{t.current}}">{{t.label}}</a>
+      </sc-for>
+    </nav>
+    <button class="td-user" type="button" data-act="nav" data-arg="{{user.page}}" title="{{user.label}}">
+      <span class="td-user-icon" aria-hidden="true">{{user.initial}}</span><span class="td-user-label">{{user.label}}</span>
+    </button>
+  </div>
 </header>

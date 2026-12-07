@@ -2,11 +2,11 @@
 
 a{color:#2B4CFF}a:hover{color:#1A34C8}
 </style>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 1000px">
+<div class="ia-page">
 
 {{!header}}
 
-<main style="max-width: 1280px; margin: 0 auto; padding: 48px 32px 64px; box-sizing: border-box">
+<main class="ia-shell" style="--ia-shell-width: 1280px">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #5B5F6A">STEP 2 OF 4</div>
 <h1 style="margin: 8px 0 8px; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -0.025em">Upload your base résumé</h1>
 <p style="margin: 0 0 32px; font-size: 16px; color: #4A4E58; max-width: 640px; line-height: 1.6">This is the version every tailored résumé starts from. We read it once to build your profile, and you can check everything we found.</p>
@@ -52,8 +52,8 @@ a{color:#2B4CFF}a:hover{color:#1A34C8}
 <sc-if value="{{sec.isEntries}}">
 <div style="display: flex; flex-direction: column; gap: {{sec.gap}}; font-size: 14px">
 <sc-for list="{{sec.entries}}" as="e" hint-placeholder-count="2">
-<sc-if value="{{e.check}}"><div style="padding: 12px; border-radius: 10px; background: #FDF6EF; border: 1px solid #F1D5BB"><div style="display: flex; justify-content: space-between; gap: 12px"><span><b>{{e.title}}</b>{{e.org}}</span><span style="color: #8A4A12; font-weight: 500; white-space: nowrap">{{e.when}}</span></div><div style="color: #8A4A12; font-size: 13px; margin-top: 4px">We couldn't read the end date. Please add it with Edit.</div></div></sc-if>
-<sc-if value="{{e.ok}}"><div><div style="display: flex; justify-content: space-between; gap: 12px"><span><b>{{e.title}}</b>{{e.org}}</span><span style="color: #5B5F6A; white-space: nowrap">{{e.when}}</span></div><sc-if value="{{e.detail}}"><div style="color: #4A4E58; font-size: 13px; margin-top: 4px">{{e.detail}}</div></sc-if></div></sc-if>
+<sc-if value="{{e.check}}"><div style="padding: 12px; border-radius: 10px; background: #FDF6EF; border: 1px solid #F1D5BB"><div class="ia-resume-line" style="display: flex; justify-content: space-between; gap: 12px"><span><b>{{e.title}}</b>{{e.org}}</span><span style="color: #8A4A12; font-weight: 500; white-space: nowrap">{{e.when}}</span></div><div style="color: #8A4A12; font-size: 13px; margin-top: 4px">We couldn't read the end date. Please add it with Edit.</div></div></sc-if>
+<sc-if value="{{e.ok}}"><div><div class="ia-resume-line" style="display: flex; justify-content: space-between; gap: 12px"><span><b>{{e.title}}</b>{{e.org}}</span><span style="color: #5B5F6A; white-space: nowrap">{{e.when}}</span></div><sc-if value="{{e.detail}}"><div style="color: #4A4E58; font-size: 13px; margin-top: 4px">{{e.detail}}</div></sc-if></div></sc-if>
 </sc-for>
 <sc-if value="{{sec.none}}"><span style="color: #5B5F6A">Nothing found. Add it with Edit.</span></sc-if>
 </div>

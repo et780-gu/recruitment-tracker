@@ -1,27 +1,27 @@
 <style>
 
 a{color:#2B4CFF}a:hover{color:#1A34C8}
-.detail{position:sticky;top:16px;max-height:calc(100vh - 110px);overflow-y:auto}
+.detail{position:sticky;top:16px;max-height:calc(100dvh - 32px);overflow-y:auto;overflow-wrap:anywhere}
 .detail-close{display:none}
 .about p{margin:0 0 10px;font-size:14px;line-height:1.6;color:#2A2E38}
 .about summary{cursor:pointer;font-size:13px;color:#2B4CFF;margin-top:4px}
-@media (max-width: 900px){
+@media (width < 900px){
   .detail{display:none}
-  .detail[data-open="true"]{display:block;position:fixed;inset:0;z-index:1000;max-height:none;border-radius:0!important;border:0!important}
+  .detail[data-open="true"]{display:block;position:fixed;inset:0;z-index:1000;max-height:none;border-radius:0!important;border:0!important;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
   .detail-close{display:flex}
 }
 </style>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 1200px">
+<div class="ia-page">
 
 {{!header}}
 
-<main style="max-width: 1440px; margin: 0 auto; padding: 32px 28px 56px; box-sizing: border-box">
+<main class="ia-shell" style="--ia-shell-width: 1440px">
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap">
 <div>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5B5F6A">{{kicker}}</div>
 <h1 style="margin: 6px 0 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 36px; letter-spacing: -0.025em">Roles for you</h1>
 </div>
-<div role="tablist" aria-label="Job lists" style="display: flex; gap: 4px; background: #E9E7E1; padding: 4px; border-radius: 12px; font-size: 14px">
+<div class="ia-job-tabs" role="tablist" aria-label="Job lists" style="display: flex; gap: 4px; background: #E9E7E1; padding: 4px; border-radius: 12px; font-size: 14px">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" role="tab" aria-selected="{{t.selected}}" data-act="tab" data-arg="{{t.id}}" style="{{t.style}}">{{t.label}}</button></sc-for>
 </div>
 </div>
@@ -33,13 +33,13 @@ a{color:#2B4CFF}a:hover{color:#1A34C8}
 <a href="#" data-act="edit_goals" style="margin-left: 4px; text-decoration: none">Edit goals</a>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
-<div style="flex: 3 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div class="ia-jobs-layout">
+<div style=" min-width: 0; display: flex; flex-direction: column; gap: 10px">
 <sc-for list="{{jobs}}" as="j" hint-placeholder-count="6">
-<button type="button" onClick="{{j.pick}}" aria-pressed="{{j.pressed}}" style="text-align: left; font: inherit; color: inherit; cursor: pointer; background: #FFFFFF; border-radius: 14px; padding: 18px 20px; display: flex; gap: 16px; align-items: flex-start; border: {{j.border}}; box-shadow: {{j.shadow}}">
+<button class="ia-job-card" type="button" onClick="{{j.pick}}" aria-pressed="{{j.pressed}}" style="text-align: left; font: inherit; color: inherit; cursor: pointer; background: #FFFFFF; border-radius: 14px; padding: 18px 20px; display: flex; gap: 16px; align-items: flex-start; border: {{j.border}}; box-shadow: {{j.shadow}}">
 <span style="width: 44px; height: 44px; flex-shrink: 0; border-radius: 10px; border: 1px solid #E3E1DB; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 18px; background: #FFFFFF; overflow: hidden">{{!j.logo}}</span>
 <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px">
-<span style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline"><span style="font-weight: 600; font-size: 16px; line-height: 1.35">{{j.title}}</span><span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; white-space: nowrap; background: {{j.fitbg}}; color: {{j.fitfg}}; font-weight: 500">{{j.fit}}</span></span>
+<span class="ia-job-card-title"><span style="font-weight: 600; font-size: 16px; line-height: 1.35">{{j.title}}</span><span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: {{j.fitbg}}; color: {{j.fitfg}}; font-weight: 500">{{j.fit}}</span></span>
 <span style="font-size: 13px; color: #4A4E58">{{j.company}} · {{j.loc}}</span>
 <sc-if value="{{j.why}}"><span style="font-size: 13px; color: #0B0D12"><span style="color: #5B5F6A">Why:</span> {{j.why}}</span></sc-if>
 <span style="display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px"><span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #F1EFEA; color: #4A4E58">{{j.sponsor}}</span><span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #F1EFEA; color: #4A4E58">{{j.deadline}}</span><sc-if value="{{j.alumni}}"><span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #F1EFEA; color: #4A4E58">{{j.alumni}}</span></sc-if><sc-if value="{{j.saved}}"><span style="font-size: 12px; padding: 4px 8px; border-radius: 6px; background: #DDF3E9; color: #14694A">{{j.saved}}</span></sc-if></span>
@@ -67,7 +67,7 @@ a{color:#2B4CFF}a:hover{color:#1A34C8}
 </div>
 <div style="padding: 20px 24px; border-bottom: 1px solid #ECEAE4">
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #5B5F6A; margin-bottom: 12px">WHAT THE POSTING SAYS</div>
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div class="ia-job-facts">
 <sc-for list="{{sel.facts}}" as="f" hint-placeholder-count="3"><div style="background: #F7F6F2; border-radius: 10px; padding: 10px 12px"><div style="font-size: 12px; color: #5B5F6A">{{f.label}}</div><div style="font-weight: 600; font-size: 14px; margin-top: 2px">{{f.value}}</div></div></sc-for>
 </div>
 <sc-if value="{{sel.evidence}}"><div style="margin-top: 12px; border-left: 2px solid #2B4CFF; padding-left: 12px; font-size: 13px; line-height: 1.5; color: #3A3E48">{{sel.evidence}}</div></sc-if>

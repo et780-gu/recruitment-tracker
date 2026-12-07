@@ -2,11 +2,11 @@
 
 a{color:#2B4CFF}a:hover{color:#1A34C8}
 </style>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 1440px">
+<div class="ia-page">
 
 {{!header}}
 
-<main style="max-width: 1440px; margin: 0 auto; padding: 28px 28px 56px; box-sizing: border-box">
+<main class="ia-shell" style="--ia-shell-width: 1440px">
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; margin-bottom: 24px">
 <div style="display: flex; gap: 16px; align-items: center">
 <span style="width: 56px; height: 56px; flex-shrink: 0; border-radius: 12px; border: 1px solid #E3E1DB; background: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 22px; overflow: hidden">{{!logo}}</span>
@@ -19,17 +19,17 @@ a{color:#2B4CFF}a:hover{color:#1A34C8}
 </div>
 
 <div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
-<section id="preview" aria-label="Résumé preview" style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 6px; box-shadow: 0 12px 40px rgba(11,13,18,0.08); padding: 48px 56px; box-sizing: border-box; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; line-height: 1.5">
+<section id="preview" class="ia-resume-preview" aria-label="Résumé preview" style="flex: 3 1 560px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 6px; box-shadow: 0 12px 40px rgba(11,13,18,0.08); padding: clamp(18px, 4vw, 48px) clamp(16px, 4vw, 56px); box-sizing: border-box; font-family: 'Source Serif 4', Georgia, serif; font-size: 14px; line-height: 1.5">
 <div style="text-align: center; border-bottom: 1px solid #0B0D12; padding-bottom: 14px">
 <div style="font-size: 26px; font-weight: 600; letter-spacing: 0.02em">{{name}}</div>
 <sc-if value="{{contact}}"><div style="font-size: 13px; color: #3A3E48; margin-top: 4px">{{contact}}</div></sc-if>
 </div>
 <sc-if value="{{edu}}"><div style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; margin: 22px 0 8px">EDUCATION</div></sc-if>
-<sc-for list="{{edu}}" as="e" hint-placeholder-count="2"><div style="display: flex; justify-content: space-between; gap: 12px"><span><b>{{e.org}}</b>{{e.title}}</span><span style="white-space: nowrap">{{e.dates}}</span></div></sc-for>
+<sc-for list="{{edu}}" as="e" hint-placeholder-count="2"><div class="ia-resume-line" style="display: flex; justify-content: space-between; gap: 12px"><span><b>{{e.org}}</b>{{e.title}}</span><span style="white-space: nowrap">{{e.dates}}</span></div></sc-for>
 <sc-if value="{{exp}}"><div style="font-family: Inter, sans-serif; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; margin: 22px 0 8px">EXPERIENCE</div></sc-if>
 <sc-for list="{{exp}}" as="e" hint-placeholder-count="3">
 <div style="margin-bottom: 14px; padding: 6px 8px; margin-left: -8px; margin-right: -8px; border-radius: 6px; background: {{e.bg}}">
-<div style="display: flex; justify-content: space-between; gap: 12px"><span><b>{{e.org}}</b>{{e.title}}</span><span style="white-space: nowrap">{{e.dates}}</span></div>
+<div class="ia-resume-line" style="display: flex; justify-content: space-between; gap: 12px"><span><b>{{e.org}}</b>{{e.title}}</span><span style="white-space: nowrap">{{e.dates}}</span></div>
 <sc-for list="{{e.bullets}}" as="b" hint-placeholder-count="1"><div style="display: flex; gap: 8px; margin-top: 3px; padding: 2px 4px; border-radius: 4px; background: {{b.bg}}"><span>•</span><span>{{b.text}}</span></div></sc-for>
 </div>
 </sc-for>
@@ -63,7 +63,7 @@ a{color:#2B4CFF}a:hover{color:#1A34C8}
 <div style="padding: 10px 12px; background: #F3F5FF"><span style="font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #1A34C8">AFTER</span><br>{{s.after}}</div>
 </div>
 </sc-if>
-<div style="display: flex; gap: 8px; margin-top: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px">
 <button type="button" data-act="accept" data-arg="{{s.id}}" style="height: 40px; padding: 0 16px; border-radius: 9px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; background: {{s.abg}}; color: {{s.afg}}; border: {{s.aborder}}">{{s.alabel}}</button>
 <button type="button" data-act="skip" data-arg="{{s.id}}" style="height: 40px; padding: 0 14px; border-radius: 9px; border: 1px solid #D6D4CD; background: #FFFFFF; font: inherit; font-size: 13px; cursor: pointer">{{s.slabel}}</button>
 </div>

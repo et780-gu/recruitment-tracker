@@ -1,28 +1,18 @@
-<style>
-.tabbar{display:none}
-@media (max-width: 760px){
-  .app-top{padding:0 16px!important;min-height:56px!important;flex-wrap:nowrap!important}
-  .app-nav,.app-week{display:none!important}
-  .app-brand{font-size:15px!important}
-  .tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:900;background:rgba(255,255,255,0.96);backdrop-filter:blur(14px);
-    border-top:1px solid #E3E1DB;padding:6px 4px calc(6px + env(safe-area-inset-bottom));justify-content:space-around}
-  .tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;text-decoration:none;color:#5B5F6A;font-size:11px;font-weight:500}
-  .tabbar a[aria-current="page"]{color:#2B4CFF}
-  .tabbar svg{width:22px;height:22px}
-  .ia-root{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
-}
-</style>
-<header style="background: #0B0D12; color: #FFFFFF">
-<div class="app-top" style="max-width: 1440px; margin: 0 auto; padding: 0 28px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap">
-<div style="display: flex; align-items: center; gap: 36px; flex-wrap: wrap">
-<a href="#" data-act="nav" data-arg="landing" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF"><span style="width: 28px; height: 28px; border-radius: 7px; background: #2B4CFF; display: flex; align-items: center; justify-content: center"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h5"></path></svg></span><span class="app-brand" style="font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 16px">Internship Assistant</span></a>
-<nav class="app-nav" aria-label="App" style="display: flex; gap: 4px; flex-wrap: wrap; font-size: 14px">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><a href="#" data-act="nav" data-arg="{{t.page}}" aria-current="{{t.current}}" style="{{t.style}}">{{t.label}}</a></sc-for>
-</nav>
-</div>
-<div style="display: flex; align-items: center; gap: 14px; font-size: 13px; color: #B7BBC6"><span class="app-week">{{week}}</span><a href="#" data-act="nav" data-arg="settings" aria-label="Settings" title="Settings" style="{{avatar_style}}">{{initials}}</a></div>
-</div>
+<header class="ia-app-header">
+  <div class="ia-app-top">
+    <a class="ia-app-brand" href="#" data-act="nav" data-arg="landing">
+      <span class="ia-app-mark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h5"></path></svg></span>
+      <span>Internship Assistant</span>
+    </a>
+    <nav class="ia-app-nav" aria-label="App">
+      <sc-for list="{{tabs}}" as="t"><a href="#" data-act="nav" data-arg="{{t.page}}" aria-current="{{t.current}}">{{t.label}}</a></sc-for>
+    </nav>
+    <div class="ia-app-account">
+      <span class="ia-app-week">{{week}}</span>
+      <a class="ia-app-avatar" href="#" data-act="nav" data-arg="settings" aria-label="Settings" aria-current="{{settingsCurrent}}" title="Settings">{{initials}}</a>
+    </div>
+  </div>
 </header>
-<nav class="tabbar" aria-label="App sections">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><a href="#" data-act="nav" data-arg="{{t.page}}" aria-current="{{t.current}}">{{!t.icon}}<span>{{t.label}}</span></a></sc-for>
+<nav class="ia-tabbar" aria-label="App sections">
+  <sc-for list="{{tabs}}" as="t"><a href="#" data-act="nav" data-arg="{{t.page}}" aria-current="{{t.current}}">{{!t.icon}}<span>{{t.label}}</span></a></sc-for>
 </nav>

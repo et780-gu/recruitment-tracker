@@ -2,11 +2,11 @@
 
 a{color:#2B4CFF}a:hover{color:#1A34C8}
 </style>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 920px">
+<div class="ia-page">
 
 {{!header}}
 
-<main style="max-width: 1440px; margin: 0 auto; padding: 32px 28px 56px; box-sizing: border-box">
+<main class="ia-shell" style="--ia-shell-width: 1440px">
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 24px">
 <div>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #5B5F6A">SUMMER 2027 INTERNSHIPS</div>
@@ -15,33 +15,33 @@ a{color:#2B4CFF}a:hover{color:#1A34C8}
 <a href="#" data-act="add" style="height: 46px; padding: 0 18px; border-radius: 10px; background: #0B0D12; color: #FFFFFF; text-decoration: none; display: flex; align-items: center; font-size: 14px; font-weight: 600">Add a role</a>
 </div>
 
-<div role="tablist" aria-label="Filter by status" style="display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; margin-bottom: 20px">
+<div class="ia-tracker-tabs" role="tablist" aria-label="Filter by status">
 <sc-for list="{{tabs}}" as="t" hint-placeholder-count="6">
 <button type="button" role="tab" aria-selected="{{t.on}}" onClick="{{t.pick}}" style="text-align: left; font: inherit; cursor: pointer; border-radius: 14px; padding: 14px 16px; background: {{t.bg}}; color: {{t.fg}}; border: {{t.border}}"><span style="display: block; font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 600">{{t.count}}</span><span style="display: block; font-size: 13px; opacity: 0.85">{{t.label}}</span></button>
 </sc-for>
 </div>
 
-<div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+<div class="ia-tracker-layout">
 <section aria-label="Applications" style="flex: 3 1 760px; min-width: 0; background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; overflow-x: auto">
-<table style="width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px">
-<thead><tr style="text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #5B5F6A">
-<th style="padding: 14px 20px; font-weight: 500; border-bottom: 1px solid #ECEAE4">ROLE</th>
-<th style="padding: 14px 12px; font-weight: 500; border-bottom: 1px solid #ECEAE4">STATUS</th>
-<th style="padding: 14px 12px; font-weight: 500; border-bottom: 1px solid #ECEAE4">RÉSUMÉ</th>
-<th style="padding: 14px 12px; font-weight: 500; border-bottom: 1px solid #ECEAE4">APPLIED</th>
-<th style="padding: 14px 12px; font-weight: 500; border-bottom: 1px solid #ECEAE4">NEXT STEP</th>
-<th style="padding: 14px 20px 14px 12px; font-weight: 500; border-bottom: 1px solid #ECEAE4">DEADLINE</th>
+<table class="ia-tracker-table" role="table">
+<thead role="rowgroup"><tr role="row" style="text-align: left; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #5B5F6A">
+<th role="columnheader" scope="col" style="padding: 14px 20px; font-weight: 500; border-bottom: 1px solid #ECEAE4">ROLE</th>
+<th role="columnheader" scope="col" style="padding: 14px 12px; font-weight: 500; border-bottom: 1px solid #ECEAE4">STATUS</th>
+<th role="columnheader" scope="col" style="padding: 14px 12px; font-weight: 500; border-bottom: 1px solid #ECEAE4">RÉSUMÉ</th>
+<th role="columnheader" scope="col" style="padding: 14px 12px; font-weight: 500; border-bottom: 1px solid #ECEAE4">APPLIED</th>
+<th role="columnheader" scope="col" style="padding: 14px 12px; font-weight: 500; border-bottom: 1px solid #ECEAE4">NEXT STEP</th>
+<th role="columnheader" scope="col" style="padding: 14px 20px 14px 12px; font-weight: 500; border-bottom: 1px solid #ECEAE4">DEADLINE</th>
 </tr></thead>
-<tbody>
+<tbody role="rowgroup">
 <sc-if value="{{rows}}">
 <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
-<tr>
-<td style="padding: 16px 20px; border-bottom: 1px solid #F1EFEA"><span style="display: flex; gap: 12px; align-items: center"><span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 8px; border: 1px solid #E3E1DB; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 15px; overflow: hidden; background: #FFFFFF">{{!r.logo}}</span><span><span style="display: block; font-weight: 600">{{r.title}}</span><span style="display: block; font-size: 13px; color: #4A4E58">{{r.company}}</span><span style="display: flex; gap: 12px; margin-top: 4px; font-size: 12px"><sc-if value="{{r.url}}"><a href="{{r.url}}" target="_blank" rel="noopener" style="text-decoration: none">Posting ↗</a></sc-if><a href="#" data-act="remove" data-arg="{{r.id}}" style="text-decoration: none; color: #5B5F6A">Remove</a></span></span></span></td>
-<td style="padding: 16px 12px; border-bottom: 1px solid #F1EFEA"><span data-change="status" data-arg="{{r.id}}"><select aria-label="Status for {{r.title}}" style="font: inherit; font-size: 12px; padding: 5px 9px; border-radius: 6px; border: 0; background: {{r.stbg}}; color: {{r.stfg}}; font-weight: 500; cursor: pointer"><sc-for list="{{r.options}}" as="o" hint-placeholder-count="6"><option value="{{o.value}}" selected="{{o.selected}}">{{o.label}}</option></sc-for></select></span></td>
-<td style="padding: 16px 12px; border-bottom: 1px solid #F1EFEA; color: #3A3E48">{{r.resume}}</td>
-<td style="padding: 16px 12px; border-bottom: 1px solid #F1EFEA; color: #3A3E48; white-space: nowrap">{{r.applied}}</td>
-<td style="padding: 16px 12px; border-bottom: 1px solid #F1EFEA">{{r.next}}</td>
-<td style="padding: 16px 20px 16px 12px; border-bottom: 1px solid #F1EFEA"><span style="font-size: 12px; padding: 5px 9px; border-radius: 6px; background: {{r.dlbg}}; color: {{r.dlfg}}; white-space: nowrap">{{r.deadline}}</span></td>
+<tr role="row">
+<td role="cell" style="padding: 16px 20px; border-bottom: 1px solid #F1EFEA"><span style="display: flex; gap: 12px; align-items: center"><span style="width: 36px; height: 36px; flex-shrink: 0; border-radius: 8px; border: 1px solid #E3E1DB; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', sans-serif; font-weight: 700; font-size: 15px; overflow: hidden; background: #FFFFFF">{{!r.logo}}</span><span><span style="display: block; font-weight: 600">{{r.title}}</span><span style="display: block; font-size: 13px; color: #4A4E58">{{r.company}}</span><span style="display: flex; gap: 12px; margin-top: 4px; font-size: 12px"><sc-if value="{{r.url}}"><a href="{{r.url}}" target="_blank" rel="noopener" style="text-decoration: none">Posting ↗</a></sc-if><a href="#" data-act="remove" data-arg="{{r.id}}" style="text-decoration: none; color: #5B5F6A">Remove</a></span></span></span></td>
+<td role="cell" data-label="Status" style="padding: 16px 12px; border-bottom: 1px solid #F1EFEA"><span data-change="status" data-arg="{{r.id}}"><select aria-label="Status for {{r.title}}" style="font: inherit; font-size: 12px; padding: 5px 9px; border-radius: 6px; border: 0; background: {{r.stbg}}; color: {{r.stfg}}; font-weight: 500; cursor: pointer"><sc-for list="{{r.options}}" as="o" hint-placeholder-count="6"><option value="{{o.value}}" selected="{{o.selected}}">{{o.label}}</option></sc-for></select></span></td>
+<td role="cell" data-label="Résumé" style="padding: 16px 12px; border-bottom: 1px solid #F1EFEA; color: #3A3E48">{{r.resume}}</td>
+<td role="cell" data-label="Applied" style="padding: 16px 12px; border-bottom: 1px solid #F1EFEA; color: #3A3E48">{{r.applied}}</td>
+<td role="cell" data-label="Next step" style="padding: 16px 12px; border-bottom: 1px solid #F1EFEA">{{r.next}}</td>
+<td role="cell" data-label="Deadline" style="padding: 16px 20px 16px 12px; border-bottom: 1px solid #F1EFEA"><span style="font-size: 12px; padding: 5px 9px; border-radius: 6px; background: {{r.dlbg}}; color: {{r.dlfg}}; white-space: nowrap">{{r.deadline}}</span></td>
 </tr>
 </sc-for>
 </sc-if>

@@ -2,11 +2,11 @@
 
 a{color:#2B4CFF}a:hover{color:#1A34C8}
 </style>
-<div style="font-family: Inter, system-ui, sans-serif; color: #0B0D12; background: #F4F3EF; min-height: 1100px">
+<div class="ia-page">
 
 {{!header}}
 
-<main style="max-width: 1280px; margin: 0 auto; padding: 48px 32px 64px; box-sizing: border-box">
+<main class="ia-shell" style="--ia-shell-width: 1280px">
 <div style="display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 32px">
 <div>
 <div style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.1em; color: #5B5F6A">{{kicker}}</div>
@@ -16,7 +16,7 @@ a{color:#2B4CFF}a:hover{color:#1A34C8}
 <a href="#" data-act="nav" data-arg="goals" style="font-size: 15px; text-decoration: none; border: 1px solid #D6D4CD; background: #FFFFFF; color: #0B0D12; padding: 12px 18px; border-radius: 10px">Adjust my answers</a>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px">
+<div class="ia-plan-stats">
 <div style="background: #0B0D12; color: #FFFFFF; border-radius: 18px; padding: 24px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #8FA2FF">COFFEE CHATS</div><div style="font-family: 'Inter Tight', sans-serif; font-size: 56px; font-weight: 600; letter-spacing: -0.03em; margin-top: 8px">{{chats}}</div><div style="font-size: 14px; color: #B7BBC6">{{chatsNote}}</div></div>
 <div style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; padding: 24px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #2B4CFF">ROLES TO REVIEW</div><div style="font-family: 'Inter Tight', sans-serif; font-size: 56px; font-weight: 600; letter-spacing: -0.03em; margin-top: 8px">{{roles}}</div><div style="font-size: 14px; color: #4A4E58">{{rolesNote}}</div></div>
 <div style="background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; padding: 24px"><div style="font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; color: #2B4CFF">TAILORED RÉSUMÉS</div><div style="font-family: 'Inter Tight', sans-serif; font-size: 56px; font-weight: 600; letter-spacing: -0.03em; margin-top: 8px">1</div><div style="font-size: 14px; color: #4A4E58">{{tailorNote}}</div></div>
@@ -26,7 +26,7 @@ a{color:#2B4CFF}a:hover{color:#1A34C8}
 <section aria-label="This week's checklist" style="flex: 2 1 560px; background: #FFFFFF; border: 1px solid #E3E1DB; border-radius: 18px; overflow: hidden">
 <div style="padding: 20px 24px; border-bottom: 1px solid #ECEAE4"><h2 style="margin: 0; font-family: 'Inter Tight', sans-serif; font-weight: 600; font-size: 20px">This week's checklist</h2></div>
 <ol style="margin: 0; padding: 0; list-style: none">
-<sc-for list="{{tasks}}" as="t" hint-placeholder-count="5"><li style="display: flex; gap: 16px; padding: 16px 24px; border-bottom: {{t.border}}; align-items: flex-start"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5F6A; width: 36px; padding-top: 2px">{{t.day}}</span><span style="flex: 1; font-size: 15px"><b>{{t.title}}</b><br><span style="font-size: 13px; color: #4A4E58">{{t.detail}}</span></span><span style="font-size: 12px; color: #5B5F6A; white-space: nowrap">{{t.time}}</span></li></sc-for>
+<sc-for list="{{tasks}}" as="t" hint-placeholder-count="5"><li class="ia-plan-task" style="display: flex; gap: 16px; padding: 16px 24px; border-bottom: {{t.border}}; align-items: flex-start"><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #5B5F6A; width: 36px; padding-top: 2px">{{t.day}}</span><span style="flex: 1; font-size: 15px"><b>{{t.title}}</b><br><span style="font-size: 13px; color: #4A4E58">{{t.detail}}</span></span><span style="font-size: 12px; color: #5B5F6A; white-space: nowrap">{{t.time}}</span></li></sc-for>
 </ol>
 </section>
 
