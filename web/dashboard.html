@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Internship Assistant</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+<div id="app-header"></div>
+<main id="main" class="page">
+  <div class="page-head">
+    <div>
+      <div class="kicker" id="today"></div>
+      <h1 id="greeting" style="margin-top: 6px;">Good morning</h1>
+    </div>
+    <div class="row" id="goals" style="gap: 12px;"></div>
+  </div>
+
+  <div class="split">
+    <div class="main">
+      <section class="card" aria-labelledby="week-title">
+        <div class="card__head"><h2 id="week-title">This week</h2><span class="small muted" id="done-count"></span></div>
+        <div id="tasks"></div>
+      </section>
+
+      <section class="card" aria-labelledby="roles-title">
+        <div class="card__head"><h2 id="roles-title">Roles for you this week</h2><a class="small" href="jobs.html" id="see-all" style="text-decoration: none;"></a></div>
+        <div id="roles"></div>
+      </section>
+    </div>
+
+    <div class="side">
+      <section class="card" aria-labelledby="people-title">
+        <div class="card__head"><h2 id="people-title">People to reach out to</h2><span class="small muted">Fictional records</span></div>
+        <div style="padding: 10px;" id="people"></div>
+        <div style="padding: 0 22px 22px;">
+          <p class="small" id="why" style="margin-bottom: 12px; color: var(--body);"></p>
+          <div class="template">
+            <div class="template__head"><span class="template__kind" id="kind"></span><span class="template__count" id="count"></span></div>
+            <label class="sr-only" for="msg">Message</label>
+            <textarea id="msg" rows="5"></textarea>
+          </div>
+          <div class="row" style="margin-top: 12px;">
+            <button type="button" class="btn btn--primary" id="copy">Copy message</button>
+            <a class="btn" id="linkedin" target="_blank" rel="noopener noreferrer">Find on LinkedIn ↗</a>
+            <button type="button" class="btn btn--ghost" id="advance"></button>
+          </div>
+          <p class="small muted" style="margin-top: 10px;">You send every message yourself. We never post on your behalf.</p>
+        </div>
+      </section>
+
+      <section class="card card--dark card--pad" aria-labelledby="polish-title">
+        <div class="row" style="justify-content: space-between;"><h2 id="polish-title">Résumé polisher</h2><span class="label">Due Wednesday</span></div>
+        <p class="small muted" style="margin: 10px 0 16px; font-size: 14px;" id="polish-text"></p>
+        <div class="stack" style="gap: 8px; font-size: 13px; margin-bottom: 18px;">
+          <div class="row" style="justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.06);"><span>Base résumé</span><span class="muted" id="base-name"></span></div>
+          <div class="row" style="justify-content: space-between; padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.06);"><span>Tailored versions</span><span class="muted" id="tailored"></span></div>
+        </div>
+        <a class="btn btn--signal btn--block" href="polisher.html">Open the polisher</a>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="assets/js/jobs-data.js"></script>
+<script src="assets/js/demo-data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>

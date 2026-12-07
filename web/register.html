@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Create your account · Internship Assistant</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+  .register { display: flex; flex-wrap: wrap; min-height: 100vh; }
+  .register__intro { flex: 1 1 480px; background: var(--ink); color: var(--white); padding: 48px clamp(28px, 5vw, 72px); display: flex; flex-direction: column; justify-content: space-between; gap: 48px; position: relative; overflow: hidden; }
+  .register__intro::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 64px 64px; pointer-events: none; }
+  .register__intro > * { position: relative; }
+  .register__intro h1 { font-size: clamp(40px, 4.4vw, 60px); line-height: 1; letter-spacing: -0.035em; max-width: 560px; }
+  .register__intro p { margin-top: 24px; font-size: 17px; line-height: 1.6; color: var(--on-dark-muted); max-width: 480px; }
+  .intro-steps { margin: 0; padding: 24px 0 0; list-style: none; border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-direction: column; gap: 2px; }
+  .intro-steps li { display: flex; gap: 16px; align-items: center; padding: 10px 0; color: var(--on-dark-muted); }
+  .intro-steps li span { font-family: var(--font-mono); font-size: 12px; width: 28px; height: 28px; border-radius: 99px; border: 1px solid rgba(255,255,255,.24); display: flex; align-items: center; justify-content: center; }
+  .intro-steps li.is-current { color: var(--white); font-weight: 600; }
+  .intro-steps li.is-current span { background: var(--signal-on-dark); border-color: var(--signal-on-dark); color: var(--ink); }
+  .register__form { flex: 1 1 520px; padding: 48px clamp(24px, 5vw, 96px); display: flex; align-items: center; justify-content: center; }
+  .register__form form { width: 100%; max-width: 480px; display: flex; flex-direction: column; gap: 18px; }
+  .divider { display: flex; align-items: center; gap: 12px; font-size: 12px; color: var(--muted); }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .form-error { color: var(--danger); font-size: 13px; }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="register">
+  <section class="register__intro">
+    <a class="brand" href="index.html"><span class="brand__mark"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M2 4h12M2 8h8M2 12h5"/></svg></span>Internship Assistant</a>
+    <div>
+      <h1>Recruiting, planned around your week.</h1>
+      <p>Tell us your goals once. Each week you get a short list of people to contact, roles worth applying to and résumé edits for each one.</p>
+    </div>
+    <ol class="intro-steps">
+      <li class="is-current"><span>1</span>Create your account</li>
+      <li><span>2</span>Upload your base résumé</li>
+      <li><span>3</span>Set your goals and targets</li>
+      <li><span>4</span>Get your first weekly plan</li>
+    </ol>
+  </section>
+
+  <main id="main" class="register__form">
+    <form id="register" novalidate>
+      <div>
+        <div class="kicker">Step 1 of 4</div>
+        <h2 style="font-size: 32px; margin-top: 8px;">Create your account</h2>
+      </div>
+      <button type="button" class="btn btn--lg" id="sso" title="Connect your school's sign-in in the back end">Continue with school SSO</button>
+      <div class="divider">or with email</div>
+      <label class="field">Full name<input name="name" type="text" autocomplete="name" required></label>
+      <label class="field">School email<input name="email" type="email" autocomplete="email" required placeholder="you@school.edu"></label>
+      <div class="grid-2">
+        <label class="field">Program
+          <select name="program"><option>MBA</option><option>MS Finance</option><option>MS Business Analytics</option><option>Other master's</option></select>
+        </label>
+        <label class="field">Graduation
+          <select name="grad"><option>May 2027</option><option>Dec 2027</option><option>May 2028</option></select>
+        </label>
+      </div>
+      <fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px;">
+        <legend class="field" style="margin-bottom: 6px;">Recruiting for</legend>
+        <div class="grid-2">
+          <label class="choice-card"><input type="radio" name="goal" value="internship" checked><span><b>Summer internship</b><br><span class="small muted">Summer 2027</span></span></label>
+          <label class="choice-card"><input type="radio" name="goal" value="fulltime"><span><b>Full-time role</b><br><span class="small muted">After graduation</span></span></label>
+        </div>
+      </fieldset>
+      <label class="field">Password<input name="password" type="password" autocomplete="new-password" minlength="12" required><span class="hint">At least 12 characters</span></label>
+      <p class="form-error" id="error" role="alert" hidden></p>
+      <button class="btn btn--primary btn--lg" type="submit">Create account</button>
+      <p class="small muted" style="text-align: center;">Prototype: your details stay in this browser until the back end is connected. Your password is never stored here.</p>
+      <p class="small muted" style="text-align: center;">Just looking? <a href="dashboard.html" id="demo">Explore the demo</a></p>
+    </form>
+  </main>
+</div>
+<script src="assets/js/jobs-data.js"></script>
+<script src="assets/js/demo-data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/register.js"></script>
+</body>
+</html>

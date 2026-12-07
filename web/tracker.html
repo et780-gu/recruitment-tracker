@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application tracker · Internship Assistant</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+</head>
+<body>
+<div id="app-header"></div>
+<main id="main" class="page">
+  <div class="page-head">
+    <div>
+      <div class="kicker" id="kicker">Summer 2027 internships</div>
+      <h1 style="margin-top: 6px;">Application tracker</h1>
+    </div>
+    <a class="btn btn--primary" href="jobs.html?tab=all">Add a role</a>
+  </div>
+
+  <div class="status-tiles" id="tiles" role="group" aria-label="Filter by status"></div>
+
+  <div class="split">
+    <section class="card" aria-label="Applications" style="flex: 3 1 760px; min-width: 0;">
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th scope="col">Role</th><th scope="col">Status</th><th scope="col">Résumé</th><th scope="col">Applied</th><th scope="col">Next step</th><th scope="col">Deadline</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div id="empty" class="empty" style="margin: 20px;" hidden></div>
+    </section>
+    <aside class="side" style="flex: 1 1 300px;">
+      <div class="card card--pad">
+        <h2 style="font-size: 18px; margin-bottom: 12px;">Reminders</h2>
+        <p class="small" style="font-size: 14px; color: var(--body);" id="reminder"></p>
+        <a href="settings.html#notifications" class="small" style="display: inline-block; margin-top: 12px; text-decoration: none;">Reminder settings</a>
+      </div>
+      <div class="card card--dark card--pad">
+        <div class="label">This week's plan</div>
+        <p class="small muted" style="margin-top: 10px; font-size: 14px;">Apply to your top 2 saved roles by Friday, with a tailored résumé for each.</p>
+        <a class="btn btn--signal btn--block" href="polisher.html" style="margin-top: 16px;">Tailor a résumé</a>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="assets/js/jobs-data.js"></script>
+<script src="assets/js/demo-data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/tracker.js"></script>
+</body>
+</html>

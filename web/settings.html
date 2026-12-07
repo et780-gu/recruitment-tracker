@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings · Internship Assistant</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<style>
+  .settings-nav { flex: 1 1 200px; max-width: 240px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+  .settings-nav a { text-decoration: none; color: var(--body); padding: 12px 14px; border-radius: var(--radius-md); }
+  .settings-nav a:hover { background: var(--white); color: var(--ink); }
+  @media (min-width: 900px) { .settings-nav { position: sticky; top: 20px; } }
+  @media (max-width: 899px) { .settings-nav { max-width: none; flex-direction: row; flex-wrap: wrap; } }
+  .kv { display: flex; gap: 16px; align-items: center; padding: 14px 24px; border-top: 1px solid var(--row-line); font-size: 14px; flex-wrap: wrap; }
+  .kv dt { width: 220px; color: var(--secondary); }
+  .kv dd { margin: 0; flex: 1; font-weight: 500; min-width: 160px; }
+  .switch { display: flex; gap: 16px; align-items: center; padding: 16px 24px; border-top: 1px solid var(--row-line); cursor: pointer; }
+  .switch input { width: 20px; height: 20px; accent-color: var(--signal); }
+  section[id] { scroll-margin-top: 20px; }
+</style>
+</head>
+<body>
+<div id="app-header"></div>
+<main id="main" class="page page--settings">
+  <h1 style="margin-bottom: 24px;">Settings</h1>
+  <div class="split" style="gap: 28px;">
+    <nav class="settings-nav" aria-label="Settings sections">
+      <a href="#profile">Profile</a><a href="#goals">Goals and targets</a><a href="#resumes">Résumés</a><a href="#notifications">Notifications</a><a href="#privacy">Privacy and data</a>
+    </nav>
+    <div class="stack" style="flex: 999 1 560px; min-width: 0; gap: 20px;">
+      <section id="profile" class="card card--pad" aria-labelledby="h-profile">
+        <h2 id="h-profile" style="margin-bottom: 18px;">Profile</h2>
+        <form id="profile-form" class="grid-2">
+          <label class="field">Full name<input name="name" required autocomplete="name"></label>
+          <label class="field">School email<input name="email" type="email" required autocomplete="email"></label>
+          <label class="field">Program<select name="program"><option>MBA</option><option>MS Finance</option><option>MS Business Analytics</option><option>Other master's</option></select></label>
+          <label class="field">Recruiting for<select name="goal"><option value="internship">Summer 2027 internship</option><option value="fulltime">Full-time role</option></select></label>
+          <div style="grid-column: 1 / -1;"><button class="btn btn--primary" type="submit">Save profile</button></div>
+        </form>
+      </section>
+
+      <section id="goals" class="card" aria-labelledby="h-goals">
+        <div class="row" style="justify-content: space-between; padding: 24px 24px 8px;"><h2 id="h-goals">Goals and targets</h2><span class="small muted">Changes apply to next Monday's plan</span></div>
+        <dl id="goal-list" style="margin: 0;"></dl>
+        <div style="padding: 16px 24px 24px;"><a class="btn" href="goals.html?from=settings">Edit goals</a></div>
+      </section>
+
+      <section id="resumes" class="card card--pad" aria-labelledby="h-resumes">
+        <h2 id="h-resumes" style="margin-bottom: 16px;">Résumés</h2>
+        <div class="stack" style="gap: 10px;" id="resume-list"></div>
+      </section>
+
+      <section id="notifications" class="card" aria-labelledby="h-notes">
+        <h2 id="h-notes" style="padding: 24px 24px 8px;">Notifications</h2>
+        <div id="note-list"></div>
+      </section>
+
+      <section id="privacy" class="card card--pad" aria-labelledby="h-privacy">
+        <h2 id="h-privacy" style="margin-bottom: 10px;">Privacy and data</h2>
+        <p style="font-size: 14px; color: var(--body); max-width: 640px; margin-bottom: 18px;">Your résumé and answers are private to you. We never contact anyone or post on LinkedIn for you, and your sponsorship answer is used only to sort roles. In this prototype everything stays in this browser.</p>
+        <div class="row">
+          <button type="button" class="btn" id="download">Download my data</button>
+          <button type="button" class="btn btn--danger" id="delete">Delete my data</button>
+        </div>
+        <div id="confirm" class="flag" style="margin-top: 16px;" hidden>
+          <p style="font-size: 14px;"><b>Delete everything saved in this browser?</b> Your profile, goals, tracker and notes will be removed. This can't be undone.</p>
+          <div class="row" style="margin-top: 12px;"><button type="button" class="btn btn--danger" id="confirm-yes">Yes, delete</button><button type="button" class="btn" id="confirm-no">Cancel</button></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>
+<script src="assets/js/jobs-data.js"></script>
+<script src="assets/js/demo-data.js"></script>
+<script src="assets/js/core.js"></script>
+<script src="assets/js/pages/settings.js"></script>
+</body>
+</html>
