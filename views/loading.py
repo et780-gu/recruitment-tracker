@@ -14,7 +14,7 @@ STAGES = ("Listings", "Your profile", "Ranking", "Alumni", "Your page")
 TIPS = (
     "Tip: save a role to the tracker and its status follows you to every page.",
     "Tip: alumni at an employer are often the fastest route to a referral.",
-    "Tip: the résumé polisher tailors your bullets to each posting's own words.",
+    "Tip: the resume polisher tailors your bullets to each posting's own words.",
     "Tip: Today's list refreshes from employer job boards every 3 hours.",
     "Tip: three coffee chats a week is a steady, sustainable pace.",
 )

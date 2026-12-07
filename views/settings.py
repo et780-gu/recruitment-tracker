@@ -1,4 +1,4 @@
-"""Settings (journey screen 10): profile, goals, résumés, notifications, privacy and data."""
+"""Settings (journey screen 10): profile, goals, resumes, notifications, privacy and data."""
 import json
 
 import streamlit as st

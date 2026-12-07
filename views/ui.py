@@ -2,7 +2,7 @@
 
 Each screen is the designer's HTML from the Claude Design canvas (views/templates), filled with live data by
 a small template engine and mounted with one Streamlit custom component. Clicks on elements marked
-data-act come back to Python as events, so the existing services (inventory, ranking, résumé match and
+data-act come back to Python as events, so the existing services (inventory, ranking, resume match and
 polish, tracker, outreach) do the work.
 
 Template syntax (the design canvas's own): {{path}} inserts an escaped value, {{!path}} inserts trusted
@@ -227,7 +227,7 @@ function click(e, st) {
     const w = window.open('', '_blank');
     if (!w) return;
     w.document.write('<!doctype html><html><head><title>' + (pr.getAttribute('data-title') || 'Resume') + '</title>' +
-      '<style>body{margin:40px;font-family:Georgia,serif;color:#0B0D12}@page{margin:18mm}</style></head><body>' + (src ? src.innerHTML : '') + '</body></html>');
+      '<style>body{margin:40px;font-family:Georgia,serif;color:#0B0D12}@page{margin:18mm}</style></head><body>' + (src ? src.outerHTML : '') + '</body></html>');
     w.document.close(); w.focus(); setTimeout(() => w.print(), 300);
     return;
   }
