@@ -35,7 +35,7 @@ SAMPLE_RESUME = (
     "- Developed product positioning and segmentation for a fictional launch.\n"
     "- I used Excel, SQL, data analysis, and stakeholder management to present findings."
 )
-# A fuller fictional résumé for the onboarding "use the sample" path. Every detail is invented.
+# A fuller fictional resume for the onboarding "use the sample" path. Every detail is invented.
 SAMPLE_RESUME_FULL = """Alex Rivera (fictional sample)
 alex.rivera@school.edu · New York, NY
 

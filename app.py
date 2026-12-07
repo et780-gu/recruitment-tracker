@@ -1,8 +1,8 @@
 """Internship Assistant: Streamlit entry point.
 
 Screens live in views/. The landing page is first, then Register. Today's list (Discover) is public.
-Everything else belongs to a signed-in student: onboarding (résumé, goals, plan), then Dashboard, Jobs,
-People, Résumé, Tracker and Settings.
+Everything else belongs to a signed-in student: onboarding (resume, goals, plan), then Dashboard, Jobs,
+People, Resume, Tracker and Settings.
 """
 import streamlit as st
 
@@ -19,13 +19,13 @@ PAGES = {
     "register": st.Page(register.render, title="Create your account", url_path="register"),
     "signin": st.Page(register.render_signin, title="Sign in", url_path="signin"),
     "today": st.Page(discover.render, title="Today's list", url_path="today"),
-    "upload": st.Page(onboarding.render_upload, title="Upload your base résumé", url_path="upload"),
+    "upload": st.Page(onboarding.render_upload, title="Upload your base resume", url_path="upload"),
     "goals": st.Page(onboarding.render_goals, title="Shape your recruiting week", url_path="goals"),
     "plan": st.Page(onboarding.render_plan, title="Your first week", url_path="plan"),
     "dashboard": st.Page(dashboard.render, title="Dashboard", url_path="dashboard"),
     "jobs": st.Page(jobs.render, title="Jobs", url_path="jobs"),
     "people": st.Page(people.render, title="People", url_path="people"),
-    "resume": st.Page(resume.render, title="Résumé", url_path="resume"),
+    "resume": st.Page(resume.render, title="Resume", url_path="resume"),
     "tracker": st.Page(tracker.render, title="Tracker", url_path="tracker"),
     "settings": st.Page(settings.render, title="Settings", url_path="settings"),
 }
