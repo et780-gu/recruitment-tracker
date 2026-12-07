@@ -42,20 +42,20 @@
       "open_listings": 10
     },
     {
+      "company": "Formlabs",
+      "open_listings": 10
+    },
+    {
       "company": "Zoox",
+      "open_listings": 9
+    },
+    {
+      "company": "Pinterest",
       "open_listings": 9
     },
     {
       "company": "Duetti",
       "open_listings": 9
-    },
-    {
-      "company": "Pinterest",
-      "open_listings": 8
-    },
-    {
-      "company": "Formlabs",
-      "open_listings": 8
     },
     {
       "company": "Salesforce",
@@ -130,7 +130,7 @@
       "open_listings": 3
     },
     {
-      "company": "Generalmatter",
+      "company": "General Matter",
       "open_listings": 3
     },
     {
@@ -178,6 +178,10 @@
       "open_listings": 2
     },
     {
+      "company": "NewYork-Presbyterian",
+      "open_listings": 2
+    },
+    {
       "company": "Piper Sandler",
       "open_listings": 2
     },
@@ -198,15 +202,11 @@
       "open_listings": 2
     },
     {
-      "company": "Pimcareers",
+      "company": "PIMCO",
       "open_listings": 2
     },
     {
-      "company": "C3Ascend",
-      "open_listings": 2
-    },
-    {
-      "company": "Formlabsinternships",
+      "company": "C3 Ascend",
       "open_listings": 2
     },
     {
@@ -258,15 +258,7 @@
       "open_listings": 1
     },
     {
-      "company": "NewYork-Presbyterian",
-      "open_listings": 1
-    },
-    {
       "company": "Kemps",
-      "open_listings": 1
-    },
-    {
-      "company": "NewYork-Presbyterian Hospital",
       "open_listings": 1
     },
     {
@@ -306,10 +298,6 @@
       "open_listings": 1
     },
     {
-      "company": "Precision Medicine Group",
-      "open_listings": 1
-    },
-    {
       "company": "Bristol Myers Squibb",
       "open_listings": 1
     },
@@ -330,11 +318,11 @@
       "open_listings": 1
     },
     {
-      "company": "Precisionmedicinegroup",
+      "company": "Precision Medicine Group",
       "open_listings": 1
     },
     {
-      "company": "Precisionaq",
+      "company": "Precision AQ",
       "open_listings": 1
     }
   ]
