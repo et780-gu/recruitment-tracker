@@ -1,9 +1,11 @@
 """A loading screen that reports what the app is actually doing, game style.
 
-app.py creates one Loader per run and hands loader.step to build(). Each step redraws a
-fixed full-screen overlay with a segmented progress bar, the current stage and a stage list.
-Quick runs (most clicks) finish before the overlay fades in, so it only appears when there
-is real waiting: the first visit, a fresh job refresh, or a new ranking after goals change.
+app.py creates one Loader per run and hands it to build(). The overlay is drawn only when the
+run does real work: the first run of a session, a new job inventory, or ranking roles again
+after goals or the resume change (build() calls activate() for those). Ordinary clicks,
+scrolling and page switches never draw it. Even then it fades in only after a short wait, and
+each later step continues the same fade (a negative animation delay) so the overlay never
+flickers back to transparent between steps.
 """
 import time
 from html import escape
@@ -74,18 +76,36 @@ def _html(start, pct, stage, label, detail, wait, tip):
 
 
 class Loader:
-    def __init__(self, delay=DELAY):
+    def __init__(self, active=False, delay=DELAY):
         self.t0 = time.perf_counter()
         self.slot = st.empty()
+        self.active = active
+        self.drawn = False
         self.pct = 0
+        self.last = None
         self.delay = delay
         self.tip = TIPS[int(time.time() // 8) % len(TIPS)]
 
+    def activate(self):
+        """Real work is starting: show the overlay from the current step on."""
+        if not self.active:
+            self.active = True
+            if self.last:
+                self.step(*self.last)
+
     def step(self, pct, stage, label, detail=""):
-        """Show progress: pct 0-100, stage index into STAGES, a short label and an optional detail line."""
-        wait = max(0.0, self.delay - (time.perf_counter() - self.t0))
+        """Record progress: pct 0-100, stage index into STAGES, a short label and an optional detail line."""
+        self.last = (pct, stage, label, detail)
+        if not self.active:
+            return
+        # Negative once the wait has passed: the fade-in carries on instead of restarting.
+        wait = self.delay - (time.perf_counter() - self.t0)
         self.slot.markdown(_html(self.pct, pct, stage, label, detail, wait, self.tip), unsafe_allow_html=True)
+        self.drawn = True
         self.pct = pct
 
+    __call__ = step
+
     def done(self):
-        self.slot.empty()
+        if self.drawn:
+            self.slot.empty()

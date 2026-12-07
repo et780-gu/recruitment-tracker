@@ -84,12 +84,17 @@ def _alumni():
 
 def build(progress=None):
     """Collect everything a page needs for this run and store it in session state.
-    progress(pct, stage, label, detail) is called as each stage starts (see views/loading.py)."""
+    progress(pct, stage, label, detail) is called as each stage starts; progress.activate(), when present,
+    marks this run as real work so the loading screen shows (see views/loading.py)."""
     progress = progress or (lambda *a, **k: None)
+    activate = getattr(progress, "activate", lambda: None)
     progress(6, 0, "Opening today's listings")
     uid = current_user()
     student = student_id(uid) if uid else None
     version = inventory_version()
+    if st.session_state.get("_inventory_version") != version:  # new listings to load
+        activate()
+        st.session_state["_inventory_version"] = version
     try:
         published, published_at, jobs, metadata = public_index(version)
     except Exception:
@@ -107,6 +112,7 @@ def build(progress=None):
     key = json.dumps([version, student, goals, sorted(active_skills) if active_skills is not None else None], sort_keys=True)
     cache = st.session_state.setdefault("_ranked", {})
     if cache.get(student, (None,))[0] != key:
+        activate()
         progress(40, 2, "Ranking roles against your goals" if student else "Sorting roles",
                  f"Scoring {len(jobs)} listings" + (" on your resume and targets" if student else ""))
         cache[student] = (key, rank(jobs, metadata, goals, active_skills))
