@@ -15,23 +15,23 @@
     },
     {
       "company": "Intuit",
-      "open_listings": 13
+      "open_listings": 14
     },
     {
       "company": "Lyft",
       "open_listings": 13
     },
     {
-      "company": "Capital One",
+      "company": "Amazon",
       "open_listings": 12
     },
     {
-      "company": "Amazon",
-      "open_listings": 11
+      "company": "NVIDIA",
+      "open_listings": 12
     },
     {
-      "company": "NVIDIA",
-      "open_listings": 11
+      "company": "Capital One",
+      "open_listings": 12
     },
     {
       "company": "Mars",
@@ -102,16 +102,16 @@
       "open_listings": 5
     },
     {
+      "company": "WSFS Bank",
+      "open_listings": 5
+    },
+    {
       "company": "ServiceNow",
       "open_listings": 5
     },
     {
       "company": "Vanguard",
       "open_listings": 5
-    },
-    {
-      "company": "WSFS Bank",
-      "open_listings": 4
     },
     {
       "company": "Divergent",
@@ -170,6 +170,10 @@
       "open_listings": 2
     },
     {
+      "company": "Koch",
+      "open_listings": 2
+    },
+    {
       "company": "Adobe",
       "open_listings": 2
     },
@@ -190,6 +194,10 @@
       "open_listings": 2
     },
     {
+      "company": "The Campbell's Company",
+      "open_listings": 2
+    },
+    {
       "company": "Goldman Sachs",
       "open_listings": 2
     },
@@ -207,6 +215,10 @@
     },
     {
       "company": "C3 Ascend",
+      "open_listings": 2
+    },
+    {
+      "company": "Togetherai",
       "open_listings": 2
     },
     {
@@ -254,10 +266,6 @@
       "open_listings": 1
     },
     {
-      "company": "Koch",
-      "open_listings": 1
-    },
-    {
       "company": "Kemps",
       "open_listings": 1
     },
@@ -279,10 +287,6 @@
     },
     {
       "company": "Hewlett Packard Enterprise",
-      "open_listings": 1
-    },
-    {
-      "company": "The Campbell's Company",
       "open_listings": 1
     },
     {
