@@ -22,10 +22,6 @@
       "open_listings": 13
     },
     {
-      "company": "Lyft",
-      "open_listings": 12
-    },
-    {
       "company": "NVIDIA",
       "open_listings": 12
     },
@@ -34,15 +30,19 @@
       "open_listings": 12
     },
     {
+      "company": "Lyft",
+      "open_listings": 11
+    },
+    {
+      "company": "Formlabs",
+      "open_listings": 11
+    },
+    {
       "company": "Mars",
       "open_listings": 10
     },
     {
       "company": "GoFundMe",
-      "open_listings": 10
-    },
-    {
-      "company": "Formlabs",
       "open_listings": 10
     },
     {
@@ -78,15 +78,15 @@
       "open_listings": 7
     },
     {
-      "company": "Salesforce",
-      "open_listings": 7
-    },
-    {
       "company": "General Motors",
       "open_listings": 6
     },
     {
       "company": "FedEx",
+      "open_listings": 6
+    },
+    {
+      "company": "Salesforce",
       "open_listings": 6
     },
     {
