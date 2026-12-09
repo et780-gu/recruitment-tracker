@@ -18,11 +18,11 @@
       "open_listings": 14
     },
     {
-      "company": "Lyft",
+      "company": "Amazon",
       "open_listings": 13
     },
     {
-      "company": "Amazon",
+      "company": "Lyft",
       "open_listings": 12
     },
     {
@@ -46,6 +46,10 @@
       "open_listings": 10
     },
     {
+      "company": "Duetti",
+      "open_listings": 10
+    },
+    {
       "company": "Zoox",
       "open_listings": 9
     },
@@ -54,11 +58,7 @@
       "open_listings": 9
     },
     {
-      "company": "Duetti",
-      "open_listings": 9
-    },
-    {
-      "company": "Salesforce",
+      "company": "Amgen",
       "open_listings": 8
     },
     {
@@ -70,15 +70,19 @@
       "open_listings": 7
     },
     {
+      "company": "Google",
+      "open_listings": 7
+    },
+    {
       "company": "DoorDash",
       "open_listings": 7
     },
     {
-      "company": "Amgen",
-      "open_listings": 6
+      "company": "Salesforce",
+      "open_listings": 7
     },
     {
-      "company": "Google",
+      "company": "General Motors",
       "open_listings": 6
     },
     {
@@ -86,7 +90,7 @@
       "open_listings": 6
     },
     {
-      "company": "General Motors",
+      "company": "Walmart",
       "open_listings": 5
     },
     {
@@ -118,15 +122,27 @@
       "open_listings": 4
     },
     {
-      "company": "Walmart",
-      "open_listings": 3
-    },
-    {
       "company": "Waymo",
       "open_listings": 3
     },
     {
+      "company": "Cargill",
+      "open_listings": 3
+    },
+    {
       "company": "Stripe",
+      "open_listings": 3
+    },
+    {
+      "company": "Adobe",
+      "open_listings": 3
+    },
+    {
+      "company": "Piper Sandler",
+      "open_listings": 3
+    },
+    {
+      "company": "GSK",
       "open_listings": 3
     },
     {
@@ -150,10 +166,6 @@
       "open_listings": 2
     },
     {
-      "company": "Cargill",
-      "open_listings": 2
-    },
-    {
       "company": "Whirlpool",
       "open_listings": 2
     },
@@ -174,19 +186,11 @@
       "open_listings": 2
     },
     {
-      "company": "Adobe",
-      "open_listings": 2
-    },
-    {
       "company": "Macy's",
       "open_listings": 2
     },
     {
       "company": "NewYork-Presbyterian",
-      "open_listings": 2
-    },
-    {
-      "company": "Piper Sandler",
       "open_listings": 2
     },
     {
@@ -298,7 +302,7 @@
       "open_listings": 1
     },
     {
-      "company": "GSK",
+      "company": "Horizon",
       "open_listings": 1
     },
     {
@@ -327,6 +331,10 @@
     },
     {
       "company": "Precision AQ",
+      "open_listings": 1
+    },
+    {
+      "company": "G2Vp",
       "open_listings": 1
     }
   ]
