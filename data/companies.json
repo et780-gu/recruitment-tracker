@@ -14,15 +14,15 @@
       "open_listings": 17
     },
     {
-      "company": "Intuit",
-      "open_listings": 14
+      "company": "Amgen",
+      "open_listings": 15
     },
     {
       "company": "Amazon",
       "open_listings": 13
     },
     {
-      "company": "NVIDIA",
+      "company": "Intuit",
       "open_listings": 12
     },
     {
@@ -46,28 +46,20 @@
       "open_listings": 10
     },
     {
+      "company": "NVIDIA",
+      "open_listings": 10
+    },
+    {
       "company": "Duetti",
       "open_listings": 10
     },
     {
-      "company": "Zoox",
+      "company": "Humana",
       "open_listings": 9
     },
     {
       "company": "Pinterest",
       "open_listings": 9
-    },
-    {
-      "company": "Amgen",
-      "open_listings": 8
-    },
-    {
-      "company": "Johnson & Johnson",
-      "open_listings": 7
-    },
-    {
-      "company": "Humana",
-      "open_listings": 7
     },
     {
       "company": "Google",
@@ -86,6 +78,10 @@
       "open_listings": 6
     },
     {
+      "company": "ServiceNow",
+      "open_listings": 6
+    },
+    {
       "company": "Salesforce",
       "open_listings": 6
     },
@@ -98,11 +94,11 @@
       "open_listings": 5
     },
     {
-      "company": "UPS",
+      "company": "Johnson & Johnson",
       "open_listings": 5
     },
     {
-      "company": "Keurig Dr Pepper",
+      "company": "UPS",
       "open_listings": 5
     },
     {
@@ -110,23 +106,23 @@
       "open_listings": 5
     },
     {
-      "company": "ServiceNow",
+      "company": "Vanguard",
       "open_listings": 5
     },
     {
-      "company": "Vanguard",
-      "open_listings": 5
+      "company": "Cargill",
+      "open_listings": 4
     },
     {
       "company": "Divergent",
       "open_listings": 4
     },
     {
-      "company": "Waymo",
-      "open_listings": 3
+      "company": "Keurig Dr Pepper",
+      "open_listings": 4
     },
     {
-      "company": "Cargill",
+      "company": "Waymo",
       "open_listings": 3
     },
     {
@@ -147,6 +143,14 @@
     },
     {
       "company": "General Matter",
+      "open_listings": 3
+    },
+    {
+      "company": "Perpay",
+      "open_listings": 3
+    },
+    {
+      "company": "Biomedrealty",
       "open_listings": 3
     },
     {
@@ -182,10 +186,6 @@
       "open_listings": 2
     },
     {
-      "company": "Koch",
-      "open_listings": 2
-    },
-    {
       "company": "Macy's",
       "open_listings": 2
     },
@@ -203,10 +203,6 @@
     },
     {
       "company": "Goldman Sachs",
-      "open_listings": 2
-    },
-    {
-      "company": "Southern California Edison",
       "open_listings": 2
     },
     {
@@ -274,10 +270,6 @@
       "open_listings": 1
     },
     {
-      "company": "Sandisk",
-      "open_listings": 1
-    },
-    {
       "company": "HarperCollins",
       "open_listings": 1
     },
@@ -306,19 +298,11 @@
       "open_listings": 1
     },
     {
-      "company": "Bristol Myers Squibb",
-      "open_listings": 1
-    },
-    {
-      "company": "PwC",
-      "open_listings": 1
-    },
-    {
-      "company": "Dow",
-      "open_listings": 1
-    },
-    {
       "company": "D. E. Shaw Group",
+      "open_listings": 1
+    },
+    {
+      "company": "Southern California Edison",
       "open_listings": 1
     },
     {
@@ -334,7 +318,19 @@
       "open_listings": 1
     },
     {
+      "company": "Koch",
+      "open_listings": 1
+    },
+    {
       "company": "G2Vp",
+      "open_listings": 1
+    },
+    {
+      "company": "Rclco",
+      "open_listings": 1
+    },
+    {
+      "company": "Endeavor",
       "open_listings": 1
     }
   ]
