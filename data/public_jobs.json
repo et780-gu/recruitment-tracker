@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-10T08:17:44.078124+00:00",
+  "updated_at": "2026-12-11T03:25:35.272004+00:00",
   "jobs": [
     {
       "id": "web:e1d63cc5b98d96a67b3dc00e",
@@ -70,7 +70,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -106,7 +106,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -181,7 +181,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -469,7 +469,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -577,7 +577,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -715,7 +715,7 @@
       ],
       "active": true,
       "board": "Greenhouse:momentumcompany3",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:gofundme:8380054",
@@ -738,7 +738,7 @@
       ],
       "active": true,
       "board": "Greenhouse:gofundme",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:gofundme:8380023",
@@ -759,18 +759,18 @@
       ],
       "active": true,
       "board": "Greenhouse:gofundme",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:gofundme:8380488",
       "company": "Gofundme",
-      "title": "Data Science Intern, Summer 2027",
+      "title": "Data Science Intern, Masters or PHD Summer 2027",
       "location": "San Francisco, CA",
       "sponsorship": "Not stated",
       "evidence": "Not stated — eligibility screening not yet connected.",
       "experience": "Not stated",
       "deadline": "Not stated",
-      "description": "Want to help us help others? We’re hiring!  \n GoFundMe is the world’s most powerful community for good, dedicated to helping people help each other. By uniting individuals and nonprofits in one place, GoFundMe makes it easy and safe for people to ask for help and support causes, for themselves and each other. Together, our community has raised more than $50 billion since 2010. \n Join us! GoFundMe is looking for a Decision Science Intern to join our Data &amp; AI team and support our consumer product team. We help GoFundMe make better decisions and build intelligent systems that power generosity at scale, combining statistical rigor, experimentation, machine learning, and applied AI with a deep understanding of our business and users. \n You’ll work alongside data scientists, analysts, and engineers to solve meaningful business problems, from understanding donor behavior and fundraiser success to improving product experiences and automating analytical workflows. You’ll build AI-first systems: reusable solutions that incorporate AI into how they analyze information, generate insights, or take action, with rigorous evaluation and appropriate human oversight. \n  This opportunity is open to master’s or PhD students entering their final year of study. This paid, ten-week internship is planned for early June through early August 2027, with a schedule of up to 40 hours per week. Interns will be based near our San Francisco, CA office and follow the team’s approved hybrid schedule.  \n  The Job  \n \n Translate business and product questions into well-defined analytical problems, success metrics, and actionable recommendations. \n Use SQL and Python to explore data, build reliable datasets, and apply statistical methods and machine learning to real-world problems. \n Design and analyze experiments, assess uncertainty, and distinguish correlation from causation. \n Build AI-first systems that automate repeatable analysis, support decisions, or improve user experiences using predictive models, LLMs, and AI agents where appropriate. \n Establish clear baselines and reproducible evaluations to measure accuracy, business impact, reliability, latency, and cost. Investigate failure cases and iterate. \n Follow responsible AI practices, including protecting sensitive data, grounding outputs in trusted sources, assessing bias, and incorporating human review where needed. \n Use AI coding and analysis tools to accelerate development while independently validating generated code, results, and conclusions. \n Collaborate with technical and business partners to deliver documented, reusable solutions with monitoring and a clear path to continued use. \n \n  You  \n \n Pursuing a master’s or PhD in Data Science, Statistics, Computer Science, Mathematics, Economics, Operations Research, or a related quantitative discipline, and entering your final year of study. \n Strong SQL and Python skills, including the ability to write, explain, and debug code independently. \n A solid foundation in statistics, probability, experimental design, and machine learning. \n Experience working with real-world data through coursework, research, internships, or independent projects. \n Sound judgment about the limitations of AI-generated outputs and the importance of data quality, reproducibility, privacy, and validation. \n Comfortable navigating ambiguity, learning quickly, and balancing analytical rigor with practical delivery. \n Strong written and verbal communication skills, a commitment to documentation, and the ability to collaborate with technical and non-technical partners. \n \n  Preferred  \n \n Experience with causal inference, forecasting, recommendation systems, optimization, or natural language processing. \n Hands-on experience applying AI tools, models, or APIs, with an interest in building AI-first systems and evaluating their performance. \n Experience building LLM applications, retrieval workflows, or agents with structured outputs, tool use, and automated evaluations. \n Familiarity with Git, automated testing, cloud environments, or deploying and monitoring data science applications. \n Research or projects demonstrating measurable impact through machine learning, AI, or analytical automation. \n \n  Why you'll love it here  \n \n  Make an Impact:  Be part of a mission-driven organization making a positive difference in millions of lives every year. \n  Innovative Environment:  Work with a diverse, passionate, and talented team in a fast-paced, forward-thinking atmosphere. \n  Collaborative Team:  Join a fun and collaborative team that works hard and celebrates success together. \n  Growth Opportunities:  Participate in learning, development, and recognition programs to help you thrive and grow. \n  Commitment to DEI:  Contribute to diversity, equity, and inclusion through ongoing initiatives and employee resource groups. \n  Community Engagement:  Make a difference through our volunteering program. \n \n  We live by our core values:   impatient to be great ,  find a way ,  earn trust every day ,  fueled by purpose . Be a part of something bigger with us! \n GoFundMe is proud to be an equal opportunity employer that actively pursues candidates of diverse backgrounds and experiences. We do not discriminate on the basis of race, color, religion, ethnicity, nationality or national origin, sex, sexual orientation, gender, gender identity or expression, pregnancy status, marital status, age, medical condition, mental or physical disability, or military or veteran status. \n The hourly rate for this position is $75.00. The pay rate was determined by role, level, and possible location across the US. Individual pay is determined by work location and additional factors including job-related skills, experience, and relevant education or training. Your recruiter can share more about the specific pay rate based on your location during the hiring process. \n If you require a reasonable accommodation to complete a job application or a job interview or to otherwise participate in the hiring process, please fill out this  accommodation form . \n  Global Data Privacy Notice for Job Candidates and Applicants   Depending on your location, the General Data Protection Regulation (GDPR) or certain US privacy laws may regulate the way we manage the data of job applicants. Our full notice outlining how data will be processed as part of the application procedure for applicable locations is available  here . By submitting your application, you are agreeing to our use and processing of your data as required. \n  Learn more about GoFundMe    We’re proud to partner with&nbsp; GoFundMe.org , an independent public charity, to extend the reach and impact of our generous community, while helping drive critical social change. You can learn more about GoFundMe.org’s activities and impact in their  FY 2026 annual report . \n Our annual  Year in Help report  reflects our community’s impact in advancing our mission of helping people help each other. For recent company news and announcements, visit our  Newsroom .",
+      "description": "Want to help us help others? We’re hiring!  \n GoFundMe is the world’s most powerful community for good, dedicated to helping people help each other. By uniting individuals and nonprofits in one place, GoFundMe makes it easy and safe for people to ask for help and support causes, for themselves and each other. Together, our community has raised more than $50 billion since 2010. \n Join us! GoFundMe is looking for a Decision Science Intern to join our Data &amp; AI team and support our consumer product team. We help GoFundMe make better decisions and build intelligent systems that power generosity at scale, combining statistical rigor, experimentation, machine learning, and applied AI with a deep understanding of our business and users. \n You’ll work alongside data scientists, analysts, and engineers to solve meaningful business problems, from understanding donor behavior and fundraiser success to improving product experiences and automating analytical workflows. You’ll build AI-first systems: reusable solutions that incorporate AI into how they analyze information, generate insights, or take action, with rigorous evaluation and appropriate human oversight. \n  This opportunity is open to master’s or PhD students entering their final year of study. This paid, ten-week internship is planned for early June through early August 2027, with a schedule of up to 40 hours per week. Interns will be based near our San Francisco, CA office and follow the team’s approved hybrid schedule.  \n  The Job  \n \n Translate business and product questions into well-defined analytical problems, success metrics, and actionable recommendations. \n Use SQL and Python to explore data, build reliable datasets, and apply statistical methods and machine learning to real-world problems. \n Design and analyze experiments, assess uncertainty, and distinguish correlation from causation. \n Build AI-first systems that automate repeatable analysis, support decisions, or improve user experiences using predictive models, LLMs, and AI agents where appropriate. \n Establish clear baselines and reproducible evaluations to measure accuracy, business impact, reliability, latency, and cost. Investigate failure cases and iterate. \n Follow responsible AI practices, including protecting sensitive data, grounding outputs in trusted sources, assessing bias, and incorporating human review where needed. \n Use AI coding and analysis tools to accelerate development while independently validating generated code, results, and conclusions. \n Collaborate with technical and business partners to deliver documented, reusable solutions with monitoring and a clear path to continued use. \n \n  You  \n \n Pursuing a master’s or PhD in Data Science, Statistics, Computer Science, Mathematics, Economics, Operations Research, or a related quantitative discipline, and entering your final year of study. \n Strong SQL and Python skills, including the ability to write, explain, and debug code independently. \n A solid foundation in statistics, probability, experimental design, and machine learning. \n Experience working with real-world data through coursework, research, internships, or independent projects. \n Sound judgment about the limitations of AI-generated outputs and the importance of data quality, reproducibility, privacy, and validation. \n Comfortable navigating ambiguity, learning quickly, and balancing analytical rigor with practical delivery. \n Strong written and verbal communication skills, a commitment to documentation, and the ability to collaborate with technical and non-technical partners. \n \n  Preferred  \n \n Experience with causal inference, forecasting, recommendation systems, optimization, or natural language processing. \n Hands-on experience applying AI tools, models, or APIs, with an interest in building AI-first systems and evaluating their performance. \n Experience building LLM applications, retrieval workflows, or agents with structured outputs, tool use, and automated evaluations. \n Familiarity with Git, automated testing, cloud environments, or deploying and monitoring data science applications. \n Research or projects demonstrating measurable impact through machine learning, AI, or analytical automation. \n \n  Why you'll love it here  \n \n  Make an Impact:  Be part of a mission-driven organization making a positive difference in millions of lives every year. \n  Innovative Environment:  Work with a diverse, passionate, and talented team in a fast-paced, forward-thinking atmosphere. \n  Collaborative Team:  Join a fun and collaborative team that works hard and celebrates success together. \n  Growth Opportunities:  Participate in learning, development, and recognition programs to help you thrive and grow. \n  Commitment to DEI:  Contribute to diversity, equity, and inclusion through ongoing initiatives and employee resource groups. \n  Community Engagement:  Make a difference through our volunteering program. \n \n  We live by our core values:   impatient to be great ,  find a way ,  earn trust every day ,  fueled by purpose . Be a part of something bigger with us! \n GoFundMe is proud to be an equal opportunity employer that actively pursues candidates of diverse backgrounds and experiences. We do not discriminate on the basis of race, color, religion, ethnicity, nationality or national origin, sex, sexual orientation, gender, gender identity or expression, pregnancy status, marital status, age, medical condition, mental or physical disability, or military or veteran status. \n The hourly rate for this position is $50.00. The pay rate was determined by role, level, and possible location across the US. Individual pay is determined by work location and additional factors including job-related skills, experience, and relevant education or training. Your recruiter can share more about the specific pay rate based on your location during the hiring process. \n If you require a reasonable accommodation to complete a job application or a job interview or to otherwise participate in the hiring process, please fill out this  accommodation form . \n  Global Data Privacy Notice for Job Candidates and Applicants   Depending on your location, the General Data Protection Regulation (GDPR) or certain US privacy laws may regulate the way we manage the data of job applicants. Our full notice outlining how data will be processed as part of the application procedure for applicable locations is available  here . By submitting your application, you are agreeing to our use and processing of your data as required. \n  Learn more about GoFundMe    We’re proud to partner with&nbsp; GoFundMe.org , an independent public charity, to extend the reach and impact of our generous community, while helping drive critical social change. You can learn more about GoFundMe.org’s activities and impact in their  FY 2026 annual report . \n Our annual  Year in Help report  reflects our community’s impact in advancing our mission of helping people help each other. For recent company news and announcements, visit our  Newsroom .",
       "url": "https://job-boards.greenhouse.io/gofundme/jobs/8380488",
       "source": "Greenhouse",
       "mba_eligibility": null,
@@ -780,7 +780,7 @@
       ],
       "active": true,
       "board": "Greenhouse:gofundme",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:gofundme:8379980",
@@ -800,7 +800,7 @@
       ],
       "active": true,
       "board": "Greenhouse:gofundme",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:gofundme:8438752",
@@ -811,7 +811,7 @@
       "evidence": "Not stated — eligibility screening not yet connected.",
       "experience": "Not stated",
       "deadline": "Not stated",
-      "description": "Want to help us help others? We’re hiring!  \n GoFundMe is the world’s most powerful community for good, dedicated to helping people help each other. By uniting individuals and nonprofits in one place, GoFundMe makes it easy and safe for people to ask for help and support causes, for themselves and each other. Together, our community has raised more than $40 billion since 2010. \n Join us! GoFundMe is looking for a Machine Learning Engineer Intern to join our Applied AI team. Applied AI builds the machine learning and AI systems behind GoFundMe’s products, such as next best actions that help organizers grow their fundraisers, Smart Goals, fundraiser classification and tagging, and recommendations for supporters. We deliver these as backend services that we own and run in production, and we keep improving them through our own experiments. \n You’ll join our team of machine learning and AI engineers. You’ll take a scoped project from prototype to production: build or improve a model or AI service, put it behind an API, and set up the evaluation and monitoring that show whether it works. You’ll be expected to build AI-first, using LLMs, embeddings, and agents where they beat simpler approaches, and using AI coding tools to move faster while owning the correctness of what you ship. \n You’re an ideal candidate if you enjoy turning models into software that people use and you care about how a system behaves after launch. You bring strong programming and machine learning fundamentals, a habit of measuring before and after you change something, and a collaborative approach to learning and delivering results. \n  This opportunity is open to Masters or PhD students entering their final year of study. This 10 week internship runs from June to August and is based in San Francisco, CA with interns expected onsite three days per week.    The Job…  \n \n Build, train, and evaluate machine learning models for real product problems, such as ranking, classification, recommendation, and prediction, using GoFundMe’s fundraiser, donor, and engagement data. \n Turn prototypes into production services: package models, expose them through APIs, and deploy them on our cloud infrastructure with Docker and Kubernetes. \n Build LLM-powered services using prompting, structured outputs, retrieval, embeddings, or agents where they are the right tool, and compare them against simpler baselines. \n Build reliable data and feature pipelines with SQL, Snowflake, and Databricks for training, batch scoring, and online inference. \n Define offline evaluations and online success metrics before you ship; measure model quality, latency, and cost, investigate failure cases, and iterate. \n Add monitoring and alerting so the team can see how your system behaves in production, including errors, data drift, and its effect on business metrics. \n Partner with data scientists to design and analyze A/B tests of your changes, and with the product and engineering teams that call our APIs. \n Follow responsible AI practices, including protecting sensitive data, grounding outputs in trusted sources, assessing bias, and incorporating human review where needed. \n Use AI coding tools to accelerate development while reviewing, testing, and validating generated code yourself. \n Write documentation, tests, and a handoff plan so your work keeps running and improving after the internship ends. \n \n  You...  \n \n Pursuing a Masters or PhD in Computer Science, Machine Learning, Statistics, Electrical Engineering, or a related technical field, and entering your final year of study. \n Strong software engineering fundamentals, including the ability to write clean, tested code and debug it independently. \n A solid foundation in machine learning, including supervised learning, model evaluation, feature engineering, and common failure modes such as overfitting and data leakage. \n Hands-on experience training and evaluating models with libraries such as scikit-learn, PyTorch, XGBoost, or Hugging Face, through coursework, research, internships, or independent projects. \n Working knowledge of SQL and experience with messy, real-world data. \n Sound judgment about the limitations of AI-generated code and model outputs, and the importance of reproducibility, privacy, and validation. \n Comfortable navigating ambiguity, learning quickly, and balancing engineering rigor with practical delivery. \n Strong written and verbal communication skills, a commitment to documentation, and the ability to collaborate with engineers, data scientists, and product partners. \n \n  Nice to have...  \n \n Experience deploying a model or ML service, such as building an API, containerizing it with Docker, or running it on a cloud platform like AWS. \n Experience building LLM applications, retrieval (RAG) pipelines, or agents, including automated evaluations and guardrails. \n Experience with recommendation systems, learning to rank, embeddings and vector search, or natural language processing. \n Familiarity with MLOps tooling such as MLflow, Databricks, or workflow orchestrators, and with Git, CI/CD, and automated testing. \n Experience with Spark or other large-scale data processing. \n Publications, open-source contributions, or projects that show a model shipped and measured in a real setting. \n \n  Why you'll love it here...  \n \n  Make an Impact:  Be part of a mission-driven organization making a positive difference in millions of lives every year. \n  Innovative Environment:  Work with a diverse, passionate, and talented team in a fast-paced, forward-thinking atmosphere. \n  Collaborative Team:  Join a fun and collaborative team that works hard and celebrates success together. \n  Competitive Benefits:  Enjoy competitive pay and comprehensive healthcare benefits. \n  Holistic Support:  Enjoy financial assistance for things like hybrid work, family planning, along with generous parental leave, flexible time-off policies, and mental health and wellness resources to support your overall well-being. \n  Growth Opportunities:  Participate in learning, development, and recognition programs to help you thrive and grow. \n  Commitment to DEI:  Contribute to diversity, equity, and inclusion through ongoing initiatives and employee resource groups. \n  Community Engagement:  Make a difference through our volunteering and Gives Back programs. \n \n We live by our core values: impatient to be great, find a way, earn trust every day, fueled by purpose. Be a part of something bigger with us! \n GoFundMe is proud to be an equal opportunity employer that actively pursues candidates of diverse backgrounds and experiences. We are committed to providing diversity, equity, and inclusion training to all employees, and we do not discriminate on the basis of race, color, religion, ethnicity, nationality or national origin, sex, sexual orientation, gender, gender identity or expression, pregnancy status, marital status, age, medical condition, mental or physical disability, or military or veteran status. \n The hourly rate for this position is $75.00. The pay rate was determined by role, level, and possible location across the US. Individual pay is determined by work location and additional factors including job-related skills, experience, and relevant education or training. Your recruiter can share more about the specific pay rate based on your location during the hiring process. \n If you require a reasonable accommodation to complete a job application or a job interview or to otherwise participate in the hiring process, please contact us at accommodationrequests@gofundme.com. \n  Learn more about GoFundMe  \n We’re proud to partner with GoFundMe.org, an independent public charity, to extend the reach and impact of our generous community, while helping drive critical social change. You can learn more about GoFundMe.org’s activities and impact in their FY ’24 annual report. \n Our annual “Year in Help” report reflects our community’s impact in advancing our mission of helping people help each other. For recent company news and announcements, visit our Newsroom.",
+      "description": "Want to help us help others? We’re hiring!  \n GoFundMe is the world’s most powerful community for good, dedicated to helping people help each other. By uniting individuals and nonprofits in one place, GoFundMe makes it easy and safe for people to ask for help and support causes, for themselves and each other. Together, our community has raised more than $50 billion since 2010. \n Join us! GoFundMe is looking for a Machine Learning Engineer Intern to join our Applied AI team. Applied AI builds the machine learning and AI systems behind GoFundMe’s products, such as next best actions that help organizers grow their fundraisers, Smart Goals, fundraiser classification and tagging, and recommendations for supporters. We deliver these as backend services that we own and run in production, and we keep improving them through our own experiments. \n You’ll join our team of machine learning and AI engineers. You’ll take a scoped project from prototype to production: build or improve a model or AI service, put it behind an API, and set up the evaluation and monitoring that show whether it works. You’ll be expected to build AI-first, using LLMs, embeddings, and agents where they beat simpler approaches, and using AI coding tools to move faster while owning the correctness of what you ship. \n You’re an ideal candidate if you enjoy turning models into software that people use and you care about how a system behaves after launch. You bring strong programming and machine learning fundamentals, a habit of measuring before and after you change something, and a collaborative approach to learning and delivering results. \n  This opportunity is open to Masters or PhD students entering their final year of study. This 10 week internship runs from June to August and is based in San Francisco, CA with interns expected onsite three days per week.    The Job…  \n \n Build, train, and evaluate machine learning models for real product problems, such as ranking, classification, recommendation, and prediction, using GoFundMe’s fundraiser, donor, and engagement data. \n Turn prototypes into production services: package models, expose them through APIs, and deploy them on our cloud infrastructure with Docker and Kubernetes. \n Build LLM-powered services using prompting, structured outputs, retrieval, embeddings, or agents where they are the right tool, and compare them against simpler baselines. \n Build reliable data and feature pipelines with SQL, Snowflake, and Databricks for training, batch scoring, and online inference. \n Define offline evaluations and online success metrics before you ship; measure model quality, latency, and cost, investigate failure cases, and iterate. \n Add monitoring and alerting so the team can see how your system behaves in production, including errors, data drift, and its effect on business metrics. \n Partner with data scientists to design and analyze A/B tests of your changes, and with the product and engineering teams that call our APIs. \n Follow responsible AI practices, including protecting sensitive data, grounding outputs in trusted sources, assessing bias, and incorporating human review where needed. \n Use AI coding tools to accelerate development while reviewing, testing, and validating generated code yourself. \n Write documentation, tests, and a handoff plan so your work keeps running and improving after the internship ends. \n \n  You...  \n \n Pursuing a Masters or PhD in Computer Science, Machine Learning, Statistics, Electrical Engineering, or a related technical field, and entering your final year of study. \n Strong software engineering fundamentals, including the ability to write clean, tested code and debug it independently. \n A solid foundation in machine learning, including supervised learning, model evaluation, feature engineering, and common failure modes such as overfitting and data leakage. \n Hands-on experience training and evaluating models with libraries such as scikit-learn, PyTorch, XGBoost, or Hugging Face, through coursework, research, internships, or independent projects. \n Working knowledge of SQL and experience with messy, real-world data. \n Sound judgment about the limitations of AI-generated code and model outputs, and the importance of reproducibility, privacy, and validation. \n Comfortable navigating ambiguity, learning quickly, and balancing engineering rigor with practical delivery. \n Strong written and verbal communication skills, a commitment to documentation, and the ability to collaborate with engineers, data scientists, and product partners. \n \n  Nice to have...  \n \n Experience deploying a model or ML service, such as building an API, containerizing it with Docker, or running it on a cloud platform like AWS. \n Experience building LLM applications, retrieval (RAG) pipelines, or agents, including automated evaluations and guardrails. \n Experience with recommendation systems, learning to rank, embeddings and vector search, or natural language processing. \n Familiarity with MLOps tooling such as MLflow, Databricks, or workflow orchestrators, and with Git, CI/CD, and automated testing. \n Experience with Spark or other large-scale data processing. \n Publications, open-source contributions, or projects that show a model shipped and measured in a real setting. \n \n  Why you'll love it here...  \n \n  Make an Impact:  Be part of a mission-driven organization making a positive difference in millions of lives every year. \n  Innovative Environment:  Work with a diverse, passionate, and talented team in a fast-paced, forward-thinking atmosphere. \n  Collaborative Team:  Join a fun and collaborative team that works hard and celebrates success together. \n  Competitive Benefits:  Enjoy competitive pay and comprehensive healthcare benefits. \n  Holistic Support:  Enjoy financial assistance for things like hybrid work, family planning, along with generous parental leave, flexible time-off policies, and mental health and wellness resources to support your overall well-being. \n  Growth Opportunities:  Participate in learning, development, and recognition programs to help you thrive and grow. \n  Commitment to DEI:  Contribute to diversity, equity, and inclusion through ongoing initiatives and employee resource groups. \n  Community Engagement:  Make a difference through our volunteering and Gives Back programs. \n \n We live by our core values: impatient to be great, find a way, earn trust every day, fueled by purpose. Be a part of something bigger with us! \n GoFundMe is proud to be an equal opportunity employer that actively pursues candidates of diverse backgrounds and experiences. We are committed to providing diversity, equity, and inclusion training to all employees, and we do not discriminate on the basis of race, color, religion, ethnicity, nationality or national origin, sex, sexual orientation, gender, gender identity or expression, pregnancy status, marital status, age, medical condition, mental or physical disability, or military or veteran status. \n The hourly rate for this position is $50.00. The pay rate was determined by role, level, and possible location across the US. Individual pay is determined by work location and additional factors including job-related skills, experience, and relevant education or training. Your recruiter can share more about the specific pay rate based on your location during the hiring process. \n If you require a reasonable accommodation to complete a job application or a job interview or to otherwise participate in the hiring process, please contact us at accommodationrequests@gofundme.com. \n  Learn more about GoFundMe  \n We’re proud to partner with GoFundMe.org, an independent public charity, to extend the reach and impact of our generous community, while helping drive critical social change. You can learn more about GoFundMe.org’s activities and impact in their FY ’24 annual report. \n Our annual “Year in Help” report reflects our community’s impact in advancing our mission of helping people help each other. For recent company news and announcements, visit our Newsroom.",
       "url": "https://job-boards.greenhouse.io/gofundme/jobs/8438752",
       "source": "Greenhouse",
       "mba_eligibility": null,
@@ -821,7 +821,7 @@
       ],
       "active": true,
       "board": "Greenhouse:gofundme",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:gofundme:8350137",
@@ -832,7 +832,7 @@
       "evidence": "Not stated — eligibility screening not yet connected.",
       "experience": "Not stated",
       "deadline": "Not stated",
-      "description": "Want to help us, help others? We’re hiring!&nbsp;  \n GoFundMe is the world’s most powerful community for good, dedicated to helping people help each other. By uniting individuals and nonprofits in one place, GoFundMe makes it easy and safe for people to ask for help and support causes—for themselves and each other. Together, our community has raised more than $50 billion since 2010. \n Join us! We are seeking an  MBA Intern to join our Business Operations &amp; Strategy team . This role will sit at the intersection of strategy, analytics, and cross-functional execution. As an intern, you will work closely with BizOps leaders to analyze data, develop insights, and support strategic initiatives that help GoFundMe scale. You’ll gain exposure to go-to-market strategy, operational excellence, and leadership decision-making, while making a tangible impact on growth and efficiency. \n This internship is an excellent opportunity for an MBA student interested in technology, marketplaces, or social impact to apply problem-solving, data-driven analysis, and strategic thinking in a dynamic environment. \n  This opportunity is open to MBA students entering their final year of study. This 10 week internship runs from June 1, 2027 to August 6th, 2027 and is based in San Francisco, CA with Interns expected onsite three days per week.  \n   The Job…  \n \n Partner with Business Operations leaders on  high-impact, cross-functional projects  that improve how we operate and grow. \n Support  data-driven analysis  to uncover opportunities in sales, marketing, and customer success, such as funnel performance, pipeline health, or operational efficiency. \n Develop  dashboards and reporting  in Looker, Salesforce, and other tools to track KPIs and inform decision-making. \n Conduct  deep-dive analyses  across Salesforce, Snowflake, and product data to diagnose performance drivers and recommend solutions. \n Contribute to  strategic planning processes  (OKRs, QBRs, WBRs) by synthesizing insights and helping drive alignment. \n Build  business cases and success metrics  for key initiatives to evaluate impact and ROI. \n Collaborate with cross-functional stakeholders (Product, Marketing, Sales, RevOps, and Data Science) to deliver actionable insights and recommendations. \n Research industry trends and competitive dynamics to inform investment priorities and strategy. \n \n  You…  \n \n An  MBA student  with prior professional experience in consulting, business operations, strategy, finance, analytics, or a related field. \n Comfortable with  data analysis and financial modeling ; experience with SQL, Excel/Sheets, and BI tools (Looker, Tableau, etc.) is a plus. \n Strong communicator who can translate complex data into clear insights and tell a compelling story. \n Analytical, structured, and detail-oriented—yet able to zoom out and connect the dots at a strategic level. \n Curious, proactive, and comfortable navigating ambiguity. \n Excited about GoFundMe’s mission and motivated to make a measurable impact on growth. \n \n  What you'll gain…  \n \n Exposure to senior leaders and visibility into  strategic decision-making  at a high-growth tech company. \n Hands-on experience applying  MBA-level skills in strategy, analytics, and operations . \n A deeper understanding of  go-to-market operations, nonprofit fundraising technology, and the online giving landscape . \n An opportunity to shape the way people and organizations around the world raise money for the causes they care about. \n \n  Why you’ll love it here  \n \n \n \n  Make an Impact : Be part of a mission-driven organization making a positive difference in millions of lives every year. \n  Innovative Environment : Work with a diverse, passionate, and talented team in a fast-paced, forward-thinking atmosphere. \n  Collaborative Team : Join a fun and collaborative team that works hard and celebrates success together. \n  Competitive Benefits : Enjoy competitive pay and comprehensive healthcare benefits. \n  Holistic Support : Enjoy financial assistance for things like hybrid work, family planning, along with generous parental leave, flexible time-off policies, and mental health and wellness resources to support your overall well-being. \n  Growth Opportunities : Participate in learning, development, and recognition programs to help you thrive and grow. \n  Commitment to DEI : Contribute to diversity, equity, and inclusion through ongoing initiatives and employee resource groups. \n  Community Engagement : Make a difference through our volunteering program. \n \n \n Exposure to senior leaders and visibility into strategic decision-making at a high-growth tech company. \n Hands-on experience applying MBA-level skills in strategy, analytics, and operations. \n A deeper understanding of go-to-market operations, nonprofit fundraising technology, and the online giving landscape. \n An opportunity to shape the way people and organizations around the world raise money for the causes they care about. \n \n \n \n  We live by our core values: &nbsp; impatient to be great ,&nbsp; find a way ,&nbsp; earn trust every day ,&nbsp; fueled by purpose . Be a part of something bigger with us! \n GoFundMe is proud to be an equal opportunity employer that actively pursues candidates of diverse backgrounds and experiences.&nbsp; We do not discriminate on the basis of race, color, religion, ethnicity, nationality or national origin, sex, sexual orientation, gender, gender identity or expression, pregnancy status, marital status, age, medical condition, mental or physical disability, or military or veteran status. \n The US hourly rate for this position is $75.00. &nbsp;As this is a hybrid position, the pay rate was determined by role, level, and possible location across the US. In addition to this wage, there are geolocation differentials that may increase pay depending on the work location. &nbsp; \n If you require a reasonable accommodation to complete a job application or a job interview or to otherwise participate in the hiring process, please contact us at&nbsp; accommodationrequests@gofundme.com .&nbsp; \n  Learn more about GoFundMe:  \n We’re proud to partner with&nbsp; GoFundMe.org , an independent public charity, to extend the reach and impact of our generous community, while helping drive critical social change. You can learn more about GoFundMe.org’s activities and impact in their&nbsp; FY ‘26 annual report . \n Our&nbsp; annual “Year in Help” report &nbsp;reflects our community’s impact in advancing our mission of helping people help each other. \n For recent company news and announcements, visit our&nbsp; Newsroom .",
+      "description": "Want to help us, help others? We’re hiring!&nbsp;  \n GoFundMe is the world’s most powerful community for good, dedicated to helping people help each other. By uniting individuals and nonprofits in one place, GoFundMe makes it easy and safe for people to ask for help and support causes—for themselves and each other. Together, our community has raised more than $50 billion since 2010. \n Join us! We are seeking an  MBA Intern to join our Business Operations &amp; Strategy team . This role will sit at the intersection of strategy, analytics, and cross-functional execution. As an intern, you will work closely with BizOps leaders to analyze data, develop insights, and support strategic initiatives that help GoFundMe scale. You’ll gain exposure to go-to-market strategy, operational excellence, and leadership decision-making, while making a tangible impact on growth and efficiency. \n This internship is an excellent opportunity for an MBA student interested in technology, marketplaces, or social impact to apply problem-solving, data-driven analysis, and strategic thinking in a dynamic environment. \n  This opportunity is open to MBA students entering their final year of study. This 10 week internship runs from June 1, 2027 to August 6th, 2027 and is based in San Francisco, CA with Interns expected onsite three days per week.  \n   The Job…  \n \n Partner with Business Operations leaders on  high-impact, cross-functional projects  that improve how we operate and grow. \n Support  data-driven analysis  to uncover opportunities in sales, marketing, and customer success, such as funnel performance, pipeline health, or operational efficiency. \n Develop  dashboards and reporting  in Looker, Salesforce, and other tools to track KPIs and inform decision-making. \n Conduct  deep-dive analyses  across Salesforce, Snowflake, and product data to diagnose performance drivers and recommend solutions. \n Contribute to  strategic planning processes  (OKRs, QBRs, WBRs) by synthesizing insights and helping drive alignment. \n Build  business cases and success metrics  for key initiatives to evaluate impact and ROI. \n Collaborate with cross-functional stakeholders (Product, Marketing, Sales, RevOps, and Data Science) to deliver actionable insights and recommendations. \n Research industry trends and competitive dynamics to inform investment priorities and strategy. \n \n  You…  \n \n An  MBA student  with prior professional experience in consulting, business operations, strategy, finance, analytics, or a related field. \n Comfortable with  data analysis and financial modeling ; experience with SQL, Excel/Sheets, and BI tools (Looker, Tableau, etc.) is a plus. \n Strong communicator who can translate complex data into clear insights and tell a compelling story. \n Analytical, structured, and detail-oriented—yet able to zoom out and connect the dots at a strategic level. \n Curious, proactive, and comfortable navigating ambiguity. \n Excited about GoFundMe’s mission and motivated to make a measurable impact on growth. \n \n  What you'll gain…  \n \n Exposure to senior leaders and visibility into  strategic decision-making  at a high-growth tech company. \n Hands-on experience applying  MBA-level skills in strategy, analytics, and operations . \n A deeper understanding of  go-to-market operations, nonprofit fundraising technology, and the online giving landscape . \n An opportunity to shape the way people and organizations around the world raise money for the causes they care about. \n \n  Why you’ll love it here  \n \n \n \n  Make an Impact : Be part of a mission-driven organization making a positive difference in millions of lives every year. \n  Innovative Environment : Work with a diverse, passionate, and talented team in a fast-paced, forward-thinking atmosphere. \n  Collaborative Team : Join a fun and collaborative team that works hard and celebrates success together. \n  Competitive Benefits : Enjoy competitive pay and comprehensive healthcare benefits. \n  Holistic Support : Enjoy financial assistance for things like hybrid work, family planning, along with generous parental leave, flexible time-off policies, and mental health and wellness resources to support your overall well-being. \n  Growth Opportunities : Participate in learning, development, and recognition programs to help you thrive and grow. \n  Commitment to DEI : Contribute to diversity, equity, and inclusion through ongoing initiatives and employee resource groups. \n  Community Engagement : Make a difference through our volunteering program. \n \n \n Exposure to senior leaders and visibility into strategic decision-making at a high-growth tech company. \n Hands-on experience applying MBA-level skills in strategy, analytics, and operations. \n A deeper understanding of go-to-market operations, nonprofit fundraising technology, and the online giving landscape. \n An opportunity to shape the way people and organizations around the world raise money for the causes they care about. \n \n \n \n  We live by our core values: &nbsp; impatient to be great ,&nbsp; find a way ,&nbsp; earn trust every day ,&nbsp; fueled by purpose . Be a part of something bigger with us! \n GoFundMe is proud to be an equal opportunity employer that actively pursues candidates of diverse backgrounds and experiences.&nbsp; We do not discriminate on the basis of race, color, religion, ethnicity, nationality or national origin, sex, sexual orientation, gender, gender identity or expression, pregnancy status, marital status, age, medical condition, mental or physical disability, or military or veteran status. \n The US hourly rate for this position is $50.00. &nbsp;As this is a hybrid position, the pay rate was determined by role, level, and possible location across the US. In addition to this wage, there are geolocation differentials that may increase pay depending on the work location. &nbsp; \n If you require a reasonable accommodation to complete a job application or a job interview or to otherwise participate in the hiring process, please contact us at&nbsp; accommodationrequests@gofundme.com .&nbsp; \n  Learn more about GoFundMe:  \n We’re proud to partner with&nbsp; GoFundMe.org , an independent public charity, to extend the reach and impact of our generous community, while helping drive critical social change. You can learn more about GoFundMe.org’s activities and impact in their&nbsp; FY ‘26 annual report . \n Our&nbsp; annual “Year in Help” report &nbsp;reflects our community’s impact in advancing our mission of helping people help each other. \n For recent company news and announcements, visit our&nbsp; Newsroom .",
       "url": "https://job-boards.greenhouse.io/gofundme/jobs/8350137",
       "source": "Greenhouse",
       "mba_eligibility": {
@@ -844,7 +844,7 @@
       ],
       "active": true,
       "board": "Greenhouse:gofundme",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:gofundme:8304644",
@@ -855,7 +855,7 @@
       "evidence": "Not stated — eligibility screening not yet connected.",
       "experience": "Not stated",
       "deadline": "Not stated",
-      "description": "Want to help us, help others? We’re hiring!&nbsp;  \n GoFundMe is the world’s most powerful community for good, dedicated to helping people help each other. By uniting individuals and nonprofits in one place, GoFundMe makes it easy and safe for people to ask for help and support causes—for themselves and each other. Together, our community has raised more than $40 billion since 2010. \n Join us! The GoFundMe team is searching for our next  Product Management Intern  who believes in the impact of GoFundMe and is passionate about our mission to help people help others. We value Accountability, Bias to Action, Curiosity and investment in shared successes. We know that a broad range of perspectives, diverse backgrounds and experiences, help us to create the best possible product. \n  This opportunity is open to MBA students entering their final year of study. This is a 10 week internship program that runs from June 1, 2027 to August 6th, 2027. The program will be based in San Francisco, CA and interns will be expected onsite three days per week.&nbsp;  \n  The Job….  \n \n  Customer Focus : Be the advocate for our customers and understand the needs of our community to build delightful experiences. \n  Intuition &amp; Judgement : Break down complex challenges into a clear sequence of actions, make trade-off decisions while balancing the nuances of implementation details and time-to-market needs, and get cross-functional teams on board. \n  Data-informed decision-making : Use UX Research, market research, A/B Testing, and competitive analysis to drive product decisions. You will work with designers, engineers and other stakeholders and your job will be to make sure research and data is at the table so the best decisions are made. \n  Product Ownership : Lead product vision, Cost / ROI analysis, strategy, development, and successful execution of new product initiatives and features to drive IMPACT. Lead the team through defining, identifying and tracking appropriate product and business metrics that are aligned with user goals. \n  Collaboration : Work cross-functionally with engineering, design, data, research, security, legal, and other teams to build out amazing products. \n  Communication:  Articulate the problem you’re solving, the vision you are going after, write crisp and clear requirements and communicate the challenges and constraints to senior management and various stakeholders. \n \n  You…  \n \n Currently pursuing a MBA degree in a college or university program. \n Strong communicator with the ability to bring people together to define a common vision and plan for action.&nbsp; \n Have a keen sense for defining user problems and evaluating solutions.&nbsp; \n Strong organizational and project management skills .&nbsp;  \n Experience working in an Agile environment is a plus. \n \n  Why you’ll love it here  \n \n  Make an Impact : Be part of a mission-driven organization making a positive difference in millions of lives every year. \n  Innovative Environment : Work with a diverse, passionate, and talented team in a fast-paced, forward-thinking atmosphere. \n  Collaborative Team : Join a fun and collaborative team that works hard and celebrates success together. \n  Competitive Benefits : Enjoy competitive pay and comprehensive healthcare benefits. \n  Holistic Support : Enjoy financial assistance for things like hybrid work, family planning, along with generous parental leave, flexible time-off policies, and mental health and wellness resources to support your overall well-being. \n  Growth Opportunities : Participate in learning, development, and recognition programs to help you thrive and grow. \n  Commitment to DEI : Contribute to diversity, equity, and inclusion through ongoing initiatives and employee resource groups. \n  Community Engagement : Make a difference through our volunteering and Gives Back programs. \n \n  We live by our core values: &nbsp; impatient to be great ,&nbsp; find a way ,&nbsp; earn trust every day ,&nbsp; fueled by purpose . Be a part of something bigger with us! \n GoFundMe is proud to be an equal opportunity employer that actively pursues candidates of diverse backgrounds and experiences.&nbsp; We do not discriminate on the basis of race, color, religion, ethnicity, nationality or national origin, sex, sexual orientation, gender, gender identity or expression, pregnancy status, marital status, age, medical condition, mental or physical disability, or military or veteran status. \n The hourly rate for this position is $75.00.&nbsp; As this is a hybrid position, the pay rate was determined by role, level, and possible location across the US. Individual pay is determined by work location and additional factors including job-related skills, experience, and relevant education or training. Your recruiter can share more about the specific pay rate based on your location during the hiring process.&nbsp; \n If you require a reasonable accommodation to complete a job application or a job interview or to otherwise participate in the hiring process, please contact us at  accommodationrequests@gofundme.com .&nbsp; \n  Learn more about GoFundMe:  \n We’re proud to partner with  GoFundMe.org , an independent public charity, to extend the reach and impact of our generous community, while helping drive critical social change. You can learn more about GoFundMe.org’s activities and impact in their  FY ‘25 annual report . \n Our  annual “Year in Help” report  reflects our community’s impact in advancing our mission of helping people help each other. \n For recent company news and announcements, visit our  Newsroom . \n Notice to Applicants for Jobs Located in NYC or Remote Jobs Associated With Office in NYC Only \n We use Metaview as part of our hiring process for jobs in NYC and certain features may qualify it as an automated employment decision tool (AEDT), as defined by New York City Local Law 144. As part of the hiring process, we provide Metaview with job requirements and candidate submitted resumes and application materials to assist in evaluating job-related qualifications. While this tool is used to improve efficiency and support our recruiting personnel, all final hiring decisions are made by GoFundMe employees. \n We began using Metaview on March 10, 2026. The Metaview tool has been reviewed by an independent auditor. Results of the audit may be viewed  here . The tool evaluates your professional experience, technical skills, education, and other qualifications using information collected directly from your submitted resume and application materials; all such data is retained in accordance with  GoFundMe’s Personnel Privacy Notice  and applicable legal requirements. If you would like to request an alternative selection process or a reasonable accommodation, please contact  accommodationrequests@gofundme.com .",
+      "description": "Want to help us, help others? We’re hiring!&nbsp;  \n GoFundMe is the world’s most powerful community for good, dedicated to helping people help each other. By uniting individuals and nonprofits in one place, GoFundMe makes it easy and safe for people to ask for help and support causes—for themselves and each other. Together, our community has raised more than $50 billion since 2010. \n Join us! The GoFundMe team is searching for our next  Product Management Intern  who believes in the impact of GoFundMe and is passionate about our mission to help people help others. We value Accountability, Bias to Action, Curiosity and investment in shared successes. We know that a broad range of perspectives, diverse backgrounds and experiences, help us to create the best possible product. \n  This opportunity is open to MBA students entering their final year of study. This is a 10 week internship program that runs from June 1, 2027 to August 6th, 2027. The program will be based in San Francisco, CA and interns will be expected onsite three days per week.&nbsp;  \n  The Job….  \n \n  Customer Focus : Be the advocate for our customers and understand the needs of our community to build delightful experiences. \n  Intuition &amp; Judgement : Break down complex challenges into a clear sequence of actions, make trade-off decisions while balancing the nuances of implementation details and time-to-market needs, and get cross-functional teams on board. \n  Data-informed decision-making : Use UX Research, market research, A/B Testing, and competitive analysis to drive product decisions. You will work with designers, engineers and other stakeholders and your job will be to make sure research and data is at the table so the best decisions are made. \n  Product Ownership : Lead product vision, Cost / ROI analysis, strategy, development, and successful execution of new product initiatives and features to drive IMPACT. Lead the team through defining, identifying and tracking appropriate product and business metrics that are aligned with user goals. \n  Collaboration : Work cross-functionally with engineering, design, data, research, security, legal, and other teams to build out amazing products. \n  Communication:  Articulate the problem you’re solving, the vision you are going after, write crisp and clear requirements and communicate the challenges and constraints to senior management and various stakeholders. \n \n  You…  \n \n Currently pursuing a MBA degree in a college or university program. \n Strong communicator with the ability to bring people together to define a common vision and plan for action.&nbsp; \n Have a keen sense for defining user problems and evaluating solutions.&nbsp; \n Strong organizational and project management skills .&nbsp;  \n Experience working in an Agile environment is a plus. \n \n  Why you’ll love it here  \n \n  Make an Impact : Be part of a mission-driven organization making a positive difference in millions of lives every year. \n  Innovative Environment : Work with a diverse, passionate, and talented team in a fast-paced, forward-thinking atmosphere. \n  Collaborative Team : Join a fun and collaborative team that works hard and celebrates success together. \n  Competitive Benefits : Enjoy competitive pay and comprehensive healthcare benefits. \n  Holistic Support : Enjoy financial assistance for things like hybrid work, family planning, along with generous parental leave, flexible time-off policies, and mental health and wellness resources to support your overall well-being. \n  Growth Opportunities : Participate in learning, development, and recognition programs to help you thrive and grow. \n  Commitment to DEI : Contribute to diversity, equity, and inclusion through ongoing initiatives and employee resource groups. \n  Community Engagement : Make a difference through our volunteering and Gives Back programs. \n \n  We live by our core values: &nbsp; impatient to be great ,&nbsp; find a way ,&nbsp; earn trust every day ,&nbsp; fueled by purpose . Be a part of something bigger with us! \n GoFundMe is proud to be an equal opportunity employer that actively pursues candidates of diverse backgrounds and experiences.&nbsp; We do not discriminate on the basis of race, color, religion, ethnicity, nationality or national origin, sex, sexual orientation, gender, gender identity or expression, pregnancy status, marital status, age, medical condition, mental or physical disability, or military or veteran status. \n The hourly rate for this position is $50.00.&nbsp; As this is a hybrid position, the pay rate was determined by role, level, and possible location across the US. Individual pay is determined by work location and additional factors including job-related skills, experience, and relevant education or training. Your recruiter can share more about the specific pay rate based on your location during the hiring process.&nbsp; \n If you require a reasonable accommodation to complete a job application or a job interview or to otherwise participate in the hiring process, please contact us at  accommodationrequests@gofundme.com .&nbsp; \n  Learn more about GoFundMe:  \n We’re proud to partner with  GoFundMe.org , an independent public charity, to extend the reach and impact of our generous community, while helping drive critical social change. You can learn more about GoFundMe.org’s activities and impact in their  FY ‘25 annual report . \n Our  annual “Year in Help” report  reflects our community’s impact in advancing our mission of helping people help each other. \n For recent company news and announcements, visit our  Newsroom . \n Notice to Applicants for Jobs Located in NYC or Remote Jobs Associated With Office in NYC Only \n We use Metaview as part of our hiring process for jobs in NYC and certain features may qualify it as an automated employment decision tool (AEDT), as defined by New York City Local Law 144. As part of the hiring process, we provide Metaview with job requirements and candidate submitted resumes and application materials to assist in evaluating job-related qualifications. While this tool is used to improve efficiency and support our recruiting personnel, all final hiring decisions are made by GoFundMe employees. \n We began using Metaview on March 10, 2026. The Metaview tool has been reviewed by an independent auditor. Results of the audit may be viewed  here . The tool evaluates your professional experience, technical skills, education, and other qualifications using information collected directly from your submitted resume and application materials; all such data is retained in accordance with  GoFundMe’s Personnel Privacy Notice  and applicable legal requirements. If you would like to request an alternative selection process or a reasonable accommodation, please contact  accommodationrequests@gofundme.com .",
       "url": "https://job-boards.greenhouse.io/gofundme/jobs/8304644",
       "source": "Greenhouse",
       "mba_eligibility": {
@@ -867,7 +867,7 @@
       ],
       "active": true,
       "board": "Greenhouse:gofundme",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:gofundme:8380287",
@@ -892,7 +892,7 @@
       ],
       "active": true,
       "board": "Greenhouse:gofundme",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:gofundme:8380150",
@@ -914,7 +914,7 @@
       ],
       "active": true,
       "board": "Greenhouse:gofundme",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:gofundme:8380406",
@@ -935,7 +935,7 @@
       ],
       "active": true,
       "board": "Greenhouse:gofundme",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "lever:zoox:0f42ac76-3821-4805-8b59-446477d1e1db",
@@ -1150,7 +1150,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4515600009",
@@ -1171,7 +1171,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4510687009",
@@ -1232,11 +1232,11 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4510585009",
-      "company": "fanaticscollectibles",
+      "company": "Fanaticscollectibles",
       "title": "Summer 2027 Intern - Product Intern",
       "location": "London, England, United Kingdom",
       "sponsorship": "Not stated",
@@ -1253,9 +1253,9 @@
         "Sales and partnerships",
         "Operations"
       ],
-      "active": false,
+      "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-03T02:46:26+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4507797009",
@@ -1275,7 +1275,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4507821009",
@@ -1297,7 +1297,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4507816009",
@@ -1317,7 +1317,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4507650009",
@@ -1339,7 +1339,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4507830009",
@@ -1360,7 +1360,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4507664009",
@@ -1380,7 +1380,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4507793009",
@@ -1401,7 +1401,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4507781009",
@@ -1423,7 +1423,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4505998009",
@@ -1445,7 +1445,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4507757009",
@@ -1468,7 +1468,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4507802009",
@@ -1488,7 +1488,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4515611009",
@@ -1510,7 +1510,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4507489009",
@@ -1533,7 +1533,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:fanaticscollectibles:4507770009",
@@ -1556,7 +1556,7 @@
       ],
       "active": true,
       "board": "Greenhouse:fanaticscollectibles",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:stripe:8241260",
@@ -1576,7 +1576,7 @@
       ],
       "active": true,
       "board": "Greenhouse:stripe",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:stripe:8333074",
@@ -1596,7 +1596,7 @@
       ],
       "active": true,
       "board": "Greenhouse:stripe",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:stripe:8333122",
@@ -1616,7 +1616,7 @@
       ],
       "active": true,
       "board": "Greenhouse:stripe",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:airbnb:8431597",
@@ -1636,7 +1636,7 @@
       ],
       "active": true,
       "board": "Greenhouse:airbnb",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:airbnb:8360478",
@@ -1678,7 +1678,7 @@
       ],
       "active": true,
       "board": "Greenhouse:doordashusa",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:doordashusa:8274095",
@@ -1699,7 +1699,7 @@
       ],
       "active": true,
       "board": "Greenhouse:doordashusa",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:doordashusa:8204111",
@@ -1721,7 +1721,7 @@
       ],
       "active": true,
       "board": "Greenhouse:doordashusa",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:doordashusa:8313401",
@@ -1742,7 +1742,7 @@
       ],
       "active": true,
       "board": "Greenhouse:doordashusa",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:doordashusa:8176863",
@@ -1764,7 +1764,7 @@
       ],
       "active": true,
       "board": "Greenhouse:doordashusa",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:doordashusa:8263774",
@@ -1785,7 +1785,7 @@
       ],
       "active": true,
       "board": "Greenhouse:doordashusa",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:doordashusa:8171041",
@@ -1806,7 +1806,7 @@
       ],
       "active": true,
       "board": "Greenhouse:doordashusa",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:figma:6152695004",
@@ -1826,7 +1826,7 @@
       ],
       "active": true,
       "board": "Greenhouse:figma",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:figma:6143238004",
@@ -1846,7 +1846,7 @@
       ],
       "active": true,
       "board": "Greenhouse:figma",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:lyft:8802222002",
@@ -1866,7 +1866,7 @@
       ],
       "active": true,
       "board": "Greenhouse:lyft",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:lyft:8817900002",
@@ -1886,7 +1886,7 @@
       ],
       "active": true,
       "board": "Greenhouse:lyft",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:lyft:8797376002",
@@ -1906,7 +1906,7 @@
       ],
       "active": true,
       "board": "Greenhouse:lyft",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:lyft:8767723002",
@@ -1926,7 +1926,7 @@
       ],
       "active": true,
       "board": "Greenhouse:lyft",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:lyft:8796124002",
@@ -1946,7 +1946,7 @@
       ],
       "active": true,
       "board": "Greenhouse:lyft",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:lyft:8767697002",
@@ -1966,7 +1966,7 @@
       ],
       "active": true,
       "board": "Greenhouse:lyft",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:lyft:8862215002",
@@ -1986,7 +1986,7 @@
       ],
       "active": true,
       "board": "Greenhouse:lyft",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:lyft:8817930002",
@@ -2006,7 +2006,7 @@
       ],
       "active": true,
       "board": "Greenhouse:lyft",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:lyft:8767715002",
@@ -2046,7 +2046,7 @@
       ],
       "active": true,
       "board": "Greenhouse:lyft",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:lyft:8797859002",
@@ -2066,7 +2066,7 @@
       ],
       "active": true,
       "board": "Greenhouse:lyft",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:lyft:8802332002",
@@ -2086,7 +2086,7 @@
       ],
       "active": true,
       "board": "Greenhouse:lyft",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:lyft:8767534002",
@@ -2127,7 +2127,7 @@
       ],
       "active": true,
       "board": "Greenhouse:affirm",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:affirm:8011590003",
@@ -2148,7 +2148,7 @@
       ],
       "active": true,
       "board": "Greenhouse:affirm",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:pinterest:8334884",
@@ -2169,7 +2169,7 @@
       ],
       "active": true,
       "board": "Greenhouse:pinterest",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:pinterest:8244922",
@@ -2189,7 +2189,7 @@
       ],
       "active": true,
       "board": "Greenhouse:pinterest",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:pinterest:8138097",
@@ -2209,7 +2209,7 @@
       ],
       "active": true,
       "board": "Greenhouse:pinterest",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:pinterest:8138090",
@@ -2229,7 +2229,7 @@
       ],
       "active": true,
       "board": "Greenhouse:pinterest",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:pinterest:8350814",
@@ -2274,7 +2274,7 @@
       ],
       "active": true,
       "board": "Greenhouse:pinterest",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:pinterest:7838577",
@@ -2317,7 +2317,7 @@
       ],
       "active": true,
       "board": "Greenhouse:pinterest",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:pinterest:8334878",
@@ -2337,7 +2337,7 @@
       ],
       "active": true,
       "board": "Greenhouse:pinterest",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:pinterest:8140217",
@@ -2357,7 +2357,7 @@
       ],
       "active": true,
       "board": "Greenhouse:pinterest",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "lever:palantir:bd7766c4-6aea-4b37-8d47-a8864bb9bd69",
@@ -2377,7 +2377,7 @@
       ],
       "active": true,
       "board": "Lever:palantir",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:robinhood:8417892",
@@ -2397,7 +2397,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8415840",
@@ -2417,7 +2417,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8357464",
@@ -2437,7 +2437,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8383411",
@@ -2457,7 +2457,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8417835",
@@ -2478,7 +2478,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8421058",
@@ -2498,7 +2498,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8417792",
@@ -2519,7 +2519,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8421861",
@@ -2540,7 +2540,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8383312",
@@ -2560,7 +2560,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8430292",
@@ -2582,7 +2582,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8421830",
@@ -2606,7 +2606,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8430220",
@@ -2626,7 +2626,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8415762",
@@ -2647,7 +2647,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8412547",
@@ -2668,7 +2668,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8412429",
@@ -2689,7 +2689,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8198187",
@@ -2716,7 +2716,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8421891",
@@ -2737,7 +2737,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8197614",
@@ -2758,7 +2758,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8406644",
@@ -2779,7 +2779,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8422091",
@@ -2799,7 +2799,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:robinhood:8417735",
@@ -2819,7 +2819,7 @@
       ],
       "active": true,
       "board": "Greenhouse:robinhood",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:oscar:8414269",
@@ -2840,7 +2840,7 @@
       ],
       "active": true,
       "board": "Greenhouse:oscar",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:formlabs:8400561",
@@ -2861,7 +2861,7 @@
       ],
       "active": true,
       "board": "Greenhouse:formlabs",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:formlabs:8385550",
@@ -2885,7 +2885,7 @@
       ],
       "active": true,
       "board": "Greenhouse:formlabs",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:formlabs:8161800",
@@ -2905,7 +2905,7 @@
       ],
       "active": true,
       "board": "Greenhouse:formlabs",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:formlabs:8385574",
@@ -2928,7 +2928,7 @@
       ],
       "active": true,
       "board": "Greenhouse:formlabs",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:formlabs:8319365",
@@ -2951,7 +2951,7 @@
       ],
       "active": true,
       "board": "Greenhouse:formlabs",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:formlabs:8399923",
@@ -2973,7 +2973,7 @@
       ],
       "active": true,
       "board": "Greenhouse:formlabs",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:formlabs:8434614",
@@ -2993,7 +2993,7 @@
       ],
       "active": true,
       "board": "Greenhouse:formlabs",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:formlabs:8395549",
@@ -3014,7 +3014,7 @@
       ],
       "active": true,
       "board": "Greenhouse:formlabs",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5261731007",
@@ -3034,7 +3034,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5271672007",
@@ -3054,7 +3054,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5271826007",
@@ -3074,7 +3074,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5300647007",
@@ -3094,7 +3094,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5296825007",
@@ -3114,7 +3114,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5312278007",
@@ -3134,7 +3134,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5148101007",
@@ -3154,7 +3154,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5302147007",
@@ -3174,7 +3174,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5268689007",
@@ -3194,7 +3194,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5265158007",
@@ -3214,7 +3214,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5239083007",
@@ -3254,7 +3254,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5268736007",
@@ -3274,7 +3274,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5255593007",
@@ -3295,7 +3295,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5278662007",
@@ -3315,7 +3315,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5268752007",
@@ -3335,7 +3335,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5274037007",
@@ -3355,7 +3355,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5153218007",
@@ -3375,7 +3375,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5153187007",
@@ -3395,7 +3395,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5297134007",
@@ -3420,7 +3420,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5313298007",
@@ -3440,7 +3440,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5291546007",
@@ -3460,7 +3460,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5265097007",
@@ -3480,7 +3480,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5261735007",
@@ -3501,7 +3501,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5271285007",
@@ -3521,7 +3521,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5257674007",
@@ -3542,7 +3542,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5257682007",
@@ -3562,7 +3562,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5148079007",
@@ -3582,13 +3582,13 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5255827007",
       "company": "Anduril",
       "title": "2027 Supply Chain Intern",
-      "location": "Costa Mesa, California, United States; Fort Collins, Colorado, United States; Quincy, Massachusetts, United States; Santa Ana, California, United States; Waltham, Massachusetts, United States",
+      "location": "Ashville, Ohio, United States; Costa Mesa, California, United States; Fort Collins, Colorado, United States; Quincy, Massachusetts, United States; Santa Ana, California, United States; Waltham, Massachusetts, United States",
       "sponsorship": "Not stated",
       "evidence": "Not stated — eligibility screening not yet connected.",
       "experience": "Not stated",
@@ -3602,7 +3602,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5257690007",
@@ -3622,7 +3622,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:andurilindustries:5268864007",
@@ -3646,7 +3646,7 @@
       ],
       "active": true,
       "board": "Greenhouse:andurilindustries",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "web:720c6beef4e7d85061e0847e",
@@ -3663,7 +3663,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -3699,7 +3699,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -3735,7 +3735,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -3753,7 +3753,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -3789,7 +3789,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -4041,7 +4041,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -4113,7 +4113,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -4131,7 +4131,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -4365,7 +4365,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -4419,7 +4419,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -4437,7 +4437,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -4653,7 +4653,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -4815,7 +4815,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -4833,7 +4833,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -4869,7 +4869,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -4887,7 +4887,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -5013,7 +5013,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -5067,7 +5067,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -5139,7 +5139,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -5211,7 +5211,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -5337,7 +5337,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -5499,7 +5499,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -5577,7 +5577,7 @@
       ],
       "active": true,
       "board": "Lever:duetti",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "lever:duetti:9db49695-8ec8-40ad-b780-c73bb4594567",
@@ -5599,7 +5599,7 @@
       ],
       "active": true,
       "board": "Lever:duetti",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "lever:duetti:aee1e9fa-c54c-4d49-8da2-1c522ca7e7ba",
@@ -5619,7 +5619,7 @@
       ],
       "active": true,
       "board": "Lever:duetti",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "lever:duetti:aa8990f5-37e5-4ccf-bbfa-e18427c881b8",
@@ -5639,7 +5639,7 @@
       ],
       "active": true,
       "board": "Lever:duetti",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "lever:duetti:0c9f6e04-5570-4f6c-ba0f-cf8091bce61d",
@@ -5660,7 +5660,7 @@
       ],
       "active": true,
       "board": "Lever:duetti",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "lever:duetti:473392d1-a6ea-4b4a-a72a-65d6f36f2e26",
@@ -5681,7 +5681,7 @@
       ],
       "active": true,
       "board": "Lever:duetti",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "lever:duetti:f1d90507-8448-4fc7-9e8c-feca03d6c35e",
@@ -5711,7 +5711,7 @@
       ],
       "active": true,
       "board": "Lever:duetti",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "lever:duetti:371d28f1-2252-4c36-92af-7cad6ebc0620",
@@ -5739,7 +5739,7 @@
       ],
       "active": true,
       "board": "Lever:duetti",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "lever:duetti:cbc1ad6f-ec3d-42d8-8a53-9cd2712787b2",
@@ -5766,7 +5766,7 @@
       ],
       "active": true,
       "board": "Lever:duetti",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "web:bd10122f05ae356496576f25",
@@ -5801,7 +5801,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -5819,7 +5819,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -5855,7 +5855,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -5873,7 +5873,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -5891,7 +5891,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -5909,7 +5909,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -5927,7 +5927,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6053,7 +6053,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6071,7 +6071,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6089,7 +6089,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6125,7 +6125,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6143,7 +6143,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6161,7 +6161,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6287,7 +6287,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6341,7 +6341,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6377,7 +6377,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6395,7 +6395,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6413,7 +6413,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6449,7 +6449,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6503,7 +6503,7 @@
       "evidence_level": "Search snippet",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -6539,7 +6539,7 @@
       "evidence_level": "Full search extract",
       "review": "Pending",
       "checked": "2026-12-03T15:47:13+00:00",
-      "active": true,
+      "active": false,
       "verification": "Web lead — employer opening status not independently confirmed"
     },
     {
@@ -7658,7 +7658,7 @@
       ],
       "active": true,
       "board": "Greenhouse:generalmatter",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:generalmatter:5448019008",
@@ -7679,7 +7679,7 @@
       ],
       "active": true,
       "board": "Greenhouse:generalmatter",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:generalmatter:5387006008",
@@ -7699,7 +7699,7 @@
       ],
       "active": true,
       "board": "Greenhouse:generalmatter",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "web:088f6f333e0ee9a64f8e7c3c",
@@ -8493,7 +8493,7 @@
       ],
       "active": true,
       "board": "Greenhouse:divergent",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:divergent:5393542008",
@@ -8513,7 +8513,7 @@
       ],
       "active": true,
       "board": "Greenhouse:divergent",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:divergent:5376576008",
@@ -8533,7 +8533,7 @@
       ],
       "active": true,
       "board": "Greenhouse:divergent",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:divergent:5393546008",
@@ -8553,7 +8553,7 @@
       ],
       "active": true,
       "board": "Greenhouse:divergent",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "workday:salesforce:JR369852",
@@ -8567,7 +8567,7 @@
       "description": "To get the best candidate experience, please consider applying for a maximum of 3 roles within 12 months to ensure you are not duplicating efforts.        About Futureforce University Recruiting      Our Futureforce University Recruiting program is dedicated to attracting, retaining and cultivating talent. Our interns and new graduates work on real projects that affect how our business runs, giving them the opportunity to make a tangible impact on the future of our company. With offices all over the world, our recruits have the chance to collaborate and connect with fellow employees on a global scale. We offer job shadowing, mentorship programs, talent development courses, and much more.              Job Category          Fixed Term & Temporary            Job Details                About Salesforce      Salesforce is the #1 AI CRM, where humans with agents drive customer success together. Here, ambition meets action. Tech meets trust. And innovation isn’t a buzzword — it’s a way of life. The world of work as we know it is changing and we're looking for Trailblazers who are passionate about bettering business and the world through AI, driving innovation, and keeping Salesforce's core values at the heart of it all.      Ready to level-up your career at the company leading workforce transformation in the agentic era? You’re in the right place! Agentforce is the future of AI, and you are the future of Salesforce.           What You'll Be Doing & Why It Matters  Join our Financial Services Product Strategy team for a summer internship where you'll help shape the future of Salesforce's Financial Services Cloud. Financial services is Salesforce's largest industry segment. In this role, you'll work where product strategy, customer adoption and emerging AI technology meet. You'll partner closely with senior leaders in Product Solutions & Strategy on real business challenges, and your work will directly inform our go-to-market strategy and product roadmap.  Through the Futureforce internship program, you'll also get mentorship, networking, professional development workshops and a cohort of interns from across the company. It's a chance to make a real contribution while building skills that launch your career.   Core Responsibilities & Scope      Support strategic initiatives tied to Next Generation Financial Services solutions and emerging Financial Services capabilities    Analyze product adoption and help develop strategies to accelerate it    Run market research and competitive analysis to spot trends across financial services sub-sectors (retail banking, wealth management, insurance brokerage and more), and help guide in-depth discovery with strategic customer cohorts    Help build business cases, product positioning documents and customer-facing materials    Partner with Product Management, Product Marketing, Sales and Customer Success to gather insights and drive strategic projects    Analyze customer data and feedback to shape product and go-to-market recommendations    Create presentations and strategic documents for executive leadership        Minimum Requirements      Currently pursuing a Bachelor's or Master's degree in Business, Economics, Finance, Computer Science or a related field    Expected graduation between December 2027 and June 2028    Strong analytical and problem-solving skills with attention to detail    Excellent written and verbal communication skills    Ability to work independently and collaborate effectively on a team    Proficiency with Google Workspace and AI tools such as Claude and Gemini    Curiosity and eagerness to learn about technology and business strategy        Preferred Qualifications      Interest in financial services, SaaS technology or product strategy    Prior internship or project experience in consulting, product management, business strategy or financial services    Familiarity with AI/ML concepts and emerging technologies    Experience with data analysis tools (SQL, Tableau, Python or similar)    Coursework or projects in business strategy, product development or technology innovation    Understanding of CRM systems or enterprise software platforms         Unleash Your Potential    When you join Salesforce, you’ll be limitless in all areas of your life. Our benefits and resources support you to find balance and     be your best  , and our AI agents accelerate your impact so you can     do your best  . Together, we’ll bring the power of Agentforce to organizations of all sizes and deliver amazing experiences that customers love. Apply today to not only shape the future — but to redefine what’s possible — for yourself, for AI, and the world.             Accommodations           If you need a reasonable accommodation during the application or the recruiting process, please submit a request via this      Accommodations Request Form     .      Please note that Salesforce uses artificial intelligence (AI) tools to help our recruiters assess and evaluate candidates’ resumes and qualifications throughout the recruiting process. Humans will always make any candidate selection and hiring decisions. Please see our      Candidate Privacy Statement      for more information about how we use your personal data and your rights, including with regard to use of AI tools and opt out options.                   Posting Statement                Salesforce is an equal opportunity employer and maintains a policy of non-discrimination with all employees and applicants for employment. What does that mean exactly? It means that at Salesforce, we believe in equality for all. And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination.    Know your rights: workplace discrimination is illegal.    Any employee or potential employee will be assessed on the basis of merit, competence and qualifications – without regard to race, religion, color, national origin, sex, sexual orientation, gender expression or identity, transgender status, age, disability, veteran or marital status, political viewpoint, or other classifications protected by law. This policy applies to current and prospective employees, no matter where they are in their Salesforce employment journey. It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between. Recruiting, hiring, and promotion decisions at Salesforce are fair and based on merit. The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education.       In the United States, compensation offered will be determined by factors such as location, job level, job-related knowledge, skills, and experience. Certain roles may be eligible for incentive compensation, equity, and benefits.  Salesforce offers a variety of benefits to help you live well including: time off programs, medical, dental, vision, mental health support, paid parental leave, life and disability insurance, 401(k), and an employee stock purchasing program. More details about company benefits can be found at the following link: https://www.salesforcebenefits.com.Pursuant to the San Francisco Fair Chance Ordinance and the Los Angeles Fair Chance Initiative for Hiring, Salesforce will consider for employment qualified applicants with arrest and conviction records.                        At Salesforce, we believe in equitable compensation practices that reflect the dynamic nature of labor markets across various regions.&#xa;&#xa;The typical base salary range for this position is $54 - $57 per hour.&#xa;&#xa;The range represents base salary only, and does not include company bonus, incentive for sales roles, equity or benefits, as applicable.",
       "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Summer-2027-Intern---Product-Solutions---Strategy--Financial-Services_JR369852-1",
       "source": "Workday",
-      "active": true,
+      "active": false,
       "board": "Workday:salesforce:External_Career_Site",
       "checked": "2026-12-10T08:17:29+00:00"
     },
@@ -8617,7 +8617,7 @@
       "source": "Workday",
       "active": true,
       "board": "Workday:salesforce:External_Career_Site",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:23+00:00"
     },
     {
       "id": "workday:salesforce:JR364911",
@@ -8633,7 +8633,7 @@
       "source": "Workday",
       "active": true,
       "board": "Workday:salesforce:External_Career_Site",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:23+00:00"
     },
     {
       "id": "workday:salesforce:JR365111",
@@ -8649,7 +8649,7 @@
       "source": "Workday",
       "active": true,
       "board": "Workday:salesforce:External_Career_Site",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:23+00:00"
     },
     {
       "id": "workday:salesforce:JR363252",
@@ -8665,7 +8665,7 @@
       "source": "Workday",
       "active": true,
       "board": "Workday:salesforce:External_Career_Site",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:23+00:00"
     },
     {
       "id": "workday:salesforce:JR340771",
@@ -8681,7 +8681,7 @@
       "source": "Workday",
       "active": true,
       "board": "Workday:salesforce:External_Career_Site",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:23+00:00"
     },
     {
       "id": "workday:capitalone:R1006488",
@@ -8697,7 +8697,7 @@
       "source": "Workday",
       "active": true,
       "board": "Workday:capitalone:Capital_One",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:23+00:00"
     },
     {
       "id": "workday:capitalone:R244285",
@@ -8713,7 +8713,7 @@
       "source": "Workday",
       "active": true,
       "board": "Workday:capitalone:Capital_One",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:23+00:00"
     },
     {
       "id": "workday:capitalone:R1006509",
@@ -8729,7 +8729,7 @@
       "source": "Workday",
       "active": true,
       "board": "Workday:capitalone:Capital_One",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:23+00:00"
     },
     {
       "id": "workday:capitalone:R249109",
@@ -8745,7 +8745,7 @@
       "source": "Workday",
       "active": true,
       "board": "Workday:capitalone:Capital_One",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:23+00:00"
     },
     {
       "id": "web:1275a919cffb2e42180d3f0b",
@@ -11001,7 +11001,7 @@
       ],
       "active": true,
       "board": "Greenhouse:pimcareers",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:pimcareers:5441109008",
@@ -11022,7 +11022,7 @@
       ],
       "active": true,
       "board": "Greenhouse:pimcareers",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:c3ascend:8860562002",
@@ -11045,7 +11045,7 @@
       ],
       "active": true,
       "board": "Greenhouse:c3ascend",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:c3ascend:8738917002",
@@ -11067,7 +11067,7 @@
       ],
       "active": true,
       "board": "Greenhouse:c3ascend",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:formlabsinternships:8186605",
@@ -11087,7 +11087,7 @@
       ],
       "active": true,
       "board": "Greenhouse:formlabsinternships",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:formlabsinternships:8381609",
@@ -11110,7 +11110,7 @@
       ],
       "active": true,
       "board": "Greenhouse:formlabsinternships",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:precisionmedicinegroup:6205777004",
@@ -11134,7 +11134,7 @@
       ],
       "active": true,
       "board": "Greenhouse:precisionmedicinegroup",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:precisionaq:6205781004",
@@ -11158,7 +11158,7 @@
       ],
       "active": true,
       "board": "Greenhouse:precisionaq",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "web:189401e9d6bc4b9a2de89165",
@@ -12637,7 +12637,7 @@
       ],
       "active": true,
       "board": "Greenhouse:pinterest",
-      "checked": "2026-12-10T08:17:28+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:togetherai:5270409007",
@@ -12660,7 +12660,7 @@
       ],
       "active": true,
       "board": "Greenhouse:togetherai",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:togetherai:5271149007",
@@ -12680,7 +12680,7 @@
       ],
       "active": true,
       "board": "Greenhouse:togetherai",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "web:74cff3a7e350a91ed093d201",
@@ -13764,7 +13764,7 @@
       ],
       "active": true,
       "board": "Lever:duetti",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "greenhouse:g2vp:5399465008",
@@ -13787,7 +13787,7 @@
       ],
       "active": true,
       "board": "Greenhouse:g2vp",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "web:a6fd7f0ff0371cc1a803d0ee",
@@ -14726,7 +14726,7 @@
       ],
       "active": true,
       "board": "Greenhouse:formlabs",
-      "checked": "2026-12-10T08:17:29+00:00"
+      "checked": "2026-12-11T03:25:22+00:00"
     },
     {
       "id": "greenhouse:perpay:4076934007",
@@ -14746,7 +14746,7 @@
       ],
       "active": true,
       "board": "Greenhouse:perpay",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:perpay:4536787007",
@@ -14769,7 +14769,7 @@
       ],
       "active": true,
       "board": "Greenhouse:perpay",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:perpay:4076988007",
@@ -14790,7 +14790,7 @@
       ],
       "active": true,
       "board": "Greenhouse:perpay",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:biomedrealty:4734146006",
@@ -14810,7 +14810,7 @@
       ],
       "active": true,
       "board": "Greenhouse:biomedrealty",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:biomedrealty:4734142006",
@@ -14830,7 +14830,7 @@
       ],
       "active": true,
       "board": "Greenhouse:biomedrealty",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:biomedrealty:4729939006",
@@ -14850,7 +14850,7 @@
       ],
       "active": true,
       "board": "Greenhouse:biomedrealty",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:20+00:00"
     },
     {
       "id": "greenhouse:rclco:8266046",
@@ -14871,7 +14871,7 @@
       ],
       "active": true,
       "board": "Greenhouse:rclco",
-      "checked": "2026-12-10T08:17:27+00:00"
+      "checked": "2026-12-11T03:25:21+00:00"
     },
     {
       "id": "web:c987a90bb8c266635a0a18bc",
@@ -16222,6 +16222,92 @@
       "checked": "2026-12-10T04:14:43+00:00",
       "active": true,
       "verification": "Web lead — employer opening status not independently confirmed"
+    },
+    {
+      "id": "greenhouse:robinhood:8193710",
+      "company": "Robinhood",
+      "title": "Crypto Partnership Intern (Summer 2027)",
+      "location": "New York, NY",
+      "sponsorship": "Not stated",
+      "evidence": "Not stated — eligibility screening not yet connected.",
+      "experience": "Not stated",
+      "deadline": "Not stated",
+      "description": "Join us in building the future of finance. \n Our mission is to democratize finance for all.  An estimated $124 trillion of assets  will be inherited by younger generations in the next two decades. The largest transfer of wealth in human history. If you’re ready to be at the epicenter of this historic cultural and financial shift, keep reading.    About the team + role  \n We are building an elite team, applying frontier technologies to the world’s biggest financial problems. We’re looking for bold thinkers. Sharp problem-solvers. Builders who are wired to make an impact. Robinhood isn’t a place for complacency, it’s where ambitious people do the best work of their careers. We’re a high-performing, fast-moving team with ethics at the center of everything we do. Expectations are high, and so are the rewards.&nbsp; \n The Crypto Partnerships team’s mission is to expand Robinhood's footprint in the Web3 ecosystem by forging strategic alliances with leading companies, builders, and infrastructure providers. We aim to unlock new utility, lower costs, and build a more accessible decentralized financial system for our customers. \n As a Crypto Partnerships Intern, you will support the team in identifying, evaluating, and executing strategic partnerships across the crypto landscape. You will dive deep into market research, analyze competitor movements, and help manage relationships with key ecosystem players to drive growth on Robinhood Chain and our broader crypto platforms. \n  This role is based in our New York, NY office, with in-person attendance expected at least 3 days per week.  \n At Robinhood, we believe in the power of in-person work to accelerate progress, spark innovation, and strengthen community. Our office experience is intentional, energizing, and designed to fully support high-performing teams.&nbsp; \n  What you’ll do  \n \n Assist in evaluating potential integrations with crypto infrastructure providers, major wallets (like Phantom or Metamask), decentralized applications, and institutional companies \n Support the day-to-day management of existing vendor contracts, service level agreements (SLAs), and co-marketing campaigns \n Partner with product, engineering, and legal teams to synthesize the technical, financial, and strategic implications of new partnerships \n Find creative ways to leverage AI to accelerate our ability to identify, deliver, and support partnerships \n \n  What you bring  \n \n Currently enrolled in an undergraduate or graduate program in Business, Finance, Economics, Computer Science, or a related field with an expected graduation date of Winter 2027/Summer 2028 \n Strong interest in cryptocurrency and a working knowledge of blockchain fundamentals, DeFi mechanics, and current market trends \n Excellent analytical skills with the ability to distill complex technical concepts into clear business recommendations \n Strong written and verbal communication skills, with the ability to navigate an environment where priorities shift and new problems emerge quickly \n \n What we offer \n \n Market competitive compensation structure \n Quarterly lifestyle wallet for personal wellness, learning and development, and more \n Access to the best AI tools on the market and continuous AI skill-building for every employee, technical or not \n Time away including company holidays, paid time off, and sick time \n Lively office environment with catered meals, fully stocked kitchens, and geo-specific commuter benefits \n      Base pay for the successful applicant will depend on a variety of job-related factors, which may include education, training, experience, location, business needs, or market demands. The expected hourly range for this role is based on the location where the work will be performed and is aligned to one of 3 compensation zones. For other locations not listed, compensation can be discussed with your recruiter during the interview process.    Zone 1 (Menlo Park, CA; New York, NY; Bellevue, WA; Washington, DC)   $33  &mdash;  $33 USD      Click  here  to learn more about our Total Rewards, which vary by region and entity. \n If our mission energizes you and you’re ready to build the future of finance, we look forward to seeing your application. \n  AI Usage Disclosure:  Robinhood uses artificial intelligence (AI) tools to support parts of our recruiting process. These tools enhance the efficiency and consistency of our hiring process; however, all hiring decisions are made by our hiring teams. \n  Application Limit:  Candidates may submit no more than 3 applications in any 90 days. Within that time, they may apply to each role only once. \n Robinhood provides equal opportunity for all applicants, offers reasonable accommodations upon request, and complies with applicable equal employment and privacy laws. Inclusion is built into how we hire and work—welcoming different backgrounds, perspectives, and experiences so everyone can do their best. Please review the&nbsp; Privacy Policy  for your country of application.",
+      "url": "https://boards.greenhouse.io/robinhood/jobs/8193710?t=gh_src=&gh_jid=8193710",
+      "source": "Greenhouse",
+      "mba_eligibility": null,
+      "career_families": [
+        "Finance",
+        "Marketing",
+        "Sales and partnerships"
+      ],
+      "active": true,
+      "board": "Greenhouse:robinhood",
+      "checked": "2026-12-11T03:25:22+00:00"
+    },
+    {
+      "id": "workday:salesforce:JR364927",
+      "company": "Salesforce",
+      "title": "Summer 2027 Intern - DevOps Engineer - Security & Government",
+      "location": "California - San Francisco",
+      "sponsorship": "Not stated",
+      "evidence": "Not stated — eligibility screening not yet connected.",
+      "experience": "Not stated",
+      "deadline": "Not stated",
+      "description": "To get the best candidate experience, please consider applying for a maximum of 3 roles within 12 months to ensure you are not duplicating efforts.        About Futureforce University Recruiting      Our Futureforce University Recruiting program is dedicated to attracting, retaining and cultivating talent. Our interns and new graduates work on real projects that affect how our business runs, giving them the opportunity to make a tangible impact on the future of our company. With offices all over the world, our recruits have the chance to collaborate and connect with fellow employees on a global scale. We offer job shadowing, mentorship programs, talent development courses, and much more.              Job Category          Fixed Term & Temporary            Job Details                About Salesforce      Salesforce is the #1 AI CRM, where humans with agents drive customer success together. Here, ambition meets action. Tech meets trust. And innovation isn’t a buzzword — it’s a way of life. The world of work as we know it is changing and we're looking for Trailblazers who are passionate about bettering business and the world through AI, driving innovation, and keeping Salesforce's core values at the heart of it all.      Ready to level-up your career at the company leading workforce transformation in the agentic era? You’re in the right place! Agentforce is the future of AI, and you are the future of Salesforce.          **This candidate must be a U.S. citizen (U.S. born or naturalized) operating on U.S. Soil who does not hold dual citizenship and has the ability to meet customer and government screening standards applicable to this role, including a Criminal Justice Information Services screening with fingerprint scan.     Due to the citizenship requirements for this role, which supports U.S. federal, state, and/or local government customers, citizenship will be verified through two of the following REAL ID Act documents: U.S. Passport, Passport Card, REAL Driver’s License, Global Entry Card, U.S. Government CAC/PIV.     You agree to complete a Minimum Background Investigation (MBI) for a Moderate Public Trust position with the U.S. federal government and gain other clearances as deemed appropriate for the role.**     What You'll Actually Be Doing...    As an intern at Salesforce, you'll influence the future of our products, platform, and AI-powered experiences. You'll receive mentorship from experienced engineers while contributing to solutions — including the agentic technologies redefining how people work — that impact millions around the world. Beyond project work, you'll have access to professional and personal growth opportunities, including:    Comprehensive onboarding  Engineering-specific training  Executive Speaker Series  Volunteer Time Off  Professional Development Workshops  Employee Resource Groups (ERGs)  Ongoing Recruiter Support    We are looking for a Summer 2027 DevOps Engineer Intern to join a team of highly motivated software, systems and security engineers working on infrastructure at scale. You'll be part of the team that solves infrastructure deployment problems with software, delivering high velocity and high quality infrastructure in public cloud environments.   You'll learn from senior engineers, open-source committers, and architects while working on real infrastructure that supports Commercial and GovCloud deployments.     Core Responsibilities & Scope     Build a foundation in solving infrastructure problems with code, with a focus on compute capacity and Kubernetes deployments at scale  Come up to speed with Hyperforce platform tooling supporting Commercial and GovCloud deployments, including Infrastructure and Service builds (Day0) and redeployment (Day2) operations  Help transform manual processes into automated governance solutions, and create and maintain documentation for systems and processes  Collaborate with Infrastructure teams across Salesforce, with mentorship from senior engineers, while learning large-scale production infrastructure management in AWS and beyond and real-world DevOps practices across the full infrastructure lifecycle     You're Our Person If…     Pursuing studies in Computer Science, Computer Engineering, or a related field, and located in North America  Familiarity with AWS or other cloud environments, containers (Docker), and container orchestration concepts (Kubernetes) through coursework, personal projects, or internships  Coursework or project experience with Infrastructure as Code tools (Terraform, Ansible, CloudFormation, or similar), foundational Linux/Unix knowledge, and at least one scripting or programming language (Shell, Python, or Golang)  Strong analytical, written and verbal communication skills, a demonstrated desire for continuous learning, and experience using AI tools (e.g., AI coding assistants, generative AI) to accelerate development or automate workflows     Even Better If…     Prior internship experience in a DevOps, SRE, or cloud infrastructure role, or contributions to open-source projects  Basic understanding and working knowledge of networking concepts (TCP/IP, DNS, VPCs, security groups) and familiarity with CI/CD concepts and tools (Jenkins, GitHub Actions, or similar)  Familiarity with monitoring and observability tools (Grafana, Prometheus, Splunk, ELK) and exposure to on-call concepts, service monitoring, and SLI/SLO frameworks               Unleash Your Potential    When you join Salesforce, you’ll be limitless in all areas of your life. Our benefits and resources support you to find balance and     be your best  , and our AI agents accelerate your impact so you can     do your best  . Together, we’ll bring the power of Agentforce to organizations of all sizes and deliver amazing experiences that customers love. Apply today to not only shape the future — but to redefine what’s possible — for yourself, for AI, and the world.             Accommodations           If you need a reasonable accommodation during the application or the recruiting process, please submit a request via this      Accommodations Request Form     .      Please note that Salesforce uses artificial intelligence (AI) tools to help our recruiters assess and evaluate candidates’ resumes and qualifications throughout the recruiting process. Humans will always make any candidate selection and hiring decisions. Please see our      Candidate Privacy Statement      for more information about how we use your personal data and your rights, including with regard to use of AI tools and opt out options.                   Posting Statement                Salesforce is an equal opportunity employer and maintains a policy of non-discrimination with all employees and applicants for employment. What does that mean exactly? It means that at Salesforce, we believe in equality for all. And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination.    Know your rights: workplace discrimination is illegal.    Any employee or potential employee will be assessed on the basis of merit, competence and qualifications – without regard to race, religion, color, national origin, sex, sexual orientation, gender expression or identity, transgender status, age, disability, veteran or marital status, political viewpoint, or other classifications protected by law. This policy applies to current and prospective employees, no matter where they are in their Salesforce employment journey. It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between. Recruiting, hiring, and promotion decisions at Salesforce are fair and based on merit. The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education.       In the United States, compensation offered will be determined by factors such as location, job level, job-related knowledge, skills, and experience. Certain roles may be eligible for incentive compensation, equity, and benefits.  Salesforce offers a variety of benefits to help you live well including: time off programs, medical, dental, vision, mental health support, paid parental leave, life and disability insurance, 401(k), and an employee stock purchasing program. More details about company benefits can be found at the following link: https://www.salesforcebenefits.com.Pursuant to the San Francisco Fair Chance Ordinance and the Los Angeles Fair Chance Initiative for Hiring, Salesforce will consider for employment qualified applicants with arrest and conviction records.                        At Salesforce, we believe in equitable compensation practices that reflect the dynamic nature of labor markets across various regions.&#xa;&#xa;The typical base salary range for this position is $43 - $52 per hour.&#xa;&#xa;The range represents base salary only, and does not include company bonus, incentive for sales roles, equity or benefits, as applicable.",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/California---San-Francisco/Summer-2027-Intern---DevOps-Engineer---Security---Government_JR364927-2",
+      "source": "Workday",
+      "active": true,
+      "board": "Workday:salesforce:External_Career_Site",
+      "checked": "2026-12-11T03:25:23+00:00"
+    },
+    {
+      "id": "workday:salesforce:JR370170",
+      "company": "Salesforce",
+      "title": "Summer 2027 Intern - Demand & Delivery",
+      "location": "Indiana - Indianapolis",
+      "sponsorship": "Not stated",
+      "evidence": "Not stated — eligibility screening not yet connected.",
+      "experience": "Not stated",
+      "deadline": "Not stated",
+      "description": "To get the best candidate experience, please consider applying for a maximum of 3 roles within 12 months to ensure you are not duplicating efforts.        About Futureforce University Recruiting      Our Futureforce University Recruiting program is dedicated to attracting, retaining and cultivating talent. Our interns and new graduates work on real projects that affect how our business runs, giving them the opportunity to make a tangible impact on the future of our company. With offices all over the world, our recruits have the chance to collaborate and connect with fellow employees on a global scale. We offer job shadowing, mentorship programs, talent development courses, and much more.              Job Category          Fixed Term & Temporary            Job Details                About Salesforce      Salesforce is the #1 AI CRM, where humans with agents drive customer success together. Here, ambition meets action. Tech meets trust. And innovation isn’t a buzzword — it’s a way of life. The world of work as we know it is changing and we're looking for Trailblazers who are passionate about bettering business and the world through AI, driving innovation, and keeping Salesforce's core values at the heart of it all.      Ready to level-up your career at the company leading workforce transformation in the agentic era? You’re in the right place! Agentforce is the future of AI, and you are the future of Salesforce.           What You’ll Be Doing & Why It Matters   Salesforce’s AIforce Strategy & Innovation team brings the AIforce strategy to life by validating emerging technologies through real internal implementations. We work across Slack, Data 360, Customer 360, Agentforce, and AIforce to solve business challenges, find product gaps, and show measurable business impact before capabilities reach customers.  As a Demand and Delivery Intern, you will work with business and technical teams at the intersection of business consulting, AI innovation, and technology strategy. You will help evaluate solutions and turn results into business success stories. A deep technical background is not required.   Core Responsibilities & Scope       Support 1–2 scoped internal AIforce solution builds or proofs of concept, including requirements gathering, configuration, testing, and documenting findings and product gaps.    Develop reusable case studies (Problem, Signal, Approach, Timeline, Impact) for executive reviews, field enablement, and customer conversations.    Identify success metrics, analyze data from Salesforce reports and dashboards, and summarize baselines, outcomes, and measurement gaps in a KPI summary.    Translate technical findings into clear business outcomes and recommendations, and present your work in a final project readout.        Minimum Requirements       Currently pursuing a bachelor’s degree in Business, Economics, Information Systems, Engineering, Computer Science, or a related field.    Returning to school after Summer 2027 to complete your degree    Enrolled in a college or university in North America    Strong analytical, critical-thinking, and problem-solving skills, with an interest in AI, emerging technologies, or business consulting.    Strong written and verbal communication skills, including explaining ideas to business and technical audiences.    Self-starter who is curious, adaptable, and comfortable with ambiguity and cross-functional teamwork.        Preferred Qualifications       Exposure to business or technology consulting, product strategy, or business analysis through internships or work experience.    Familiarity with Salesforce, Slack, CRM platforms, or enterprise business applications.    Basic understanding of generative AI, AI agents, or automation.    Experience with KPIs, dashboards, data analysis, presentations, or case studies.        This position is ineligible for visa sponsorship. This posting will close on December 26th, 2026.         Unleash Your Potential    When you join Salesforce, you’ll be limitless in all areas of your life. Our benefits and resources support you to find balance and     be your best  , and our AI agents accelerate your impact so you can     do your best  . Together, we’ll bring the power of Agentforce to organizations of all sizes and deliver amazing experiences that customers love. Apply today to not only shape the future — but to redefine what’s possible — for yourself, for AI, and the world.             Accommodations           If you need a reasonable accommodation during the application or the recruiting process, please submit a request via this      Accommodations Request Form     .      Please note that Salesforce uses artificial intelligence (AI) tools to help our recruiters assess and evaluate candidates’ resumes and qualifications throughout the recruiting process. Humans will always make any candidate selection and hiring decisions. Please see our      Candidate Privacy Statement      for more information about how we use your personal data and your rights, including with regard to use of AI tools and opt out options.                   Posting Statement                Salesforce is an equal opportunity employer and maintains a policy of non-discrimination with all employees and applicants for employment. What does that mean exactly? It means that at Salesforce, we believe in equality for all. And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination.    Know your rights: workplace discrimination is illegal.    Any employee or potential employee will be assessed on the basis of merit, competence and qualifications – without regard to race, religion, color, national origin, sex, sexual orientation, gender expression or identity, transgender status, age, disability, veteran or marital status, political viewpoint, or other classifications protected by law. This policy applies to current and prospective employees, no matter where they are in their Salesforce employment journey. It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between. Recruiting, hiring, and promotion decisions at Salesforce are fair and based on merit. The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education.       In the United States, compensation offered will be determined by factors such as location, job level, job-related knowledge, skills, and experience. Certain roles may be eligible for incentive compensation, equity, and benefits.  Salesforce offers a variety of benefits to help you live well including: time off programs, medical, dental, vision, mental health support, paid parental leave, life and disability insurance, 401(k), and an employee stock purchasing program. More details about company benefits can be found at the following link: https://www.salesforcebenefits.com.",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Indiana---Indianapolis/Demand---Delivery-Intern_JR370170-1",
+      "source": "Workday",
+      "active": true,
+      "board": "Workday:salesforce:External_Career_Site",
+      "checked": "2026-12-11T03:25:23+00:00"
+    },
+    {
+      "id": "workday:salesforce:JR366377",
+      "company": "Salesforce",
+      "title": "Summer 2027 Intern - Q2C Innovation",
+      "location": "Indiana - Indianapolis",
+      "sponsorship": "Not stated",
+      "evidence": "Not stated — eligibility screening not yet connected.",
+      "experience": "Not stated",
+      "deadline": "Not stated",
+      "description": "To get the best candidate experience, please consider applying for a maximum of 3 roles within 12 months to ensure you are not duplicating efforts.        About Futureforce University Recruiting      Our Futureforce University Recruiting program is dedicated to attracting, retaining and cultivating talent. Our interns and new graduates work on real projects that affect how our business runs, giving them the opportunity to make a tangible impact on the future of our company. With offices all over the world, our recruits have the chance to collaborate and connect with fellow employees on a global scale. We offer job shadowing, mentorship programs, talent development courses, and much more.              Job Category          Fixed Term & Temporary            Job Details                About Salesforce      Salesforce is the #1 AI CRM, where humans with agents drive customer success together. Here, ambition meets action. Tech meets trust. And innovation isn’t a buzzword — it’s a way of life. The world of work as we know it is changing and we're looking for Trailblazers who are passionate about bettering business and the world through AI, driving innovation, and keeping Salesforce's core values at the heart of it all.      Ready to level-up your career at the company leading workforce transformation in the agentic era? You’re in the right place! Agentforce is the future of AI, and you are the future of Salesforce.           The Experience  As an Intern on the Prospect to Cash (Q2C) Innovation team at Salesforce, you’ll be embedded in the organization leading transformational change across Product, Pricing, Entitlements, Provisioning, Billing, Indirect, and M&A. You’ll work directly with program leads and cross-functional partners—including Deal Desk, Legal, Finance, Q2C Systems, Renewals, Corporate Strategy, and external marketplace or acquired-company partners—on enterprise-scale initiatives like our New Quoting Engine, 3rd-party Marketplace expansions, and M&A integrations. Alongside delivering on core program milestones, you’ll help reinvent how business analysts work using AI.  What You’ll Actually Be Doing      Gather, document, and trace business requirements, and help run requirements workshops with support from program leads    Build AI-assisted workflows that automate recurring analyst deliverables and drive measurable efficiency wins    Analyze process and data gaps across the end-to-end Q2C flow and recommend actionable fixes    Maintain program status reporting, risk and action logs, and weekly roundtable inputs    Support testing and User Acceptance Testing (UAT) coordination, alongside hypercare and change-impact initiatives    Prepare clear updates, presentations, and alignment materials (such as V2MOM tracking) for leaders and cross-functional stakeholders      You’re Our Person If...      Enrolled and currently pursuing a Bachelor’s Degree in Business, Information Systems, Operations, Engineering, Finance, or a related field    Returning to school after Summer 2027 to complete your degree    Enrolled in a college or university in North America    You bring strong writing skills, structured thinking, and comfort navigating ambiguity    You have experience using AI tools or spreadsheets for data analysis, process mapping, or workflow automation    You have previous internship, project, or operations experience in business analysis, consulting, or program management      Even Better If...      You have familiarity with Salesforce CRM or Configure, Price, Quote (CPQ) concepts    You have exposure to Agile methodologies or requirements-tracking tools    You have foundational knowledge of SQL or data analysis tools to help identify system and data gaps       This position is ineligible for visa sponsorship.   This posting will close on December 26th, 2026.        Unleash Your Potential    When you join Salesforce, you’ll be limitless in all areas of your life. Our benefits and resources support you to find balance and     be your best  , and our AI agents accelerate your impact so you can     do your best  . Together, we’ll bring the power of Agentforce to organizations of all sizes and deliver amazing experiences that customers love. Apply today to not only shape the future — but to redefine what’s possible — for yourself, for AI, and the world.             Accommodations           If you need a reasonable accommodation during the application or the recruiting process, please submit a request via this      Accommodations Request Form     .      Please note that Salesforce uses artificial intelligence (AI) tools to help our recruiters assess and evaluate candidates’ resumes and qualifications throughout the recruiting process. Humans will always make any candidate selection and hiring decisions. Please see our      Candidate Privacy Statement      for more information about how we use your personal data and your rights, including with regard to use of AI tools and opt out options.                   Posting Statement                Salesforce is an equal opportunity employer and maintains a policy of non-discrimination with all employees and applicants for employment. What does that mean exactly? It means that at Salesforce, we believe in equality for all. And we believe we can lead the path to equality in part by creating a workplace that’s inclusive, and free from discrimination.    Know your rights: workplace discrimination is illegal.    Any employee or potential employee will be assessed on the basis of merit, competence and qualifications – without regard to race, religion, color, national origin, sex, sexual orientation, gender expression or identity, transgender status, age, disability, veteran or marital status, political viewpoint, or other classifications protected by law. This policy applies to current and prospective employees, no matter where they are in their Salesforce employment journey. It also applies to recruiting, hiring, job assignment, compensation, promotion, benefits, training, assessment of job performance, discipline, termination, and everything in between. Recruiting, hiring, and promotion decisions at Salesforce are fair and based on merit. The same goes for compensation, benefits, promotions, transfers, reduction in workforce, recall, training, and education.       In the United States, compensation offered will be determined by factors such as location, job level, job-related knowledge, skills, and experience. Certain roles may be eligible for incentive compensation, equity, and benefits.  Salesforce offers a variety of benefits to help you live well including: time off programs, medical, dental, vision, mental health support, paid parental leave, life and disability insurance, 401(k), and an employee stock purchasing program. More details about company benefits can be found at the following link: https://www.salesforcebenefits.com.",
+      "url": "https://salesforce.wd12.myworkdayjobs.com/External_Career_Site/job/Indiana---Indianapolis/Summer-2027-Intern---Q2C-Innovation_JR366377-1",
+      "source": "Workday",
+      "active": true,
+      "board": "Workday:salesforce:External_Career_Site",
+      "checked": "2026-12-11T03:25:23+00:00"
+    },
+    {
+      "id": "workday:capitalone:R1002165",
+      "company": "Capital One",
+      "title": "Intern, Data Scientist - Summer 2027",
+      "location": "Toronto, ON",
+      "sponsorship": "Not stated",
+      "evidence": "Not stated — eligibility screening not yet connected.",
+      "experience": "Not stated",
+      "deadline": "Not stated",
+      "description": "161 Bay Street (93021), Canada, Toronto,Toronto, Ontario,    Intern, Data Scientist - Summer 2027      MUST INCLUDE YOUR RESUME AND UNOFFICIAL TRANSCRIPT IN ONE PDF DOCUMENT IN THE ATTACHMENT SECTION WHEN YOU CREATE YOUR PROFILE TO APPLY.     About Capital One Canada    For 30 years, we’ve been on a mission to change banking for good. We challenge the traditional bank stereotype, fostering a culture where innovation thrives and bold ideas are celebrated.   You’ll be empowered to grow your career in a supportive environment where you can own and shape your journey on your own terms. You’ll redefine what’s possible by contributing to work that impacts millions of Canadians, taking ownership of your decisions and outcomes, supported by mentors who will push you to think bigger and challenge the status quo.    Are you ready to redefine what’s next?    About the Team    Capital One is more than you think. We're a data-driven tech company that just happens to do credit cards. We focus on customer-first solutions, and we're united with this common goal. We have all the advantages of a startup, with the resources of a big company. Working here means you're curious, innovative spirit will be encouraged as you push boundaries and try new things, while your career is nurtured and supported. Our environment is creative and filled with teams that are passionate about the dynamic work they're doing. We're ahead of other banks in tech and we want to keep it that way.    About the Role    As an Intern, Data Scientist, you will work with cross-functional teams to leverage model solutions to solve complex business problems. As a data savvy individual, you will use your skills to identify the best algorithm or model to solve the problem at hand. You will have autonomy to take ownership and lead an end to end project, from problem identification to solution deployment.    Your Responsibilities:     Using Python and PySpark to analyze millions of transactions to understand and predict fraud patterns.  Exploring new proprietary data sources and creating predictive models or customer behavior.  Applying machine learning techniques to build financial risk models.  Create and test algorithms to optimize search engine marketing.  Design and develop data pipelines and visualizations to monitor model performance and data quality.     Basic Qualifications:     Will obtain a Bachelor’s degree or higher between September 2027 and September 2028.  Experience with at least one programming language (Python preferred).     Preferred Qualifications:     Pursuing a Bachelor's degree in Mathematics,  Computer Science, Engineering, or another quantitative discipline with a strong programming background.  Familiarity with SQL and/or data transformation tools such as dbt. Python experience would also be an asset.  Experience building and maintaining data pipelines.  Ability to shape and develop requirements into practical solutions.  Ability to clearly explain technical terms to a non-technical audience.  Experience in a Unix/Linux environment, with Git, AWS, or APIs.  Excellent verbal and written communication skills.  Previous intern experience.     Working at Capital One    Here you’ll uncover personal strengths, explore new interests and make an impact that matters. The work you’ll find here will keep you inspired and guide you in your career journey.     Take ownership of your own potential:  As you begin your career, you’ll define your own path by gaining exposure across the business, learning new skills, and having access to tools and mentorship to understand your potential.    Find your rhythm:  We believe trust fosters the flexibility and autonomy required to balance personal needs with a focus on high performance. We support a hybrid model – with 3 days in the office per week – that gives room for both collaboration and personal commitments.   A supportive community from day one:  Through our robust onboarding program, orientation sessions, buddy program for new hires and early career development programs, you’ll get foundational training while building connections with your peers and leaders – cultivating a supportive community you can lean on for support and guidance.      You’ll find that Capital One is committed to helping you thrive and evolve every step of the way.   This posting is for an existing vacancy.   The expected salary range for this position is  $33.33  per hour to  $48.72  per hour.   We embrace the responsible use of artificial intelligence (AI) to enhance the candidate experience and streamline our recruitment processes. However, no hiring decisions are made using AI as every hiring decision is made by our hiring managers, business interviewers, and recruitment professionals. Our teams are equipped with training that empowers them to use AI responsibly.     Capital One Canada is an equal opportunity employer committed to fostering a diverse and inclusive work environment. We consider all qualified applicants and will meet the needs of those requiring reasonable accommodations.     If you have visited our website in search of information on employment opportunities or to apply for a position, and you require an accommodation, please contact Capital One Recruiting at 1-800-304-9102 or via email at  ARCanada@capitalone.com . All information you provide will be kept confidential and will be used only to the extent required to provide needed reasonable accommodations.   For technical support or questions about Capital One's recruiting process, please send an email to   Careers@capitalone.com     Capital One does not provide, endorse nor guarantee and is not liable for third-party products, services, educational tools or other information available through this site.   Capital One is a global organization comprised of many legal entities. The employer for this position will be listed in any offer of employment or employment agreement(s), and will depend on the location and function of the role. Any recruitment or placement activity in the Philippines is limited to the roles and jobs available in Capital One Philippines only. If you have a question regarding the legal entity employer for this position, please contact careers@capitalone.com.",
+      "url": "https://capitalone.wd12.myworkdayjobs.com/Capital_One/job/Toronto-ON/Intern--Data-Scientist---Summer-2027_R1002165-1",
+      "source": "Workday",
+      "active": true,
+      "board": "Workday:capitalone:Capital_One",
+      "checked": "2026-12-11T03:25:23+00:00"
     }
   ]
 }

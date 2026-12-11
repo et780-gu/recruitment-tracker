@@ -7,27 +7,23 @@
     },
     {
       "company": "Robinhood",
-      "open_listings": 22
+      "open_listings": 23
     },
     {
       "company": "Fanatics Collectibles",
-      "open_listings": 17
+      "open_listings": 18
     },
     {
       "company": "Amgen",
       "open_listings": 15
     },
     {
-      "company": "Amazon",
-      "open_listings": 13
+      "company": "Capital One",
+      "open_listings": 12
     },
     {
       "company": "Intuit",
-      "open_listings": 12
-    },
-    {
-      "company": "Capital One",
-      "open_listings": 12
+      "open_listings": 11
     },
     {
       "company": "Lyft",
@@ -38,15 +34,11 @@
       "open_listings": 11
     },
     {
-      "company": "Mars",
-      "open_listings": 10
-    },
-    {
       "company": "GoFundMe",
       "open_listings": 10
     },
     {
-      "company": "NVIDIA",
+      "company": "Amazon",
       "open_listings": 10
     },
     {
@@ -54,12 +46,20 @@
       "open_listings": 10
     },
     {
-      "company": "Humana",
+      "company": "Pinterest",
       "open_listings": 9
     },
     {
-      "company": "Pinterest",
-      "open_listings": 9
+      "company": "Mars",
+      "open_listings": 8
+    },
+    {
+      "company": "Salesforce",
+      "open_listings": 8
+    },
+    {
+      "company": "Humana",
+      "open_listings": 7
     },
     {
       "company": "Google",
@@ -70,10 +70,6 @@
       "open_listings": 7
     },
     {
-      "company": "General Motors",
-      "open_listings": 6
-    },
-    {
       "company": "FedEx",
       "open_listings": 6
     },
@@ -82,19 +78,11 @@
       "open_listings": 6
     },
     {
-      "company": "Salesforce",
+      "company": "NVIDIA",
       "open_listings": 6
     },
     {
       "company": "Walmart",
-      "open_listings": 5
-    },
-    {
-      "company": "PepsiCo",
-      "open_listings": 5
-    },
-    {
-      "company": "Johnson & Johnson",
       "open_listings": 5
     },
     {
@@ -110,7 +98,11 @@
       "open_listings": 5
     },
     {
-      "company": "Cargill",
+      "company": "PepsiCo",
+      "open_listings": 4
+    },
+    {
+      "company": "General Motors",
       "open_listings": 4
     },
     {
@@ -134,11 +126,11 @@
       "open_listings": 3
     },
     {
-      "company": "Piper Sandler",
+      "company": "GSK",
       "open_listings": 3
     },
     {
-      "company": "GSK",
+      "company": "Cargill",
       "open_listings": 3
     },
     {
@@ -162,15 +154,11 @@
       "open_listings": 2
     },
     {
-      "company": "Medtronic",
+      "company": "Johnson & Johnson",
       "open_listings": 2
     },
     {
       "company": "Medline Industries",
-      "open_listings": 2
-    },
-    {
-      "company": "Whirlpool",
       "open_listings": 2
     },
     {
@@ -202,10 +190,6 @@
       "open_listings": 2
     },
     {
-      "company": "Goldman Sachs",
-      "open_listings": 2
-    },
-    {
       "company": "Bitmovin",
       "open_listings": 2
     },
@@ -215,6 +199,10 @@
     },
     {
       "company": "C3 Ascend",
+      "open_listings": 2
+    },
+    {
+      "company": "Piper Sandler",
       "open_listings": 2
     },
     {
@@ -230,6 +218,10 @@
       "open_listings": 1
     },
     {
+      "company": "Medtronic",
+      "open_listings": 1
+    },
+    {
       "company": "Boston Scientific",
       "open_listings": 1
     },
@@ -239,6 +231,10 @@
     },
     {
       "company": "Danone",
+      "open_listings": 1
+    },
+    {
+      "company": "Whirlpool",
       "open_listings": 1
     },
     {
@@ -254,14 +250,6 @@
       "open_listings": 1
     },
     {
-      "company": "Accenture",
-      "open_listings": 1
-    },
-    {
-      "company": "AlixPartners",
-      "open_listings": 1
-    },
-    {
       "company": "Bain & Company",
       "open_listings": 1
     },
@@ -271,10 +259,6 @@
     },
     {
       "company": "HarperCollins",
-      "open_listings": 1
-    },
-    {
-      "company": "The Marzetti Company",
       "open_listings": 1
     },
     {
@@ -298,11 +282,7 @@
       "open_listings": 1
     },
     {
-      "company": "D. E. Shaw Group",
-      "open_listings": 1
-    },
-    {
-      "company": "Southern California Edison",
+      "company": "Goldman Sachs",
       "open_listings": 1
     },
     {
