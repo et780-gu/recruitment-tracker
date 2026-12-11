@@ -22,10 +22,6 @@
       "open_listings": 13
     },
     {
-      "company": "Intuit",
-      "open_listings": 11
-    },
-    {
       "company": "Lyft",
       "open_listings": 11
     },
@@ -34,11 +30,15 @@
       "open_listings": 11
     },
     {
-      "company": "Amazon",
-      "open_listings": 11
+      "company": "Intuit",
+      "open_listings": 10
     },
     {
       "company": "GoFundMe",
+      "open_listings": 10
+    },
+    {
+      "company": "Amazon",
       "open_listings": 10
     },
     {
@@ -90,14 +90,6 @@
       "open_listings": 5
     },
     {
-      "company": "UPS",
-      "open_listings": 5
-    },
-    {
-      "company": "General Motors",
-      "open_listings": 5
-    },
-    {
       "company": "WSFS Bank",
       "open_listings": 5
     },
@@ -106,7 +98,15 @@
       "open_listings": 5
     },
     {
+      "company": "UPS",
+      "open_listings": 4
+    },
+    {
       "company": "PepsiCo",
+      "open_listings": 4
+    },
+    {
+      "company": "General Motors",
       "open_listings": 4
     },
     {
@@ -278,10 +278,6 @@
       "open_listings": 1
     },
     {
-      "company": "Danaher",
-      "open_listings": 1
-    },
-    {
       "company": "Kraft Heinz",
       "open_listings": 1
     },
@@ -291,10 +287,6 @@
     },
     {
       "company": "Goldman Sachs",
-      "open_listings": 1
-    },
-    {
-      "company": "Huntington National Bank",
       "open_listings": 1
     },
     {
