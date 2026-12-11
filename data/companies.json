@@ -19,7 +19,7 @@
     },
     {
       "company": "Capital One",
-      "open_listings": 12
+      "open_listings": 13
     },
     {
       "company": "Intuit",
@@ -34,11 +34,11 @@
       "open_listings": 11
     },
     {
-      "company": "GoFundMe",
-      "open_listings": 10
+      "company": "Amazon",
+      "open_listings": 11
     },
     {
-      "company": "Amazon",
+      "company": "GoFundMe",
       "open_listings": 10
     },
     {
@@ -50,7 +50,15 @@
       "open_listings": 9
     },
     {
+      "company": "Keurig Dr Pepper",
+      "open_listings": 9
+    },
+    {
       "company": "Mars",
+      "open_listings": 8
+    },
+    {
+      "company": "NVIDIA",
       "open_listings": 8
     },
     {
@@ -78,15 +86,15 @@
       "open_listings": 6
     },
     {
-      "company": "NVIDIA",
-      "open_listings": 6
-    },
-    {
       "company": "Walmart",
       "open_listings": 5
     },
     {
       "company": "UPS",
+      "open_listings": 5
+    },
+    {
+      "company": "General Motors",
       "open_listings": 5
     },
     {
@@ -102,7 +110,7 @@
       "open_listings": 4
     },
     {
-      "company": "General Motors",
+      "company": "Cargill",
       "open_listings": 4
     },
     {
@@ -110,8 +118,8 @@
       "open_listings": 4
     },
     {
-      "company": "Keurig Dr Pepper",
-      "open_listings": 4
+      "company": "McKesson",
+      "open_listings": 3
     },
     {
       "company": "Waymo",
@@ -130,10 +138,6 @@
       "open_listings": 3
     },
     {
-      "company": "Cargill",
-      "open_listings": 3
-    },
-    {
       "company": "General Matter",
       "open_listings": 3
     },
@@ -147,10 +151,6 @@
     },
     {
       "company": "Land O'Lakes",
-      "open_listings": 2
-    },
-    {
-      "company": "McKesson",
       "open_listings": 2
     },
     {
@@ -202,11 +202,19 @@
       "open_listings": 2
     },
     {
+      "company": "Precision AQ",
+      "open_listings": 2
+    },
+    {
       "company": "Piper Sandler",
       "open_listings": 2
     },
     {
       "company": "Togetherai",
+      "open_listings": 2
+    },
+    {
+      "company": "Koch",
       "open_listings": 2
     },
     {
@@ -294,14 +302,6 @@
       "open_listings": 1
     },
     {
-      "company": "Precision AQ",
-      "open_listings": 1
-    },
-    {
-      "company": "Koch",
-      "open_listings": 1
-    },
-    {
       "company": "G2Vp",
       "open_listings": 1
     },
@@ -311,6 +311,22 @@
     },
     {
       "company": "Endeavor",
+      "open_listings": 1
+    },
+    {
+      "company": "Rivalia Chemical Co.",
+      "open_listings": 1
+    },
+    {
+      "company": "Ally Logistics",
+      "open_listings": 1
+    },
+    {
+      "company": "QTS Data Centers",
+      "open_listings": 1
+    },
+    {
+      "company": "D. E. Shaw Group",
       "open_listings": 1
     }
   ]
