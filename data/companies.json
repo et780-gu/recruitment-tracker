@@ -7,7 +7,7 @@
     },
     {
       "company": "Robinhood",
-      "open_listings": 23
+      "open_listings": 24
     },
     {
       "company": "Fanatics Collectibles",
@@ -15,11 +15,15 @@
     },
     {
       "company": "Amgen",
-      "open_listings": 15
+      "open_listings": 16
     },
     {
       "company": "Capital One",
-      "open_listings": 13
+      "open_listings": 15
+    },
+    {
+      "company": "GoFundMe",
+      "open_listings": 11
     },
     {
       "company": "Lyft",
@@ -30,11 +34,11 @@
       "open_listings": 11
     },
     {
-      "company": "Intuit",
-      "open_listings": 10
+      "company": "Keurig Dr Pepper",
+      "open_listings": 11
     },
     {
-      "company": "GoFundMe",
+      "company": "Intuit",
       "open_listings": 10
     },
     {
@@ -50,24 +54,16 @@
       "open_listings": 9
     },
     {
-      "company": "Keurig Dr Pepper",
+      "company": "NVIDIA",
       "open_listings": 9
     },
     {
-      "company": "Mars",
-      "open_listings": 8
-    },
-    {
-      "company": "NVIDIA",
-      "open_listings": 8
-    },
-    {
       "company": "Salesforce",
-      "open_listings": 8
+      "open_listings": 9
     },
     {
       "company": "Humana",
-      "open_listings": 7
+      "open_listings": 8
     },
     {
       "company": "Google",
@@ -78,15 +74,23 @@
       "open_listings": 7
     },
     {
-      "company": "FedEx",
-      "open_listings": 6
+      "company": "Mars",
+      "open_listings": 7
     },
     {
       "company": "ServiceNow",
       "open_listings": 6
     },
     {
-      "company": "Walmart",
+      "company": "General Motors",
+      "open_listings": 5
+    },
+    {
+      "company": "UPS",
+      "open_listings": 5
+    },
+    {
+      "company": "Adobe",
       "open_listings": 5
     },
     {
@@ -94,23 +98,23 @@
       "open_listings": 5
     },
     {
+      "company": "FedEx",
+      "open_listings": 5
+    },
+    {
       "company": "Vanguard",
       "open_listings": 5
     },
     {
-      "company": "UPS",
+      "company": "Cargill",
+      "open_listings": 5
+    },
+    {
+      "company": "Walmart",
       "open_listings": 4
     },
     {
       "company": "PepsiCo",
-      "open_listings": 4
-    },
-    {
-      "company": "General Motors",
-      "open_listings": 4
-    },
-    {
-      "company": "Cargill",
       "open_listings": 4
     },
     {
@@ -130,7 +134,7 @@
       "open_listings": 3
     },
     {
-      "company": "Adobe",
+      "company": "The Campbell's Company",
       "open_listings": 3
     },
     {
@@ -186,10 +190,6 @@
       "open_listings": 2
     },
     {
-      "company": "The Campbell's Company",
-      "open_listings": 2
-    },
-    {
       "company": "Bitmovin",
       "open_listings": 2
     },
@@ -207,10 +207,6 @@
     },
     {
       "company": "Piper Sandler",
-      "open_listings": 2
-    },
-    {
-      "company": "Togetherai",
       "open_listings": 2
     },
     {
@@ -274,7 +270,7 @@
       "open_listings": 1
     },
     {
-      "company": "Hewlett Packard Enterprise",
+      "company": "Danaher",
       "open_listings": 1
     },
     {
@@ -290,7 +286,15 @@
       "open_listings": 1
     },
     {
+      "company": "Southern California Edison",
+      "open_listings": 1
+    },
+    {
       "company": "Precision Medicine Group",
+      "open_listings": 1
+    },
+    {
+      "company": "Togetherai",
       "open_listings": 1
     },
     {
@@ -319,6 +323,10 @@
     },
     {
       "company": "D. E. Shaw Group",
+      "open_listings": 1
+    },
+    {
+      "company": "Baird",
       "open_listings": 1
     }
   ]
