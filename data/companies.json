@@ -7,7 +7,7 @@
     },
     {
       "company": "Robinhood",
-      "open_listings": 24
+      "open_listings": 23
     },
     {
       "company": "Fanatics Collectibles",
@@ -15,11 +15,15 @@
     },
     {
       "company": "Amgen",
-      "open_listings": 16
+      "open_listings": 17
     },
     {
       "company": "Capital One",
-      "open_listings": 15
+      "open_listings": 12
+    },
+    {
+      "company": "Humana",
+      "open_listings": 11
     },
     {
       "company": "GoFundMe",
@@ -34,15 +38,11 @@
       "open_listings": 11
     },
     {
-      "company": "Keurig Dr Pepper",
+      "company": "Amazon",
       "open_listings": 11
     },
     {
       "company": "Intuit",
-      "open_listings": 10
-    },
-    {
-      "company": "Amazon",
       "open_listings": 10
     },
     {
@@ -59,10 +59,10 @@
     },
     {
       "company": "Salesforce",
-      "open_listings": 9
+      "open_listings": 8
     },
     {
-      "company": "Humana",
+      "company": "Keurig Dr Pepper",
       "open_listings": 8
     },
     {
@@ -86,23 +86,11 @@
       "open_listings": 5
     },
     {
-      "company": "UPS",
-      "open_listings": 5
-    },
-    {
       "company": "Adobe",
       "open_listings": 5
     },
     {
-      "company": "WSFS Bank",
-      "open_listings": 5
-    },
-    {
       "company": "FedEx",
-      "open_listings": 5
-    },
-    {
-      "company": "Vanguard",
       "open_listings": 5
     },
     {
@@ -114,7 +102,15 @@
       "open_listings": 4
     },
     {
+      "company": "UPS",
+      "open_listings": 4
+    },
+    {
       "company": "PepsiCo",
+      "open_listings": 4
+    },
+    {
+      "company": "Vanguard",
       "open_listings": 4
     },
     {
@@ -131,6 +127,10 @@
     },
     {
       "company": "Stripe",
+      "open_listings": 3
+    },
+    {
+      "company": "WSFS Bank",
       "open_listings": 3
     },
     {
@@ -158,10 +158,6 @@
       "open_listings": 2
     },
     {
-      "company": "Johnson & Johnson",
-      "open_listings": 2
-    },
-    {
       "company": "Medline Industries",
       "open_listings": 2
     },
@@ -183,14 +179,6 @@
     },
     {
       "company": "NewYork-Presbyterian",
-      "open_listings": 2
-    },
-    {
-      "company": "Rubrik",
-      "open_listings": 2
-    },
-    {
-      "company": "Bitmovin",
       "open_listings": 2
     },
     {
@@ -222,15 +210,15 @@
       "open_listings": 1
     },
     {
+      "company": "Johnson & Johnson",
+      "open_listings": 1
+    },
+    {
       "company": "Medtronic",
       "open_listings": 1
     },
     {
       "company": "Boston Scientific",
-      "open_listings": 1
-    },
-    {
-      "company": "Colgate-Palmolive",
       "open_listings": 1
     },
     {
@@ -274,15 +262,15 @@
       "open_listings": 1
     },
     {
+      "company": "Rubrik",
+      "open_listings": 1
+    },
+    {
       "company": "Kraft Heinz",
       "open_listings": 1
     },
     {
       "company": "Horizon",
-      "open_listings": 1
-    },
-    {
-      "company": "Goldman Sachs",
       "open_listings": 1
     },
     {
@@ -327,6 +315,14 @@
     },
     {
       "company": "Baird",
+      "open_listings": 1
+    },
+    {
+      "company": "Generalatlantic",
+      "open_listings": 1
+    },
+    {
+      "company": "BLUE ORIGIN",
       "open_listings": 1
     }
   ]
