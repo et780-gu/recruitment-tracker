@@ -18,14 +18,6 @@
       "open_listings": 17
     },
     {
-      "company": "Capital One",
-      "open_listings": 12
-    },
-    {
-      "company": "Humana",
-      "open_listings": 11
-    },
-    {
       "company": "GoFundMe",
       "open_listings": 11
     },
@@ -42,7 +34,11 @@
       "open_listings": 11
     },
     {
-      "company": "Intuit",
+      "company": "Humana",
+      "open_listings": 10
+    },
+    {
+      "company": "Capital One",
       "open_listings": 10
     },
     {
@@ -50,11 +46,11 @@
       "open_listings": 10
     },
     {
-      "company": "Pinterest",
+      "company": "Intuit",
       "open_listings": 9
     },
     {
-      "company": "NVIDIA",
+      "company": "Pinterest",
       "open_listings": 9
     },
     {
@@ -66,10 +62,6 @@
       "open_listings": 8
     },
     {
-      "company": "Google",
-      "open_listings": 7
-    },
-    {
       "company": "DoorDash",
       "open_listings": 7
     },
@@ -78,11 +70,15 @@
       "open_listings": 7
     },
     {
-      "company": "ServiceNow",
+      "company": "NVIDIA",
       "open_listings": 6
     },
     {
       "company": "General Motors",
+      "open_listings": 5
+    },
+    {
+      "company": "Google",
       "open_listings": 5
     },
     {
@@ -98,32 +94,16 @@
       "open_listings": 5
     },
     {
-      "company": "Walmart",
-      "open_listings": 4
-    },
-    {
       "company": "UPS",
       "open_listings": 4
     },
     {
-      "company": "PepsiCo",
-      "open_listings": 4
-    },
-    {
-      "company": "Vanguard",
+      "company": "ServiceNow",
       "open_listings": 4
     },
     {
       "company": "Divergent",
       "open_listings": 4
-    },
-    {
-      "company": "McKesson",
-      "open_listings": 3
-    },
-    {
-      "company": "Waymo",
-      "open_listings": 3
     },
     {
       "company": "Stripe",
@@ -138,7 +118,7 @@
       "open_listings": 3
     },
     {
-      "company": "GSK",
+      "company": "Vanguard",
       "open_listings": 3
     },
     {
@@ -158,11 +138,7 @@
       "open_listings": 2
     },
     {
-      "company": "Medline Industries",
-      "open_listings": 2
-    },
-    {
-      "company": "Airbnb",
+      "company": "Waymo",
       "open_listings": 2
     },
     {
@@ -179,6 +155,10 @@
     },
     {
       "company": "NewYork-Presbyterian",
+      "open_listings": 2
+    },
+    {
+      "company": "McKesson",
       "open_listings": 2
     },
     {
@@ -202,11 +182,19 @@
       "open_listings": 2
     },
     {
-      "company": "Target",
-      "open_listings": 1
+      "company": "GSK",
+      "open_listings": 2
+    },
+    {
+      "company": "Walmart",
+      "open_listings": 2
     },
     {
       "company": "Kenvue",
+      "open_listings": 1
+    },
+    {
+      "company": "PepsiCo",
       "open_listings": 1
     },
     {
@@ -222,15 +210,15 @@
       "open_listings": 1
     },
     {
-      "company": "Danone",
-      "open_listings": 1
-    },
-    {
       "company": "Whirlpool",
       "open_listings": 1
     },
     {
       "company": "Momentum",
+      "open_listings": 1
+    },
+    {
+      "company": "Airbnb",
       "open_listings": 1
     },
     {
