@@ -10,12 +10,16 @@
       "open_listings": 23
     },
     {
+      "company": "Amgen",
+      "open_listings": 18
+    },
+    {
       "company": "Fanatics Collectibles",
       "open_listings": 18
     },
     {
-      "company": "Amgen",
-      "open_listings": 17
+      "company": "Amazon",
+      "open_listings": 12
     },
     {
       "company": "GoFundMe",
@@ -30,7 +34,7 @@
       "open_listings": 11
     },
     {
-      "company": "Amazon",
+      "company": "Capital One",
       "open_listings": 11
     },
     {
@@ -38,11 +42,11 @@
       "open_listings": 10
     },
     {
-      "company": "Capital One",
+      "company": "Duetti",
       "open_listings": 10
     },
     {
-      "company": "Duetti",
+      "company": "Opensesame",
       "open_listings": 10
     },
     {
@@ -54,12 +58,16 @@
       "open_listings": 9
     },
     {
+      "company": "Keurig Dr Pepper",
+      "open_listings": 9
+    },
+    {
       "company": "Salesforce",
       "open_listings": 8
     },
     {
-      "company": "Keurig Dr Pepper",
-      "open_listings": 8
+      "company": "General Motors",
+      "open_listings": 7
     },
     {
       "company": "DoorDash",
@@ -70,12 +78,12 @@
       "open_listings": 7
     },
     {
-      "company": "NVIDIA",
+      "company": "Cargill",
       "open_listings": 6
     },
     {
-      "company": "General Motors",
-      "open_listings": 5
+      "company": "NVIDIA",
+      "open_listings": 6
     },
     {
       "company": "Google",
@@ -90,10 +98,6 @@
       "open_listings": 5
     },
     {
-      "company": "Cargill",
-      "open_listings": 5
-    },
-    {
       "company": "UPS",
       "open_listings": 4
     },
@@ -103,6 +107,10 @@
     },
     {
       "company": "Divergent",
+      "open_listings": 4
+    },
+    {
+      "company": "PIMCO",
       "open_listings": 4
     },
     {
@@ -123,6 +131,10 @@
     },
     {
       "company": "General Matter",
+      "open_listings": 3
+    },
+    {
+      "company": "Walmart",
       "open_listings": 3
     },
     {
@@ -162,10 +174,6 @@
       "open_listings": 2
     },
     {
-      "company": "PIMCO",
-      "open_listings": 2
-    },
-    {
       "company": "C3 Ascend",
       "open_listings": 2
     },
@@ -186,7 +194,7 @@
       "open_listings": 2
     },
     {
-      "company": "Walmart",
+      "company": "Huntington National Bank",
       "open_listings": 2
     },
     {
@@ -207,6 +215,10 @@
     },
     {
       "company": "Boston Scientific",
+      "open_listings": 1
+    },
+    {
+      "company": "Medline Industries",
       "open_listings": 1
     },
     {
@@ -311,6 +323,18 @@
     },
     {
       "company": "BLUE ORIGIN",
+      "open_listings": 1
+    },
+    {
+      "company": "TD Synnex",
+      "open_listings": 1
+    },
+    {
+      "company": "Zoox",
+      "open_listings": 1
+    },
+    {
+      "company": "Ogilvyearlycareers",
       "open_listings": 1
     }
   ]
