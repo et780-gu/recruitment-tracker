@@ -3,7 +3,7 @@
   "companies": [
     {
       "company": "Anduril",
-      "open_listings": 31
+      "open_listings": 32
     },
     {
       "company": "Robinhood",
@@ -11,11 +11,11 @@
     },
     {
       "company": "Amgen",
-      "open_listings": 20
+      "open_listings": 18
     },
     {
       "company": "Fanatics Collectibles",
-      "open_listings": 18
+      "open_listings": 17
     },
     {
       "company": "Intuit",
@@ -23,11 +23,11 @@
     },
     {
       "company": "Amazon",
-      "open_listings": 12
+      "open_listings": 13
     },
     {
       "company": "GoFundMe",
-      "open_listings": 11
+      "open_listings": 12
     },
     {
       "company": "Formlabs",
@@ -46,15 +46,15 @@
       "open_listings": 11
     },
     {
+      "company": "Salesforce",
+      "open_listings": 11
+    },
+    {
       "company": "Lyft",
       "open_listings": 10
     },
     {
       "company": "Duetti",
-      "open_listings": 10
-    },
-    {
-      "company": "Salesforce",
       "open_listings": 10
     },
     {
@@ -71,27 +71,19 @@
     },
     {
       "company": "General Motors",
-      "open_listings": 8
+      "open_listings": 7
     },
     {
       "company": "DoorDash",
       "open_listings": 7
     },
     {
-      "company": "Mars",
-      "open_listings": 6
-    },
-    {
       "company": "Cargill",
       "open_listings": 6
     },
     {
-      "company": "Google",
-      "open_listings": 5
-    },
-    {
-      "company": "Adobe",
-      "open_listings": 5
+      "company": "Sbusa",
+      "open_listings": 6
     },
     {
       "company": "FedEx",
@@ -102,7 +94,11 @@
       "open_listings": 5
     },
     {
-      "company": "UPS",
+      "company": "Google",
+      "open_listings": 4
+    },
+    {
+      "company": "Adobe",
       "open_listings": 4
     },
     {
@@ -114,10 +110,6 @@
       "open_listings": 4
     },
     {
-      "company": "Walmart",
-      "open_listings": 4
-    },
-    {
       "company": "Biomedrealty",
       "open_listings": 4
     },
@@ -126,11 +118,15 @@
       "open_listings": 3
     },
     {
-      "company": "Vanguard",
+      "company": "UPS",
       "open_listings": 3
     },
     {
-      "company": "GSK",
+      "company": "Mars",
+      "open_listings": 3
+    },
+    {
+      "company": "Walmart",
       "open_listings": 3
     },
     {
@@ -186,11 +182,11 @@
       "open_listings": 2
     },
     {
-      "company": "Piper Sandler",
+      "company": "Koch",
       "open_listings": 2
     },
     {
-      "company": "Koch",
+      "company": "GSK",
       "open_listings": 2
     },
     {
@@ -258,10 +254,6 @@
       "open_listings": 1
     },
     {
-      "company": "Vertiv",
-      "open_listings": 1
-    },
-    {
       "company": "Danaher",
       "open_listings": 1
     },
@@ -282,11 +274,19 @@
       "open_listings": 1
     },
     {
+      "company": "Vanguard",
+      "open_listings": 1
+    },
+    {
       "company": "Precision Medicine Group",
       "open_listings": 1
     },
     {
       "company": "G2Vp",
+      "open_listings": 1
+    },
+    {
+      "company": "Piper Sandler",
       "open_listings": 1
     },
     {
