@@ -3,7 +3,7 @@
   "companies": [
     {
       "company": "Anduril",
-      "open_listings": 33
+      "open_listings": 34
     },
     {
       "company": "Robinhood",
@@ -11,15 +11,15 @@
     },
     {
       "company": "Amgen",
-      "open_listings": 18
+      "open_listings": 19
+    },
+    {
+      "company": "Intuit",
+      "open_listings": 16
     },
     {
       "company": "Fanatics Collectibles",
       "open_listings": 16
-    },
-    {
-      "company": "Intuit",
-      "open_listings": 13
     },
     {
       "company": "Amazon",
@@ -62,10 +62,6 @@
       "open_listings": 10
     },
     {
-      "company": "Pinterest",
-      "open_listings": 9
-    },
-    {
       "company": "Keurig Dr Pepper",
       "open_listings": 9
     },
@@ -78,6 +74,14 @@
       "open_listings": 7
     },
     {
+      "company": "Pinterest",
+      "open_listings": 7
+    },
+    {
+      "company": "ServiceNow",
+      "open_listings": 6
+    },
+    {
       "company": "Cargill",
       "open_listings": 6
     },
@@ -87,10 +91,6 @@
     },
     {
       "company": "FedEx",
-      "open_listings": 5
-    },
-    {
-      "company": "ServiceNow",
       "open_listings": 5
     },
     {
@@ -112,6 +112,14 @@
     {
       "company": "Biomedrealty",
       "open_listings": 4
+    },
+    {
+      "company": "Johnson & Johnson",
+      "open_listings": 3
+    },
+    {
+      "company": "Danone",
+      "open_listings": 3
     },
     {
       "company": "Stripe",
@@ -146,10 +154,6 @@
       "open_listings": 2
     },
     {
-      "company": "Johnson & Johnson",
-      "open_listings": 2
-    },
-    {
       "company": "Figma",
       "open_listings": 2
     },
@@ -175,10 +179,6 @@
     },
     {
       "company": "C3 Ascend",
-      "open_listings": 2
-    },
-    {
-      "company": "Precision AQ",
       "open_listings": 2
     },
     {
@@ -282,6 +282,10 @@
       "open_listings": 1
     },
     {
+      "company": "Precision AQ",
+      "open_listings": 1
+    },
+    {
       "company": "G2Vp",
       "open_listings": 1
     },
@@ -343,6 +347,14 @@
     },
     {
       "company": "Bristol Myers Squibb",
+      "open_listings": 1
+    },
+    {
+      "company": "Tanium",
+      "open_listings": 1
+    },
+    {
+      "company": "Vertiv",
       "open_listings": 1
     }
   ]
