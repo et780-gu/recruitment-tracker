@@ -3,7 +3,7 @@
   "companies": [
     {
       "company": "Anduril",
-      "open_listings": 32
+      "open_listings": 33
     },
     {
       "company": "Robinhood",
@@ -15,7 +15,7 @@
     },
     {
       "company": "Fanatics Collectibles",
-      "open_listings": 17
+      "open_listings": 16
     },
     {
       "company": "Intuit",
@@ -27,6 +27,10 @@
     },
     {
       "company": "GoFundMe",
+      "open_listings": 12
+    },
+    {
+      "company": "Salesforce",
       "open_listings": 12
     },
     {
@@ -43,10 +47,6 @@
     },
     {
       "company": "Humana",
-      "open_listings": 11
-    },
-    {
-      "company": "Salesforce",
       "open_listings": 11
     },
     {
