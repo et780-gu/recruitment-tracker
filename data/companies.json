@@ -26,10 +26,6 @@
       "open_listings": 12
     },
     {
-      "company": "Salesforce",
-      "open_listings": 12
-    },
-    {
       "company": "Formlabs",
       "open_listings": 11
     },
@@ -43,6 +39,10 @@
     },
     {
       "company": "Amazon",
+      "open_listings": 11
+    },
+    {
+      "company": "Salesforce",
       "open_listings": 11
     },
     {
@@ -166,10 +166,6 @@
       "open_listings": 2
     },
     {
-      "company": "Affirm",
-      "open_listings": 2
-    },
-    {
       "company": "Macy's",
       "open_listings": 2
     },
@@ -227,6 +223,10 @@
     },
     {
       "company": "Airbnb",
+      "open_listings": 1
+    },
+    {
+      "company": "Affirm",
       "open_listings": 1
     },
     {
