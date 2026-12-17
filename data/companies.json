@@ -10,20 +10,16 @@
       "open_listings": 24
     },
     {
-      "company": "Amgen",
-      "open_listings": 19
+      "company": "Intuit",
+      "open_listings": 16
     },
     {
-      "company": "Intuit",
+      "company": "Amgen",
       "open_listings": 16
     },
     {
       "company": "Fanatics Collectibles",
       "open_listings": 16
-    },
-    {
-      "company": "Amazon",
-      "open_listings": 13
     },
     {
       "company": "GoFundMe",
@@ -46,7 +42,7 @@
       "open_listings": 11
     },
     {
-      "company": "Humana",
+      "company": "Amazon",
       "open_listings": 11
     },
     {
@@ -62,12 +58,12 @@
       "open_listings": 9
     },
     {
-      "company": "Keurig Dr Pepper",
+      "company": "Humana",
       "open_listings": 9
     },
     {
-      "company": "General Motors",
-      "open_listings": 7
+      "company": "Keurig Dr Pepper",
+      "open_listings": 9
     },
     {
       "company": "DoorDash",
@@ -76,6 +72,10 @@
     {
       "company": "Pinterest",
       "open_listings": 7
+    },
+    {
+      "company": "General Motors",
+      "open_listings": 6
     },
     {
       "company": "ServiceNow",
@@ -90,15 +90,11 @@
       "open_listings": 6
     },
     {
-      "company": "FedEx",
-      "open_listings": 5
-    },
-    {
-      "company": "Google",
+      "company": "Adobe",
       "open_listings": 4
     },
     {
-      "company": "Adobe",
+      "company": "FedEx",
       "open_listings": 4
     },
     {
@@ -119,6 +115,10 @@
     },
     {
       "company": "Danone",
+      "open_listings": 3
+    },
+    {
+      "company": "Google",
       "open_listings": 3
     },
     {
@@ -262,10 +262,6 @@
       "open_listings": 1
     },
     {
-      "company": "Kraft Heinz",
-      "open_listings": 1
-    },
-    {
       "company": "Horizon",
       "open_listings": 1
     },
@@ -295,10 +291,6 @@
     },
     {
       "company": "Rclco",
-      "open_listings": 1
-    },
-    {
-      "company": "Endeavor",
       "open_listings": 1
     },
     {
