@@ -14,12 +14,12 @@
       "open_listings": 17
     },
     {
-      "company": "Intuit",
+      "company": "Fanatics Collectibles",
       "open_listings": 16
     },
     {
-      "company": "Fanatics Collectibles",
-      "open_listings": 16
+      "company": "Intuit",
+      "open_listings": 15
     },
     {
       "company": "GoFundMe",
@@ -30,27 +30,15 @@
       "open_listings": 11
     },
     {
-      "company": "Capital One",
-      "open_listings": 11
-    },
-    {
-      "company": "NVIDIA",
-      "open_listings": 11
-    },
-    {
-      "company": "Amazon",
-      "open_listings": 11
-    },
-    {
       "company": "Salesforce",
       "open_listings": 11
     },
     {
-      "company": "Duetti",
+      "company": "Capital One",
       "open_listings": 10
     },
     {
-      "company": "Keurig Dr Pepper",
+      "company": "Duetti",
       "open_listings": 10
     },
     {
@@ -62,7 +50,19 @@
       "open_listings": 9
     },
     {
+      "company": "NVIDIA",
+      "open_listings": 9
+    },
+    {
       "company": "Humana",
+      "open_listings": 9
+    },
+    {
+      "company": "Amazon",
+      "open_listings": 9
+    },
+    {
+      "company": "Keurig Dr Pepper",
       "open_listings": 9
     },
     {
@@ -75,19 +75,19 @@
     },
     {
       "company": "Cargill",
-      "open_listings": 7
-    },
-    {
-      "company": "General Motors",
-      "open_listings": 6
-    },
-    {
-      "company": "ServiceNow",
       "open_listings": 6
     },
     {
       "company": "Sbusa",
       "open_listings": 6
+    },
+    {
+      "company": "General Motors",
+      "open_listings": 5
+    },
+    {
+      "company": "ServiceNow",
+      "open_listings": 5
     },
     {
       "company": "Google",
@@ -179,10 +179,6 @@
     },
     {
       "company": "C3 Ascend",
-      "open_listings": 2
-    },
-    {
-      "company": "Koch",
       "open_listings": 2
     },
     {
@@ -282,6 +278,10 @@
       "open_listings": 1
     },
     {
+      "company": "Koch",
+      "open_listings": 1
+    },
+    {
       "company": "G2Vp",
       "open_listings": 1
     },
@@ -295,14 +295,6 @@
     },
     {
       "company": "Rivalia Chemical Co.",
-      "open_listings": 1
-    },
-    {
-      "company": "Ally Logistics",
-      "open_listings": 1
-    },
-    {
-      "company": "QTS Data Centers",
       "open_listings": 1
     },
     {
