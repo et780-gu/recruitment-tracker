@@ -30,15 +30,15 @@
       "open_listings": 12
     },
     {
+      "company": "Salesforce",
+      "open_listings": 12
+    },
+    {
       "company": "Formlabs",
       "open_listings": 11
     },
     {
       "company": "Keurig Dr Pepper",
-      "open_listings": 11
-    },
-    {
-      "company": "Salesforce",
       "open_listings": 11
     },
     {
@@ -70,15 +70,15 @@
       "open_listings": 7
     },
     {
-      "company": "Pinterest",
-      "open_listings": 7
-    },
-    {
       "company": "General Motors",
       "open_listings": 6
     },
     {
       "company": "Google",
+      "open_listings": 6
+    },
+    {
+      "company": "Pinterest",
       "open_listings": 6
     },
     {
