@@ -14,12 +14,16 @@
       "open_listings": 17
     },
     {
+      "company": "Amgen",
+      "open_listings": 16
+    },
+    {
       "company": "Fanatics Collectibles",
       "open_listings": 16
     },
     {
-      "company": "Amgen",
-      "open_listings": 14
+      "company": "Capital One",
+      "open_listings": 13
     },
     {
       "company": "GoFundMe",
@@ -31,10 +35,6 @@
     },
     {
       "company": "Formlabs",
-      "open_listings": 11
-    },
-    {
-      "company": "Capital One",
       "open_listings": 11
     },
     {
@@ -146,6 +146,14 @@
       "open_listings": 3
     },
     {
+      "company": "First Resonance",
+      "open_listings": 3
+    },
+    {
+      "company": "Vardaspace",
+      "open_listings": 3
+    },
+    {
       "company": "Land O'Lakes",
       "open_listings": 2
     },
@@ -187,6 +195,10 @@
     },
     {
       "company": "Huntington National Bank",
+      "open_listings": 2
+    },
+    {
+      "company": "Vertiv",
       "open_listings": 2
     },
     {
@@ -322,10 +334,6 @@
       "open_listings": 1
     },
     {
-      "company": "Vertiv",
-      "open_listings": 1
-    },
-    {
       "company": "Northmarq",
       "open_listings": 1
     },
@@ -335,6 +343,14 @@
     },
     {
       "company": "Amca",
+      "open_listings": 1
+    },
+    {
+      "company": "Attainpartners",
+      "open_listings": 1
+    },
+    {
+      "company": "Amplify",
       "open_listings": 1
     }
   ]

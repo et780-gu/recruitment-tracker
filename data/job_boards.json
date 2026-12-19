@@ -2,6 +2,21 @@
   "note": "Public employer job boards found by web discovery. Only the boards' own public feeds are read.",
   "boards": [
     [
+      "Ashby",
+      "amplify",
+      "Amplify"
+    ],
+    [
+      "Ashby",
+      "first-resonance",
+      "First Resonance"
+    ],
+    [
+      "Greenhouse",
+      "attainpartners",
+      "Attainpartners"
+    ],
+    [
       "Greenhouse",
       "biomedrealty",
       "Biomedrealty"
@@ -105,6 +120,11 @@
       "Greenhouse",
       "togetherai",
       "Togetherai"
+    ],
+    [
+      "Greenhouse",
+      "vardaspace",
+      "Vardaspace"
     ],
     [
       "Lever",
