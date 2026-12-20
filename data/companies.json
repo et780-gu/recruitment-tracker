@@ -11,15 +11,15 @@
     },
     {
       "company": "Intuit",
-      "open_listings": 17
-    },
-    {
-      "company": "Amgen",
       "open_listings": 16
     },
     {
       "company": "Fanatics Collectibles",
       "open_listings": 16
+    },
+    {
+      "company": "Amgen",
+      "open_listings": 15
     },
     {
       "company": "Capital One",
@@ -58,19 +58,15 @@
       "open_listings": 8
     },
     {
-      "company": "Humana",
-      "open_listings": 8
-    },
-    {
       "company": "DoorDash",
       "open_listings": 7
     },
     {
-      "company": "Pinterest",
-      "open_listings": 6
+      "company": "Humana",
+      "open_listings": 7
     },
     {
-      "company": "Amazon",
+      "company": "Pinterest",
       "open_listings": 6
     },
     {
@@ -123,6 +119,10 @@
     },
     {
       "company": "PIMCO",
+      "open_listings": 4
+    },
+    {
+      "company": "Amazon",
       "open_listings": 4
     },
     {
@@ -190,10 +190,6 @@
       "open_listings": 2
     },
     {
-      "company": "GSK",
-      "open_listings": 2
-    },
-    {
       "company": "Huntington National Bank",
       "open_listings": 2
     },
@@ -254,10 +250,6 @@
       "open_listings": 1
     },
     {
-      "company": "NewYork-Presbyterian",
-      "open_listings": 1
-    },
-    {
       "company": "HarperCollins",
       "open_listings": 1
     },
@@ -306,10 +298,6 @@
       "open_listings": 1
     },
     {
-      "company": "BLUE ORIGIN",
-      "open_listings": 1
-    },
-    {
       "company": "TD Synnex",
       "open_listings": 1
     },
@@ -319,6 +307,10 @@
     },
     {
       "company": "Ogilvyearlycareers",
+      "open_listings": 1
+    },
+    {
+      "company": "GSK",
       "open_listings": 1
     },
     {
