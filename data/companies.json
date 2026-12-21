@@ -10,20 +10,20 @@
       "open_listings": 23
     },
     {
+      "company": "Intuit",
+      "open_listings": 20
+    },
+    {
+      "company": "Amgen",
+      "open_listings": 16
+    },
+    {
       "company": "Fanatics Collectibles",
       "open_listings": 16
     },
     {
-      "company": "Intuit",
-      "open_listings": 15
-    },
-    {
-      "company": "Amgen",
-      "open_listings": 14
-    },
-    {
       "company": "Capital One",
-      "open_listings": 13
+      "open_listings": 14
     },
     {
       "company": "GoFundMe",
@@ -31,15 +31,15 @@
     },
     {
       "company": "Formlabs",
+      "open_listings": 12
+    },
+    {
+      "company": "Keurig Dr Pepper",
       "open_listings": 11
     },
     {
       "company": "Salesforce",
       "open_listings": 11
-    },
-    {
-      "company": "Keurig Dr Pepper",
-      "open_listings": 10
     },
     {
       "company": "Duetti",
@@ -58,23 +58,23 @@
       "open_listings": 8
     },
     {
+      "company": "Humana",
+      "open_listings": 8
+    },
+    {
+      "company": "Mars",
+      "open_listings": 8
+    },
+    {
       "company": "DoorDash",
       "open_listings": 7
     },
     {
-      "company": "Humana",
+      "company": "ServiceNow",
       "open_listings": 7
     },
     {
       "company": "Pinterest",
-      "open_listings": 6
-    },
-    {
-      "company": "Mars",
-      "open_listings": 6
-    },
-    {
-      "company": "ServiceNow",
       "open_listings": 6
     },
     {
@@ -98,6 +98,18 @@
       "open_listings": 5
     },
     {
+      "company": "Rubrik",
+      "open_listings": 5
+    },
+    {
+      "company": "Amazon",
+      "open_listings": 5
+    },
+    {
+      "company": "Walmart",
+      "open_listings": 4
+    },
+    {
       "company": "Danone",
       "open_listings": 4
     },
@@ -114,19 +126,7 @@
       "open_listings": 4
     },
     {
-      "company": "Amazon",
-      "open_listings": 4
-    },
-    {
       "company": "Macy's",
-      "open_listings": 3
-    },
-    {
-      "company": "Rubrik",
-      "open_listings": 3
-    },
-    {
-      "company": "Walmart",
       "open_listings": 3
     },
     {
@@ -147,6 +147,10 @@
     },
     {
       "company": "Vardaspace",
+      "open_listings": 3
+    },
+    {
+      "company": "Amplify",
       "open_listings": 3
     },
     {
@@ -190,7 +194,7 @@
       "open_listings": 2
     },
     {
-      "company": "Amplify",
+      "company": "Koch",
       "open_listings": 2
     },
     {
@@ -318,10 +322,6 @@
       "open_listings": 1
     },
     {
-      "company": "Attainpartners",
-      "open_listings": 1
-    },
-    {
       "company": "Pretiuminternships2027",
       "open_listings": 1
     },
@@ -330,15 +330,19 @@
       "open_listings": 1
     },
     {
-      "company": "Koch",
-      "open_listings": 1
-    },
-    {
       "company": "Constellation Energy Generation, LLC.",
       "open_listings": 1
     },
     {
       "company": "JLL",
+      "open_listings": 1
+    },
+    {
+      "company": "Colgate-Palmolive",
+      "open_listings": 1
+    },
+    {
+      "company": "Southern California Edison",
       "open_listings": 1
     }
   ]
