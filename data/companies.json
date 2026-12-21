@@ -7,19 +7,19 @@
     },
     {
       "company": "Robinhood",
-      "open_listings": 24
-    },
-    {
-      "company": "Intuit",
-      "open_listings": 16
+      "open_listings": 23
     },
     {
       "company": "Fanatics Collectibles",
       "open_listings": 16
     },
     {
-      "company": "Amgen",
+      "company": "Intuit",
       "open_listings": 15
+    },
+    {
+      "company": "Amgen",
+      "open_listings": 14
     },
     {
       "company": "Capital One",
@@ -30,11 +30,11 @@
       "open_listings": 12
     },
     {
-      "company": "Salesforce",
-      "open_listings": 12
+      "company": "Formlabs",
+      "open_listings": 11
     },
     {
-      "company": "Formlabs",
+      "company": "Salesforce",
       "open_listings": 11
     },
     {
@@ -46,11 +46,11 @@
       "open_listings": 10
     },
     {
-      "company": "Opensesame",
-      "open_listings": 10
+      "company": "Lyft",
+      "open_listings": 9
     },
     {
-      "company": "Lyft",
+      "company": "Opensesame",
       "open_listings": 9
     },
     {
@@ -66,10 +66,6 @@
       "open_listings": 7
     },
     {
-      "company": "McKesson",
-      "open_listings": 7
-    },
-    {
       "company": "Pinterest",
       "open_listings": 6
     },
@@ -78,11 +74,11 @@
       "open_listings": 6
     },
     {
-      "company": "Cargill",
+      "company": "ServiceNow",
       "open_listings": 6
     },
     {
-      "company": "ServiceNow",
+      "company": "McKesson",
       "open_listings": 6
     },
     {
@@ -98,15 +94,7 @@
       "open_listings": 5
     },
     {
-      "company": "General Motors",
-      "open_listings": 5
-    },
-    {
       "company": "FedEx",
-      "open_listings": 5
-    },
-    {
-      "company": "Amazon",
       "open_listings": 5
     },
     {
@@ -114,11 +102,11 @@
       "open_listings": 4
     },
     {
-      "company": "Stripe",
+      "company": "General Motors",
       "open_listings": 4
     },
     {
-      "company": "Walmart",
+      "company": "Stripe",
       "open_listings": 4
     },
     {
@@ -126,7 +114,7 @@
       "open_listings": 4
     },
     {
-      "company": "PIMCO",
+      "company": "Amazon",
       "open_listings": 4
     },
     {
@@ -138,11 +126,19 @@
       "open_listings": 3
     },
     {
+      "company": "Walmart",
+      "open_listings": 3
+    },
+    {
       "company": "Perpay",
       "open_listings": 3
     },
     {
       "company": "Biomedrealty",
+      "open_listings": 3
+    },
+    {
+      "company": "Cargill",
       "open_listings": 3
     },
     {
@@ -170,10 +166,6 @@
       "open_listings": 2
     },
     {
-      "company": "Adobe",
-      "open_listings": 2
-    },
-    {
       "company": "UPS",
       "open_listings": 2
     },
@@ -186,15 +178,11 @@
       "open_listings": 2
     },
     {
+      "company": "PIMCO",
+      "open_listings": 2
+    },
+    {
       "company": "C3 Ascend",
-      "open_listings": 2
-    },
-    {
-      "company": "Koch",
-      "open_listings": 2
-    },
-    {
-      "company": "Huntington National Bank",
       "open_listings": 2
     },
     {
@@ -219,10 +207,6 @@
     },
     {
       "company": "Boston Scientific",
-      "open_listings": 1
-    },
-    {
-      "company": "Medline Industries",
       "open_listings": 1
     },
     {
@@ -258,7 +242,7 @@
       "open_listings": 1
     },
     {
-      "company": "HarperCollins",
+      "company": "Adobe",
       "open_listings": 1
     },
     {
@@ -290,15 +274,7 @@
       "open_listings": 1
     },
     {
-      "company": "Rivalia Chemical Co.",
-      "open_listings": 1
-    },
-    {
       "company": "Ally Logistics",
-      "open_listings": 1
-    },
-    {
-      "company": "D. E. Shaw Group",
       "open_listings": 1
     },
     {
@@ -306,15 +282,11 @@
       "open_listings": 1
     },
     {
+      "company": "Huntington National Bank",
+      "open_listings": 1
+    },
+    {
       "company": "TD Synnex",
-      "open_listings": 1
-    },
-    {
-      "company": "Zoox",
-      "open_listings": 1
-    },
-    {
-      "company": "Ogilvyearlycareers",
       "open_listings": 1
     },
     {
@@ -355,6 +327,10 @@
     },
     {
       "company": "Bitmovin",
+      "open_listings": 1
+    },
+    {
+      "company": "Koch",
       "open_listings": 1
     },
     {
