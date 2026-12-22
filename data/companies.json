@@ -166,6 +166,10 @@
       "open_listings": 2
     },
     {
+      "company": "Airbnb",
+      "open_listings": 2
+    },
+    {
       "company": "Figma",
       "open_listings": 2
     },
@@ -219,10 +223,6 @@
     },
     {
       "company": "Momentum",
-      "open_listings": 1
-    },
-    {
-      "company": "Airbnb",
       "open_listings": 1
     },
     {
