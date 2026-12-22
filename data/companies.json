@@ -11,10 +11,6 @@
     },
     {
       "company": "Intuit",
-      "open_listings": 20
-    },
-    {
-      "company": "Amgen",
       "open_listings": 16
     },
     {
@@ -22,23 +18,27 @@
       "open_listings": 16
     },
     {
+      "company": "Amgen",
+      "open_listings": 14
+    },
+    {
       "company": "Capital One",
       "open_listings": 14
     },
     {
-      "company": "GoFundMe",
-      "open_listings": 12
+      "company": "Salesforce",
+      "open_listings": 13
     },
     {
       "company": "Formlabs",
       "open_listings": 12
     },
     {
-      "company": "Keurig Dr Pepper",
+      "company": "GoFundMe",
       "open_listings": 11
     },
     {
-      "company": "Salesforce",
+      "company": "Keurig Dr Pepper",
       "open_listings": 11
     },
     {
@@ -54,19 +54,11 @@
       "open_listings": 9
     },
     {
-      "company": "NVIDIA",
-      "open_listings": 8
-    },
-    {
-      "company": "Humana",
-      "open_listings": 8
+      "company": "DoorDash",
+      "open_listings": 7
     },
     {
       "company": "Mars",
-      "open_listings": 8
-    },
-    {
-      "company": "DoorDash",
       "open_listings": 7
     },
     {
@@ -86,28 +78,8 @@
       "open_listings": 6
     },
     {
-      "company": "Johnson & Johnson",
-      "open_listings": 5
-    },
-    {
-      "company": "Google",
-      "open_listings": 5
-    },
-    {
       "company": "FedEx",
       "open_listings": 5
-    },
-    {
-      "company": "Rubrik",
-      "open_listings": 5
-    },
-    {
-      "company": "Amazon",
-      "open_listings": 5
-    },
-    {
-      "company": "Walmart",
-      "open_listings": 4
     },
     {
       "company": "Danone",
@@ -122,11 +94,35 @@
       "open_listings": 4
     },
     {
+      "company": "Johnson & Johnson",
+      "open_listings": 4
+    },
+    {
+      "company": "Rubrik",
+      "open_listings": 4
+    },
+    {
       "company": "Divergent",
       "open_listings": 4
     },
     {
-      "company": "Macy's",
+      "company": "Humana",
+      "open_listings": 4
+    },
+    {
+      "company": "Amazon",
+      "open_listings": 4
+    },
+    {
+      "company": "Walmart",
+      "open_listings": 3
+    },
+    {
+      "company": "NVIDIA",
+      "open_listings": 3
+    },
+    {
+      "company": "Google",
       "open_listings": 3
     },
     {
@@ -154,27 +150,11 @@
       "open_listings": 3
     },
     {
-      "company": "Land O'Lakes",
-      "open_listings": 2
-    },
-    {
-      "company": "Waymo",
-      "open_listings": 2
-    },
-    {
-      "company": "PepsiCo",
-      "open_listings": 2
-    },
-    {
       "company": "Airbnb",
       "open_listings": 2
     },
     {
       "company": "Figma",
-      "open_listings": 2
-    },
-    {
-      "company": "UPS",
       "open_listings": 2
     },
     {
@@ -194,6 +174,10 @@
       "open_listings": 2
     },
     {
+      "company": "Macy's",
+      "open_listings": 2
+    },
+    {
       "company": "Vertiv",
       "open_listings": 2
     },
@@ -203,14 +187,6 @@
     },
     {
       "company": "Target",
-      "open_listings": 1
-    },
-    {
-      "company": "Kenvue",
-      "open_listings": 1
-    },
-    {
-      "company": "Medtronic",
       "open_listings": 1
     },
     {
@@ -238,19 +214,7 @@
       "open_listings": 1
     },
     {
-      "company": "AlixPartners",
-      "open_listings": 1
-    },
-    {
-      "company": "Bain & Company",
-      "open_listings": 1
-    },
-    {
-      "company": "Adobe",
-      "open_listings": 1
-    },
-    {
-      "company": "The Marzetti Company",
+      "company": "UPS",
       "open_listings": 1
     },
     {
@@ -258,7 +222,7 @@
       "open_listings": 1
     },
     {
-      "company": "Horizon",
+      "company": "Waymo",
       "open_listings": 1
     },
     {
@@ -291,18 +255,6 @@
     },
     {
       "company": "TD Synnex",
-      "open_listings": 1
-    },
-    {
-      "company": "GSK",
-      "open_listings": 1
-    },
-    {
-      "company": "BOxES 4.0 Devices",
-      "open_listings": 1
-    },
-    {
-      "company": "Bristol Myers Squibb",
       "open_listings": 1
     },
     {
