@@ -14,10 +14,6 @@
       "open_listings": 16
     },
     {
-      "company": "Amgen",
-      "open_listings": 16
-    },
-    {
       "company": "Fanatics Collectibles",
       "open_listings": 16
     },
@@ -26,11 +22,15 @@
       "open_listings": 14
     },
     {
-      "company": "Formlabs",
-      "open_listings": 12
+      "company": "Amgen",
+      "open_listings": 13
     },
     {
       "company": "Salesforce",
+      "open_listings": 13
+    },
+    {
+      "company": "Formlabs",
       "open_listings": 12
     },
     {
@@ -58,19 +58,19 @@
       "open_listings": 7
     },
     {
-      "company": "Mars",
-      "open_listings": 7
-    },
-    {
-      "company": "ServiceNow",
-      "open_listings": 7
-    },
-    {
       "company": "Pinterest",
       "open_listings": 6
     },
     {
       "company": "FedEx",
+      "open_listings": 6
+    },
+    {
+      "company": "Mars",
+      "open_listings": 6
+    },
+    {
+      "company": "ServiceNow",
       "open_listings": 6
     },
     {
@@ -122,10 +122,6 @@
       "open_listings": 4
     },
     {
-      "company": "Amazon",
-      "open_listings": 4
-    },
-    {
       "company": "Walmart",
       "open_listings": 3
     },
@@ -139,6 +135,10 @@
     },
     {
       "company": "Biomedrealty",
+      "open_listings": 3
+    },
+    {
+      "company": "Amazon",
       "open_listings": 3
     },
     {
@@ -215,10 +215,6 @@
     },
     {
       "company": "Oscar Health",
-      "open_listings": 1
-    },
-    {
-      "company": "UPS",
       "open_listings": 1
     },
     {
