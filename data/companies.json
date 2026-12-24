@@ -62,15 +62,7 @@
       "open_listings": 7
     },
     {
-      "company": "Cargill",
-      "open_listings": 7
-    },
-    {
       "company": "Pinterest",
-      "open_listings": 6
-    },
-    {
-      "company": "FedEx",
       "open_listings": 6
     },
     {
@@ -78,7 +70,7 @@
       "open_listings": 6
     },
     {
-      "company": "ServiceNow",
+      "company": "Cargill",
       "open_listings": 6
     },
     {
@@ -90,7 +82,15 @@
       "open_listings": 5
     },
     {
+      "company": "FedEx",
+      "open_listings": 5
+    },
+    {
       "company": "Rubrik",
+      "open_listings": 5
+    },
+    {
+      "company": "ServiceNow",
       "open_listings": 5
     },
     {
@@ -114,10 +114,6 @@
       "open_listings": 4
     },
     {
-      "company": "Humana",
-      "open_listings": 4
-    },
-    {
       "company": "Google",
       "open_listings": 4
     },
@@ -126,19 +122,11 @@
       "open_listings": 3
     },
     {
-      "company": "NVIDIA",
-      "open_listings": 3
-    },
-    {
       "company": "Perpay",
       "open_listings": 3
     },
     {
       "company": "Biomedrealty",
-      "open_listings": 3
-    },
-    {
-      "company": "Amazon",
       "open_listings": 3
     },
     {
@@ -178,15 +166,23 @@
       "open_listings": 2
     },
     {
+      "company": "NVIDIA",
+      "open_listings": 2
+    },
+    {
+      "company": "Humana",
+      "open_listings": 2
+    },
+    {
       "company": "Macy's",
       "open_listings": 2
     },
     {
-      "company": "Vertiv",
+      "company": "Koch",
       "open_listings": 2
     },
     {
-      "company": "Koch",
+      "company": "Amazon",
       "open_listings": 2
     },
     {
@@ -279,6 +275,10 @@
     },
     {
       "company": "Amca",
+      "open_listings": 1
+    },
+    {
+      "company": "Vertiv",
       "open_listings": 1
     },
     {
