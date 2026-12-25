@@ -10,16 +10,12 @@
       "open_listings": 24
     },
     {
+      "company": "Amgen",
+      "open_listings": 17
+    },
+    {
       "company": "Fanatics Collectibles",
       "open_listings": 16
-    },
-    {
-      "company": "Amgen",
-      "open_listings": 15
-    },
-    {
-      "company": "Intuit",
-      "open_listings": 15
     },
     {
       "company": "Capital One",
@@ -38,8 +34,8 @@
       "open_listings": 12
     },
     {
-      "company": "Keurig Dr Pepper",
-      "open_listings": 10
+      "company": "Intuit",
+      "open_listings": 11
     },
     {
       "company": "Duetti",
@@ -47,6 +43,10 @@
     },
     {
       "company": "Lyft",
+      "open_listings": 9
+    },
+    {
+      "company": "Keurig Dr Pepper",
       "open_listings": 9
     },
     {
@@ -70,27 +70,15 @@
       "open_listings": 6
     },
     {
+      "company": "Cargill",
+      "open_listings": 6
+    },
+    {
       "company": "Sbusa",
       "open_listings": 6
     },
     {
-      "company": "General Motors",
-      "open_listings": 5
-    },
-    {
-      "company": "Johnson & Johnson",
-      "open_listings": 5
-    },
-    {
       "company": "FedEx",
-      "open_listings": 5
-    },
-    {
-      "company": "Google",
-      "open_listings": 5
-    },
-    {
-      "company": "Cargill",
       "open_listings": 5
     },
     {
@@ -102,11 +90,11 @@
       "open_listings": 4
     },
     {
-      "company": "Stripe",
+      "company": "General Motors",
       "open_listings": 4
     },
     {
-      "company": "Rubrik",
+      "company": "Stripe",
       "open_listings": 4
     },
     {
@@ -114,8 +102,12 @@
       "open_listings": 4
     },
     {
-      "company": "ServiceNow",
+      "company": "Google",
       "open_listings": 4
+    },
+    {
+      "company": "ServiceNow",
+      "open_listings": 3
     },
     {
       "company": "Perpay",
@@ -130,6 +122,10 @@
       "open_listings": 3
     },
     {
+      "company": "Johnson & Johnson",
+      "open_listings": 3
+    },
+    {
       "company": "First Resonance",
       "open_listings": 3
     },
@@ -139,6 +135,10 @@
     },
     {
       "company": "Amplify",
+      "open_listings": 3
+    },
+    {
+      "company": "Rubrik",
       "open_listings": 3
     },
     {
@@ -182,8 +182,8 @@
       "open_listings": 2
     },
     {
-      "company": "Target",
-      "open_listings": 1
+      "company": "Rfsmart",
+      "open_listings": 2
     },
     {
       "company": "Boston Scientific",
@@ -215,10 +215,6 @@
     },
     {
       "company": "The Campbell's Company",
-      "open_listings": 1
-    },
-    {
-      "company": "Waymo",
       "open_listings": 1
     },
     {
@@ -263,10 +259,6 @@
     },
     {
       "company": "Northmarq",
-      "open_listings": 1
-    },
-    {
-      "company": "Piper Sandler",
       "open_listings": 1
     },
     {
