@@ -11,7 +11,7 @@
     },
     {
       "company": "Amgen",
-      "open_listings": 17
+      "open_listings": 16
     },
     {
       "company": "Fanatics Collectibles",
@@ -42,11 +42,11 @@
       "open_listings": 10
     },
     {
-      "company": "Lyft",
-      "open_listings": 9
+      "company": "Keurig Dr Pepper",
+      "open_listings": 10
     },
     {
-      "company": "Keurig Dr Pepper",
+      "company": "Lyft",
       "open_listings": 9
     },
     {
@@ -55,6 +55,10 @@
     },
     {
       "company": "DoorDash",
+      "open_listings": 7
+    },
+    {
+      "company": "FedEx",
       "open_listings": 7
     },
     {
@@ -78,10 +82,6 @@
       "open_listings": 6
     },
     {
-      "company": "FedEx",
-      "open_listings": 5
-    },
-    {
       "company": "Charlesriverassociates",
       "open_listings": 5
     },
@@ -102,12 +102,16 @@
       "open_listings": 4
     },
     {
+      "company": "ServiceNow",
+      "open_listings": 4
+    },
+    {
       "company": "Google",
       "open_listings": 4
     },
     {
-      "company": "ServiceNow",
-      "open_listings": 3
+      "company": "Johnson & Johnson",
+      "open_listings": 4
     },
     {
       "company": "Perpay",
@@ -122,19 +126,11 @@
       "open_listings": 3
     },
     {
-      "company": "Johnson & Johnson",
-      "open_listings": 3
-    },
-    {
       "company": "First Resonance",
       "open_listings": 3
     },
     {
       "company": "Vardaspace",
-      "open_listings": 3
-    },
-    {
-      "company": "Amplify",
       "open_listings": 3
     },
     {
@@ -151,6 +147,10 @@
     },
     {
       "company": "Figma",
+      "open_listings": 2
+    },
+    {
+      "company": "The Campbell's Company",
       "open_listings": 2
     },
     {
@@ -171,6 +171,10 @@
     },
     {
       "company": "NVIDIA",
+      "open_listings": 2
+    },
+    {
+      "company": "Amplify",
       "open_listings": 2
     },
     {
@@ -214,10 +218,6 @@
       "open_listings": 1
     },
     {
-      "company": "The Campbell's Company",
-      "open_listings": 1
-    },
-    {
       "company": "Precision Medicine Group",
       "open_listings": 1
     },
@@ -246,11 +246,11 @@
       "open_listings": 1
     },
     {
-      "company": "Huntington National Bank",
+      "company": "TD Synnex",
       "open_listings": 1
     },
     {
-      "company": "TD Synnex",
+      "company": "Ogilvyearlycareers",
       "open_listings": 1
     },
     {
