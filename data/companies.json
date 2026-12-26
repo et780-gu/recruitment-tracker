@@ -22,10 +22,6 @@
       "open_listings": 14
     },
     {
-      "company": "Salesforce",
-      "open_listings": 13
-    },
-    {
       "company": "GoFundMe",
       "open_listings": 12
     },
@@ -35,6 +31,10 @@
     },
     {
       "company": "Intuit",
+      "open_listings": 11
+    },
+    {
+      "company": "Salesforce",
       "open_listings": 11
     },
     {
