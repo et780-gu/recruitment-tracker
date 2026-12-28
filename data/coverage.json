@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-28T02:08:53+00:00",
+  "updated_at": "2026-12-28T13:04:27+00:00",
   "target": 30,
-  "active_listings": 1028,
+  "active_listings": 1027,
   "roles": {
     "Strategy and BizOps": 331,
     "Investing and VC": 124,
     "Product management": 138,
-    "Finance and corp dev": 354,
+    "Finance and corp dev": 353,
     "Operations": 343,
     "Marketing": 372,
     "Data and analytics": 156
   },
   "industries": {
-    "Fintech": 196,
+    "Fintech": 195,
     "Venture capital": 29,
     "Energy and cleantech": 214,
     "Consumer tech": 281,
     "Consulting": 322,
     "Investment banking": 126,
-    "Healthcare": 663,
+    "Healthcare": 662,
     "Industrial and manufacturing": 293
   },
   "gaps": {
