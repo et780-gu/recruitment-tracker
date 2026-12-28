@@ -11,7 +11,7 @@
     },
     {
       "company": "Amgen",
-      "open_listings": 17
+      "open_listings": 18
     },
     {
       "company": "Fanatics Collectibles",
@@ -19,11 +19,7 @@
     },
     {
       "company": "Intuit",
-      "open_listings": 15
-    },
-    {
-      "company": "Capital One",
-      "open_listings": 14
+      "open_listings": 12
     },
     {
       "company": "GoFundMe",
@@ -34,16 +30,20 @@
       "open_listings": 12
     },
     {
-      "company": "Salesforce",
-      "open_listings": 11
+      "company": "Capital One",
+      "open_listings": 12
     },
     {
       "company": "Duetti",
       "open_listings": 10
     },
     {
-      "company": "Keurig Dr Pepper",
+      "company": "Salesforce",
       "open_listings": 10
+    },
+    {
+      "company": "Keurig Dr Pepper",
+      "open_listings": 9
     },
     {
       "company": "Opensesame",
@@ -70,24 +70,12 @@
       "open_listings": 6
     },
     {
-      "company": "Mars",
-      "open_listings": 6
-    },
-    {
       "company": "McKesson",
       "open_listings": 6
     },
     {
       "company": "Sbusa",
       "open_listings": 6
-    },
-    {
-      "company": "General Motors",
-      "open_listings": 5
-    },
-    {
-      "company": "Johnson & Johnson",
-      "open_listings": 5
     },
     {
       "company": "Cargill",
@@ -102,6 +90,14 @@
       "open_listings": 5
     },
     {
+      "company": "General Motors",
+      "open_listings": 4
+    },
+    {
+      "company": "Johnson & Johnson",
+      "open_listings": 4
+    },
+    {
       "company": "Danone",
       "open_listings": 4
     },
@@ -110,12 +106,12 @@
       "open_listings": 4
     },
     {
-      "company": "Divergent",
+      "company": "Mars",
       "open_listings": 4
     },
     {
-      "company": "ServiceNow",
-      "open_listings": 3
+      "company": "Divergent",
+      "open_listings": 4
     },
     {
       "company": "NVIDIA",
@@ -139,6 +135,10 @@
     },
     {
       "company": "Vardaspace",
+      "open_listings": 3
+    },
+    {
+      "company": "Amplify",
       "open_listings": 3
     },
     {
@@ -170,6 +170,10 @@
       "open_listings": 2
     },
     {
+      "company": "ServiceNow",
+      "open_listings": 2
+    },
+    {
       "company": "PIMCO",
       "open_listings": 2
     },
@@ -178,15 +182,7 @@
       "open_listings": 2
     },
     {
-      "company": "Amplify",
-      "open_listings": 2
-    },
-    {
       "company": "Koch",
-      "open_listings": 2
-    },
-    {
-      "company": "Southern California Edison",
       "open_listings": 2
     },
     {
@@ -195,10 +191,6 @@
     },
     {
       "company": "Target",
-      "open_listings": 1
-    },
-    {
-      "company": "Boston Scientific",
       "open_listings": 1
     },
     {
@@ -282,6 +274,10 @@
       "open_listings": 1
     },
     {
+      "company": "Constellation Energy Generation, LLC.",
+      "open_listings": 1
+    },
+    {
       "company": "JLL",
       "open_listings": 1
     },
@@ -290,15 +286,19 @@
       "open_listings": 1
     },
     {
-      "company": "Colgate-Palmolive",
-      "open_listings": 1
-    },
-    {
       "company": "Acadiapharmaceuticalsinterns",
       "open_listings": 1
     },
     {
       "company": "SAM Seamless Network",
+      "open_listings": 1
+    },
+    {
+      "company": "Southern California Edison",
+      "open_listings": 1
+    },
+    {
+      "company": "BLUE ORIGIN",
       "open_listings": 1
     }
   ]
