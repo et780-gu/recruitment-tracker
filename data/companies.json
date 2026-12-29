@@ -38,10 +38,6 @@
       "open_listings": 10
     },
     {
-      "company": "Salesforce",
-      "open_listings": 9
-    },
-    {
       "company": "Keurig Dr Pepper",
       "open_listings": 9
     },
@@ -51,6 +47,10 @@
     },
     {
       "company": "Lyft",
+      "open_listings": 8
+    },
+    {
+      "company": "Salesforce",
       "open_listings": 8
     },
     {
