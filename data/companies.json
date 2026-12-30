@@ -7,18 +7,22 @@
     },
     {
       "company": "Robinhood",
-      "open_listings": 24
+      "open_listings": 23
     },
     {
       "company": "Amgen",
-      "open_listings": 16
+      "open_listings": 17
+    },
+    {
+      "company": "Intuit",
+      "open_listings": 17
     },
     {
       "company": "Fanatics Collectibles",
       "open_listings": 16
     },
     {
-      "company": "Intuit",
+      "company": "Capital One",
       "open_listings": 13
     },
     {
@@ -30,15 +34,11 @@
       "open_listings": 12
     },
     {
-      "company": "Capital One",
-      "open_listings": 12
+      "company": "Keurig Dr Pepper",
+      "open_listings": 11
     },
     {
       "company": "Duetti",
-      "open_listings": 10
-    },
-    {
-      "company": "Keurig Dr Pepper",
       "open_listings": 10
     },
     {
@@ -54,6 +54,10 @@
       "open_listings": 8
     },
     {
+      "company": "Johnson & Johnson",
+      "open_listings": 7
+    },
+    {
       "company": "DoorDash",
       "open_listings": 7
     },
@@ -62,15 +66,11 @@
       "open_listings": 7
     },
     {
+      "company": "General Motors",
+      "open_listings": 6
+    },
+    {
       "company": "Pinterest",
-      "open_listings": 6
-    },
-    {
-      "company": "Cargill",
-      "open_listings": 6
-    },
-    {
-      "company": "McKesson",
       "open_listings": 6
     },
     {
@@ -78,24 +78,20 @@
       "open_listings": 6
     },
     {
-      "company": "Google",
+      "company": "Rubrik",
+      "open_listings": 6
+    },
+    {
+      "company": "Humana",
       "open_listings": 5
     },
     {
-      "company": "Rubrik",
+      "company": "Google",
       "open_listings": 5
     },
     {
       "company": "Charlesriverassociates",
       "open_listings": 5
-    },
-    {
-      "company": "General Motors",
-      "open_listings": 4
-    },
-    {
-      "company": "Johnson & Johnson",
-      "open_listings": 4
     },
     {
       "company": "Danone",
@@ -110,7 +106,23 @@
       "open_listings": 4
     },
     {
+      "company": "Cargill",
+      "open_listings": 4
+    },
+    {
       "company": "Divergent",
+      "open_listings": 4
+    },
+    {
+      "company": "ServiceNow",
+      "open_listings": 4
+    },
+    {
+      "company": "NVIDIA",
+      "open_listings": 4
+    },
+    {
+      "company": "McKesson",
       "open_listings": 4
     },
     {
@@ -122,19 +134,11 @@
       "open_listings": 3
     },
     {
-      "company": "NVIDIA",
-      "open_listings": 3
-    },
-    {
       "company": "Perpay",
       "open_listings": 3
     },
     {
       "company": "Biomedrealty",
-      "open_listings": 3
-    },
-    {
-      "company": "Humana",
       "open_listings": 3
     },
     {
@@ -170,10 +174,6 @@
       "open_listings": 2
     },
     {
-      "company": "ServiceNow",
-      "open_listings": 2
-    },
-    {
       "company": "PIMCO",
       "open_listings": 2
     },
@@ -191,6 +191,10 @@
     },
     {
       "company": "Target",
+      "open_listings": 1
+    },
+    {
+      "company": "Boston Scientific",
       "open_listings": 1
     },
     {
@@ -214,11 +218,15 @@
       "open_listings": 1
     },
     {
-      "company": "NewYork-Presbyterian",
+      "company": "UPS",
       "open_listings": 1
     },
     {
-      "company": "UPS",
+      "company": "GSK",
+      "open_listings": 1
+    },
+    {
+      "company": "Dow",
       "open_listings": 1
     },
     {
@@ -259,6 +267,10 @@
     },
     {
       "company": "Northmarq",
+      "open_listings": 1
+    },
+    {
+      "company": "Piper Sandler",
       "open_listings": 1
     },
     {
