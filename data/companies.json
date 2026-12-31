@@ -10,12 +10,12 @@
       "open_listings": 23
     },
     {
-      "company": "Amgen",
+      "company": "Intuit",
       "open_listings": 17
     },
     {
-      "company": "Intuit",
-      "open_listings": 17
+      "company": "Amgen",
+      "open_listings": 16
     },
     {
       "company": "Fanatics Collectibles",
@@ -54,10 +54,6 @@
       "open_listings": 8
     },
     {
-      "company": "Johnson & Johnson",
-      "open_listings": 7
-    },
-    {
       "company": "DoorDash",
       "open_listings": 7
     },
@@ -70,7 +66,15 @@
       "open_listings": 6
     },
     {
+      "company": "Johnson & Johnson",
+      "open_listings": 6
+    },
+    {
       "company": "Pinterest",
+      "open_listings": 6
+    },
+    {
+      "company": "Humana",
       "open_listings": 6
     },
     {
@@ -79,14 +83,6 @@
     },
     {
       "company": "Rubrik",
-      "open_listings": 6
-    },
-    {
-      "company": "Humana",
-      "open_listings": 5
-    },
-    {
-      "company": "Google",
       "open_listings": 5
     },
     {
@@ -102,6 +98,10 @@
       "open_listings": 4
     },
     {
+      "company": "Google",
+      "open_listings": 4
+    },
+    {
       "company": "Mars",
       "open_listings": 4
     },
@@ -111,10 +111,6 @@
     },
     {
       "company": "Divergent",
-      "open_listings": 4
-    },
-    {
-      "company": "ServiceNow",
       "open_listings": 4
     },
     {
@@ -139,6 +135,10 @@
     },
     {
       "company": "Biomedrealty",
+      "open_listings": 3
+    },
+    {
+      "company": "ServiceNow",
       "open_listings": 3
     },
     {
