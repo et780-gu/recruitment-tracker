@@ -6,10 +6,6 @@
       "open_listings": 34
     },
     {
-      "company": "Robinhood",
-      "open_listings": 23
-    },
-    {
       "company": "Intuit",
       "open_listings": 17
     },
@@ -47,6 +43,10 @@
     },
     {
       "company": "Lyft",
+      "open_listings": 8
+    },
+    {
+      "company": "Robinhood",
       "open_listings": 8
     },
     {
