@@ -10,12 +10,12 @@
       "open_listings": 17
     },
     {
-      "company": "Amgen",
+      "company": "Fanatics Collectibles",
       "open_listings": 16
     },
     {
-      "company": "Fanatics Collectibles",
-      "open_listings": 16
+      "company": "Amgen",
+      "open_listings": 14
     },
     {
       "company": "Capital One",
@@ -31,7 +31,7 @@
     },
     {
       "company": "Keurig Dr Pepper",
-      "open_listings": 11
+      "open_listings": 12
     },
     {
       "company": "Duetti",
@@ -74,7 +74,7 @@
       "open_listings": 6
     },
     {
-      "company": "Humana",
+      "company": "McKesson",
       "open_listings": 6
     },
     {
@@ -83,6 +83,10 @@
     },
     {
       "company": "Rubrik",
+      "open_listings": 6
+    },
+    {
+      "company": "Humana",
       "open_listings": 5
     },
     {
@@ -106,10 +110,6 @@
       "open_listings": 4
     },
     {
-      "company": "Cargill",
-      "open_listings": 4
-    },
-    {
       "company": "Divergent",
       "open_listings": 4
     },
@@ -118,7 +118,11 @@
       "open_listings": 4
     },
     {
-      "company": "McKesson",
+      "company": "Cargill",
+      "open_listings": 4
+    },
+    {
+      "company": "ServiceNow",
       "open_listings": 4
     },
     {
@@ -135,10 +139,6 @@
     },
     {
       "company": "Biomedrealty",
-      "open_listings": 3
-    },
-    {
-      "company": "ServiceNow",
       "open_listings": 3
     },
     {
@@ -279,14 +279,6 @@
     },
     {
       "company": "Amca",
-      "open_listings": 1
-    },
-    {
-      "company": "Vertiv",
-      "open_listings": 1
-    },
-    {
-      "company": "Pretiuminternships2027",
       "open_listings": 1
     },
     {
